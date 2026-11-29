@@ -10,7 +10,7 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./yalikent-icon-192.png">
 <link rel="apple-touch-icon" href="./yalikent-icon-192.png">
-<title>YALIKENT — Açık Dünya v0.11 (2026-11-28-A)</title>
+<title>YALIKENT — Açık Dünya v0.11 (2026-11-29-A)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -357,7 +357,7 @@ body.lite #vig{box-shadow:inset 0 0 18vmax rgba(4,5,10,.72)}
             <button class="ghost" id="wipe">Kaydı sil</button>
           </div>
           <p class="note" style="margin-top:10px">
-            Yüklü sürüm: <b style="color:var(--amber)">2026-11-28-A</b><br>
+            Yüklü sürüm: <b style="color:var(--amber)">2026-11-29-A</b><br>
             Oyuncu: <b style="color:var(--teal)" id="menuName">—</b></p>
         </div>
       </div>
@@ -381,7 +381,7 @@ body.lite #vig{box-shadow:inset 0 0 18vmax rgba(4,5,10,.72)}
            autocomplete="off" autocorrect="off" spellcheck="false">
     <div class="gerr" id="gerr"></div>
     <button class="cta" id="gstart">Devam</button>
-    <div class="gver">Yüklü sürüm: <b>2026-11-28-A</b></div>
+    <div class="gver">Yüklü sürüm: <b>2026-11-29-A</b></div>
   </div>
 </div>
 <div id="load">Şehir kuruluyor</div>
@@ -435,7 +435,7 @@ const TMP={x:0,z:0};   /* her karede yeni nesne üretmemek için ortak tampon */
 /* rıhtım duvarının dış yüzü: bunun ötesi deniz */
 const DENIZ_X=SEA_I*CELL+ROAD/2;
 let yuzT=0, nefesUyari=false;   /* suda geçen süre ve nefes uyarısı */
-const VERSION="2026-11-28-A";
+const VERSION="2026-11-29-A";
 let quality=MOBILE?"mid":"high";
 /* budget = ekrana çizilecek azami piksel sayısı (projeksiyon/4K için kritik) */
 const QSET={low:{px:1,shadow:false,rain:600,ped:12,dog:2,cat:2,bird:12,car:14,fog:1.35,budget:900000},
@@ -805,10 +805,12 @@ function applyFx(){ document.body.classList.toggle("lite",!fxOn||quality==="low"
 applyScale(); applyFx();
 document.body.insertBefore(renderer.domElement,document.body.firstChild);
 renderer.domElement.addEventListener("click",()=>{
-  if(!MOBILE && menuEl.classList.contains("hide")) renderer.domElement.requestPointerLock();
+  if(!MOBILE && menuEl.classList.contains("hide")) kilitIste();
 });
 
 const scene=new THREE.Scene();
+/* Fare kilidi istenirken tarayıcı reddederse (ör. kullanıcı dokunuşu yoksa) oyun hata ekranına düşmesin */
+function kilitIste(){ try{ const r=renderer.domElement.requestPointerLock(); if(r&&r.catch) r.catch(()=>{}); }catch(e){} }
 const camera=new THREE.PerspectiveCamera(56,innerWidth/innerHeight,.35,1500);
 scene.fog=new THREE.FogExp2(0x223047,.0042);
 const hemi=new THREE.HemisphereLight(0x9fbede,0x2a2a33,.55); scene.add(hemi);
@@ -2634,7 +2636,7 @@ function updatePlayer(dt,time){
     u.v+=thr*7*dt; u.v*=Math.pow(.72,dt);
     u.v=clamp(u.v,-u.top*.35,u.top);
     if(Math.abs(u.v)>.3)
-      u.ang+=(-moveF.x)*.62*dt*clamp(Math.abs(u.v)/6,.25,1)*Math.sign(u.v);
+      u.ang+=moveF.x*.62*dt*clamp(Math.abs(u.v)/6,.25,1)*Math.sign(u.v);
     const nx=b.position.x+Math.cos(u.ang)*u.v*dt;
     const nz=b.position.z+Math.sin(u.ang)*u.v*dt;
     /* denizde kal */
@@ -2679,7 +2681,9 @@ function updatePlayer(dt,time){
     const tutusK=c.dead?.55:(.68+saglik*.32);
     let thr=c.pedal*c.vites*(c.vitesT>0?0:1);
     if(c.dead) thr=Math.min(thr,0);
-    const steer=-moveF.x;
+    /* (2026-11-29) Yön düzeltmesi: ileri yön (cos ang, sin ang) ve kamera arkadan bakarken ang ARTINCA
+       araç ekranda SAĞA döner. Eskiden işaret tersti: sağa basınca sola dönüyordu (tekne de aynı). */
+    const steer=moveF.x;
     if(Math.abs(thr)>.02) c.v+=cl.acc*motorK*thr*dt*(c.vites===-1?.62:1);
     else c.v*=Math.pow(.62,dt);
     /* fren: gidiş yönünün tersine basınca durdurur, tork uygulamaz */
@@ -2778,9 +2782,9 @@ function updatePlayer(dt,time){
     if(player.speed<.02) player.speed=0;
     if(m>.08){
       const ca=Math.cos(yaw), sa=Math.sin(yaw), mm=Math.max(m,1);
-      /* Yanal eksen ekranın tersineydi: sağa basınca karakter sola kayıyordu. */
-      const yx=-moveF.x;
-      const dx=(yx*ca-moveF.y*sa)/mm, dz=(yx*sa+moveF.y*ca)/mm;
+      /* (2026-11-29) Kameraya göre yön: ileri = (sin yaw, cos yaw), sağ = (-cos yaw, sin yaw).
+         Eskiden z bileşeni ters çevrilmişti: görüntü aynalanıyor, sağ tuşu sola/geriye götürüyordu. */
+      const dx=(-moveF.x*ca-moveF.y*sa)/mm, dz=(moveF.x*sa-moveF.y*ca)/mm;
       const L=Math.hypot(dx,dz)||1;
       player.x+=dx/L*player.speed*dt; player.z+=dz/L*player.speed*dt;
       player.tAng=Math.atan2(dx,dz);
@@ -3513,7 +3517,7 @@ let started=false, gateDone=false;
 document.getElementById("play").onclick=()=>{
   menuEl.classList.add("hide"); started=true; listening=null;
   goFullscreen(); initAudio();
-  if(!MOBILE) renderer.domElement.requestPointerLock();
+  if(!MOBILE) kilitIste();
 };
 
 /* ═════════════════ giriş ekranı ═════════════════ */
