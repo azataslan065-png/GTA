@@ -1,0 +1,55 @@
+plugins { id 'com.android.application' }
+/* YALIKENT APK. Oyun sayfası APK'ya gömülür ve sitenin adresiyle açılır (bkz. Ana.ver).
+   İki kanal: "kok" (kök sürüm: depo kökündeki index.html) ve "deneme" (test sürümü: test/index.html, ayrı paket, üstte TEST bandı).
+   Kök kanal yalnızca yönetici onayıyla derlenir (bkz. .github/workflows/apk.yml). */
+def SITE = ['index.html', 'manifest.json', 'yalikent-icon-192.png', 'yalikent-icon-512.png', 'yalikent-icon-maskable.png']
+['kok': '../..', 'deneme': '../../test'].each { kanal, kaynak ->
+    def hedef = file("build/site-${kanal}"); hedef.mkdirs()
+    SITE.each { ad -> def k = file("${kaynak}/${ad}"); if (k.exists()) new File(hedef, ad).bytes = k.bytes }
+}
+def NO = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int
+android {
+    namespace 'com.azat.yalikent'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.azat.yalikent'
+        minSdk 24
+        targetSdk 34
+        versionCode NO
+        versionName '1.0.' + NO
+    }
+    flavorDimensions 'kanal'
+    productFlavors {
+        kok {
+            dimension 'kanal'
+            resValue 'string', 'app_name', 'YALIKENT'
+            buildConfigField 'String', 'KANAL', '"kok"'
+            buildConfigField 'String', 'YOL', '"/GTA/"'
+        }
+        deneme {
+            dimension 'kanal'
+            applicationIdSuffix '.test'
+            versionNameSuffix '-test'
+            resValue 'string', 'app_name', 'YALIKENT Test'
+            buildConfigField 'String', 'KANAL', '"test"'
+            buildConfigField 'String', 'YOL', '"/GTA/test/"'
+        }
+    }
+    signingConfigs {
+        imza {
+            // Anahtar depoda durur: her derleme aynı imzayı taşır, yeni APK eskisinin üstüne kurulur.
+            storeFile file('../yalikent.jks')
+            storePassword 'yalikent'
+            keyAlias 'yalikent'
+            keyPassword 'yalikent'
+        }
+    }
+    buildTypes { release { minifyEnabled false; signingConfig signingConfigs.imza } }
+    buildFeatures { buildConfig true }
+    sourceSets {
+        kok.assets.srcDirs = ['build/site-kok']
+        deneme.assets.srcDirs = ['build/site-deneme']
+    }
+    lint { checkReleaseBuilds false; abortOnError false }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

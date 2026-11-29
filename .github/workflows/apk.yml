@@ -1,0 +1,52 @@
+# YALIKENT APK'ları. Test sürümü (test/ değişince) her zaman derlenir → "apk-test" sürümü, Yalikent-Test.apk.
+# Kök sürüm (com.azat.yalikent) yalnızca yönetici onayıyla: elle çalıştırıp "kok" seçilince → "apk" sürümü, Yalikent.apk.
+name: APK
+on:
+  push:
+    branches: [main]
+    paths: [android/**, .github/workflows/apk.yml, test/**]
+  workflow_dispatch:
+    inputs:
+      kanal:
+        description: "test ya da kok (kök yalnızca onayla)"
+        default: test
+permissions:
+  contents: write
+jobs:
+  derle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.14.3' }
+      - name: Kanal
+        id: k
+        run: |
+          if [ "${{ github.event.inputs.kanal }}" = "kok" ]; then
+            echo "gorev=assembleKokRelease" >> $GITHUB_OUTPUT; echo "dizin=kok" >> $GITHUB_OUTPUT; echo "etiket=apk" >> $GITHUB_OUTPUT; echo "ad=Yalikent.apk" >> $GITHUB_OUTPUT; echo "baslik=YALIKENT APK" >> $GITHUB_OUTPUT
+          else
+            echo "gorev=assembleDenemeRelease" >> $GITHUB_OUTPUT; echo "dizin=deneme" >> $GITHUB_OUTPUT; echo "etiket=apk-test" >> $GITHUB_OUTPUT; echo "ad=Yalikent-Test.apk" >> $GITHUB_OUTPUT; echo "baslik=YALIKENT Test APK" >> $GITHUB_OUTPUT
+          fi
+      - name: Derle
+        working-directory: android
+        run: gradle ${{ steps.k.outputs.gorev }} --no-daemon --console=plain
+      - name: Yayinla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir out
+          cp android/app/build/outputs/apk/${{ steps.k.outputs.dizin }}/release/*.apk "out/${{ steps.k.outputs.ad }}"
+          ls -la out
+          gh release delete "${{ steps.k.outputs.etiket }}" -y --cleanup-tag 2>/dev/null || true
+          sleep 5
+          gh release create "${{ steps.k.outputs.etiket }}" "out/${{ steps.k.outputs.ad }}" --title "${{ steps.k.outputs.baslik }} (derleme $GITHUB_RUN_NUMBER)" --notes "Telefona indirip kur; yeni sürüm eskisinin üstüne kurulur." --latest
+      - name: Taslak surumleri duzelt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 3
+          for id in $(gh api "repos/$GITHUB_REPOSITORY/releases" --jq '.[] | select(.draft) | .id'); do
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$id" -f draft=false -f tag_name="${{ steps.k.outputs.etiket }}" >/dev/null 2>&1 || gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id" || true
+          done
