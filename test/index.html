@@ -10,7 +10,7 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./yalikent-icon-192.png">
 <link rel="apple-touch-icon" href="./yalikent-icon-192.png">
-<title>YALIKENT — Açık Dünya v0.11 (2026-11-29-A)</title>
+<title>YALIKENT — Açık Dünya v0.11 (2026-11-29-B)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -357,7 +357,7 @@ body.lite #vig{box-shadow:inset 0 0 18vmax rgba(4,5,10,.72)}
             <button class="ghost" id="wipe">Kaydı sil</button>
           </div>
           <p class="note" style="margin-top:10px">
-            Yüklü sürüm: <b style="color:var(--amber)">2026-11-29-A</b><br>
+            Yüklü sürüm: <b style="color:var(--amber)">2026-11-29-B</b><br>
             Oyuncu: <b style="color:var(--teal)" id="menuName">—</b></p>
         </div>
       </div>
@@ -381,7 +381,7 @@ body.lite #vig{box-shadow:inset 0 0 18vmax rgba(4,5,10,.72)}
            autocomplete="off" autocorrect="off" spellcheck="false">
     <div class="gerr" id="gerr"></div>
     <button class="cta" id="gstart">Devam</button>
-    <div class="gver">Yüklü sürüm: <b>2026-11-29-A</b></div>
+    <div class="gver">Yüklü sürüm: <b>2026-11-29-B</b></div>
   </div>
 </div>
 <div id="load">Şehir kuruluyor</div>
@@ -435,7 +435,7 @@ const TMP={x:0,z:0};   /* her karede yeni nesne üretmemek için ortak tampon */
 /* rıhtım duvarının dış yüzü: bunun ötesi deniz */
 const DENIZ_X=SEA_I*CELL+ROAD/2;
 let yuzT=0, nefesUyari=false;   /* suda geçen süre ve nefes uyarısı */
-const VERSION="2026-11-29-A";
+const VERSION="2026-11-29-B";
 let quality=MOBILE?"mid":"high";
 /* budget = ekrana çizilecek azami piksel sayısı (projeksiyon/4K için kritik) */
 const QSET={low:{px:1,shadow:false,rain:600,ped:12,dog:2,cat:2,bird:12,car:14,fog:1.35,budget:900000},
@@ -3750,5 +3750,7 @@ function frame(now){
 requestAnimationFrame(frame);
 })();
 </script>
+<!-- Admin Paneli > uygulama seçici > yalikent: bakım modu, kullanıma kapalı, duyuru bandı (bkz. futbol-ligi/ortak/uygulama-ayar.js) -->
+<script src="https://azataslan065-png.github.io/futbol-ligi/ortak/uygulama-ayar.js" data-uygulama="yalikent" defer></script>
 </body>
 </html>
