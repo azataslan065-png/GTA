@@ -10,7 +10,7 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./yalikent-icon-192.png">
 <link rel="apple-touch-icon" href="./yalikent-icon-192.png">
-<title>YALIKENT — Açık Dünya v0.10 (2026-09-11-J)</title>
+<title>YALIKENT — Açık Dünya v0.11 (2026-11-29-A)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -77,7 +77,9 @@ body.photo #pads{opacity:.14}
 #pads{position:fixed;inset:0;z-index:5;display:none}
 #pads.on{display:block}
 #stick{position:absolute;left:0;bottom:0;width:38vw;height:70vh}
-#look{position:absolute;right:0;top:0;width:46vw;height:52vh}
+/* Bakış alanı buton kolonunun ÜSTÜNDE kalır: eskiden 52vh yüksekliğiyle
+   sağdaki butonların aralarına taşıyor, parmak kayınca kamera dönüyordu. */
+#look{position:absolute;right:0;top:0;width:46vw;height:min(44vh,calc(100% - 240px))}
 #ring,#knob{position:absolute;border-radius:50%;opacity:0;pointer-events:none}
 #ring{width:104px;height:104px;border:2px solid rgba(236,233,225,.22);margin:-52px 0 0 -52px}
 #knob{width:46px;height:46px;background:rgba(63,224,192,.42);margin:-23px 0 0 -23px}
@@ -87,30 +89,65 @@ body.photo #pads{opacity:.14}
 .tbtn:active{background:rgba(63,224,192,.3);transform:scale(.94)}
 .tbtn.big{width:66px;height:66px;font-size:12px}
 .tbtn.sm{width:48px;height:48px;font-size:10px}
+/* araç kullanırken parmak gaz/fren arasında geziyor: butonlar büyütülür */
+body.surus .tbtn.big{width:80px;height:80px;font-size:13px}
+body.surus .tbtn.sm{width:58px;height:58px;font-size:11px}
 #tUse{right:calc(var(--sr) + 20px);bottom:calc(var(--sb) + 108px)}
 /* araçta olmayan tuşlar tamamen kaybolmasın, sönük ve tepkisiz kalsın:
    düzen yerinde durursa başparmak kas hafizasını kaybetmiyor */
 .tbtn.yok{opacity:.12;pointer-events:none}
+.row.yok{display:none}
 #tGas{right:calc(var(--sr) + 96px);bottom:calc(var(--sb) + 60px)}
 #tBrk{right:calc(var(--sr) + 96px);bottom:calc(var(--sb) + 132px)}
 #tHorn{right:calc(var(--sr) + 168px);bottom:calc(var(--sb) + 46px)}
 #tCam{right:calc(var(--sr) + 168px);bottom:calc(var(--sb) + 104px)}
 #tJob{right:calc(var(--sr) + 20px);bottom:calc(var(--sb) + 186px)}
-#tMenu{left:calc(var(--sl) + 14px);top:calc(var(--st) + 76px);width:44px;height:44px;font-size:9px}
+#tHand{right:calc(var(--sr) + 236px);bottom:calc(var(--sb) + 60px)}
+/* Eskiden top+76px ile soldaki para/FPS yazılarının tam üstüne biniyordu. */
+#tMenu{left:calc(var(--sl) + 118px);top:calc(var(--st) + 6px);width:46px;height:46px;font-size:9px}
 
 /* ── menü ── */
 #menu{position:fixed;inset:0;z-index:8;background:rgba(6,7,14,.93);backdrop-filter:blur(10px);
   display:flex;align-items:center;justify-content:center;padding:14px}
 #menu.hide{display:none}
-.panel{width:min(880px,100%);max-height:92vh;overflow:auto;background:rgba(11,13,22,.95);
-  border:1px solid rgba(236,233,225,.14);padding:20px 22px;
-  display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+/* Eski düzen: tek sütun yığını, her şey üst üste, telefonda uzun kaydırma ve
+   küçük dokunma hedefleri. Yeni düzen: üstte başlık + "Şehre çık", altında
+   sekmeler, her sekme kendi içinde iki kolon. */
+.panel{width:min(900px,100%);max-height:94vh;background:rgba(11,13,22,.95);
+  border:1px solid rgba(236,233,225,.14);padding:16px 20px;
+  display:flex;flex-direction:column;gap:0;min-height:0}
 .panel .full{grid-column:1/-1}
+.phead{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.phead h1{margin:2px 0 0}
+.tabs{display:flex;gap:2px;margin-top:12px;overflow-x:auto;flex:0 0 auto;
+  border-bottom:1px solid rgba(236,233,225,.16);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs div{flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  min-height:42px;padding:0 15px;cursor:pointer;white-space:nowrap;
+  font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--dim);border-bottom:2px solid transparent;
+  background:rgba(255,255,255,.02)}
+.tabs div.on{color:var(--amber);border-bottom-color:var(--amber);background:rgba(232,163,61,.07)}
+.sheet{flex:1 1 auto;min-height:0;overflow:auto;padding:12px 2px 2px}
+.tp{display:none}
+.tp.on{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+.tp h2:first-child{margin-top:0}
+@media (max-width:640px){ .tp.on{grid-template-columns:1fr} }
 .panel h1{font-size:clamp(30px,7vw,52px);line-height:.92;letter-spacing:.01em;margin:2px 0 6px}
 .panel h1 b{color:var(--amber)}
 h2{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.3em;color:var(--teal);
   text-transform:uppercase;margin:16px 0 8px;border-bottom:1px solid rgba(236,233,225,.12);padding-bottom:5px}
 .row{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:14px}
+/* parmakla kullanılan cihazda satırlar ve kutular büyür */
+@media (pointer:coarse){
+  .row{padding:6px 0;font-size:15px}
+  .key{min-height:42px;min-width:76px;font-size:11px;display:flex;
+    align-items:center;justify-content:center}
+  .key.pad{min-width:52px}
+  .tabs div{min-height:48px;padding:0 17px;font-size:11px}
+  .seg div{padding:12px 6px;font-size:13px}
+  input[type=range]{height:34px}
+}
 .row .nm{flex:1;color:#cfd3e0}
 .key{font-family:'JetBrains Mono',monospace;font-size:10px;background:#1e2338;color:var(--paper);
   border:1px solid rgba(236,233,225,.16);padding:4px 8px;min-width:62px;text-align:center;cursor:pointer}
@@ -122,7 +159,7 @@ h2{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.3em;colo
 .seg div{flex:1;text-align:center;padding:6px;font-size:12px;letter-spacing:.08em;
   border:1px solid rgba(236,233,225,.2);cursor:pointer;text-transform:uppercase}
 .seg div.on{background:var(--teal);color:#0b1a18;border-color:var(--teal);font-weight:700}
-.actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
 button.cta{background:var(--amber);color:#141726;border:0;font-family:'Saira Condensed',sans-serif;
   font-weight:700;font-size:17px;letter-spacing:.14em;text-transform:uppercase;padding:12px 28px;cursor:pointer}
 button.ghost{background:transparent;color:var(--paper);border:1px solid rgba(236,233,225,.3);
@@ -140,7 +177,8 @@ input[type=range]{flex:1;accent-color:var(--teal)}
   background:var(--ink);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.34em;
   color:var(--dim);text-transform:uppercase}
 #load.hide{display:none}
-@media (max-height:430px){ .panel{padding:14px 18px} .row{font-size:13px;padding:2px 0} h2{margin:10px 0 6px} }
+@media (max-height:430px){ .panel{padding:10px 16px} .row{font-size:13px;padding:3px 0}
+  h2{margin:8px 0 5px} .panel h1{font-size:26px} .sheet{padding-top:8px} }
 
 /* ── giriş ekranı ── */
 input[type=text]{user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}
@@ -166,12 +204,20 @@ input[type=text]{user-select:text;-webkit-user-select:text;-webkit-touch-callout
 #fps{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--dim);letter-spacing:.14em}
 #who{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.2em;color:var(--teal);
   text-transform:uppercase}
+/* APK kanal bandı: test sürümü kök sürümden bakışta ayrılsın */
+#kanal{position:fixed;top:0;left:0;right:0;z-index:17;display:none;
+  background:var(--amber);color:#141726;text-align:center;
+  font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.3em;
+  text-transform:uppercase;padding:3px 0;pointer-events:none}
+body.kanal-test #kanal{display:block}
+body.kanal-test #tl,body.kanal-test #tr,body.kanal-test #mission{margin-top:14px}
 body.lite #grain{display:none}
 body.lite #vig{box-shadow:inset 0 0 18vmax rgba(4,5,10,.72)}
 </style>
 </head>
 <body>
 <div id="bars"></div><div id="vig"></div><div id="grain"></div><div id="flash"></div>
+<div id="kanal">Test sürümü</div>
 
 <div class="hud" id="tl">
   <div class="lbl">Yalıkent</div>
@@ -203,56 +249,119 @@ body.lite #vig{box-shadow:inset 0 0 18vmax rgba(4,5,10,.72)}
   <div class="tbtn sm" id="tHorn">Korna</div>
   <div class="tbtn sm" id="tCam">Kam</div>
   <div class="tbtn sm" id="tJob">İş</div>
+  <div class="tbtn sm" id="tHand">El fr.</div>
   <div class="tbtn" id="tMenu">Menü</div>
 </div>
 
 <div id="menu" class="hide">
   <div class="panel">
-    <div class="full">
-      <div class="lbl">Sinematik açık dünya · v0.10</div>
-      <h1>YALI<b>KENT</b></h1>
-      <p class="note">Liman şehri. Gün batıyor, martılar alçalıyor, sokak lambaları yanmak üzere.
-      İş al, para kazan, hava değişsin diye bekle.</p>
-    </div>
-
-    <div>
-      <h2>Kontroller — kutuya dokun, yeni tuşa bas</h2>
-      <div id="binds"></div>
-    </div>
-
-    <div>
-      <h2>Oyun kolu</h2>
-      <div class="note" id="padstat">Kol aranıyor… bağlayıp bir tuşa bas.</div>
-      <div class="row"><div class="nm">Ölü bölge</div><input id="dz" type="range" min="5" max="40" value="18"><div class="key" id="dzv">0.18</div></div>
-      <div class="row"><div class="nm">Bakış hassasiyeti</div><input id="sens" type="range" min="20" max="200" value="100"><div class="key" id="sensv">1.00</div></div>
-      <div class="row"><div class="nm">Bakış yumuşatma</div><input id="smo" type="range" min="0" max="90" value="45"><div class="key" id="smov">0.45</div></div>
-      <div class="row"><div class="nm">Y ekseni ters</div><div class="key" id="invy">Kapalı</div></div>
-      <div class="row"><div class="nm">Sağ çubuk ekseni</div><div class="key" id="axm">Oto</div></div>
-      <div class="row"><div class="nm">Çubukları ortala</div><div class="key" id="cal">Kalibre et</div></div>
-
-      <h2>Görüntü ve ses</h2>
-      <div class="seg" id="qual"><div data-q="low">Düşük</div><div data-q="mid" class="on">Orta</div><div data-q="high">Yüksek</div></div>
-      <div class="row" style="margin-top:8px"><div class="nm">Otomatik çözünürlük</div><div class="key" id="ares">Açık</div></div>
-      <div class="row"><div class="nm">FPS hedefi</div><div class="key" id="fpst">60</div></div>
-      <div class="row"><div class="nm">Film efekti (gren)</div><div class="key" id="fxv">Açık</div></div>
-      <div class="row"><div class="nm">FPS göster</div><div class="key" id="fpsv">Açık</div></div>
-      <div class="row"><div class="nm">Ses seviyesi</div><input id="vol" type="range" min="0" max="100" value="70"><div class="key" id="volv">70</div></div>
-      <div class="row"><div class="nm">Tam ekran + yatay kilit</div><div class="key" id="fsv">Açık</div></div>
-    </div>
-
-    <div class="full actions">
+    <div class="phead">
+      <div>
+        <div class="lbl">Sinematik açık dünya · v0.11</div>
+        <h1>YALI<b>KENT</b></h1>
+      </div>
       <button class="cta" id="play">Şehre çık</button>
-      <button class="ghost" id="reset">Tuşları sıfırla</button>
-      <button class="ghost" id="wipe">Kaydı sil</button>
     </div>
-    <p class="note full" style="margin-top:8px">
-      Yüklü sürüm: <b style="color:var(--amber)">2026-09-11-J</b> ·
-      Oyuncu: <b style="color:var(--teal)" id="menuName">—</b><br>
-      Fare için tuvale tıkla · <b style="color:var(--paper)">Esc</b> menü ·
-      <b style="color:var(--paper)">T</b> zamanı hızlandır ·
-      <b style="color:var(--paper)">J</b> iş al · <b style="color:var(--paper)">V</b> kamera ·
-      <b style="color:var(--paper)">P</b> fotoğraf
-    </p>
+
+    <div class="tabs" id="tabs">
+      <div data-t="kon" class="on">Kontroller</div>
+      <div data-t="kol">Oyun kolu</div>
+      <div data-t="gor">Görüntü</div>
+      <div data-t="ses">Ses</div>
+      <div data-t="oyn">Oyun</div>
+    </div>
+
+    <div class="sheet">
+      <!-- ── KONTROLLER ── -->
+      <div class="tp on" data-t="kon">
+        <div class="full"><h2>Kutuya dokun, sonra yeni tuşa bas</h2></div>
+        <div id="binds"></div>
+        <div>
+          <h2>Kısayollar</h2>
+          <p class="note">Fare için tuvale tıkla · <b style="color:var(--paper)">Esc</b> menü ·
+          <b style="color:var(--paper)">T</b> zamanı hızlandır ·
+          <b style="color:var(--paper)">J</b> iş al · <b style="color:var(--paper)">V</b> kamera ·
+          <b style="color:var(--paper)">P</b> fotoğraf</p>
+          <h2>Yeni</h2>
+          <p class="note">El freni artık ayrı tuşta. Yayada aynı tuş zıplatır.
+          Fren tuşu önce durdurur, araç durunca geri vitese geçer.
+          Kamera: Takip · Omuz · Kaput · Tampon · İç · Sinematik · Foto.</p>
+        </div>
+      </div>
+
+      <!-- ── OYUN KOLU ── -->
+      <div class="tp" data-t="kol">
+        <div class="full"><div class="note" id="padstat">Kol aranıyor… bağlayıp bir tuşa bas.</div></div>
+        <div>
+          <h2>Çubuklar</h2>
+          <div class="row"><div class="nm">Ölü bölge</div><input id="dz" type="range" min="5" max="40" value="18"><div class="key" id="dzv">0.18</div></div>
+          <div class="row"><div class="nm">Bakış hassasiyeti</div><input id="sens" type="range" min="20" max="200" value="100"><div class="key" id="sensv">1.00</div></div>
+          <div class="row"><div class="nm">Bakış yumuşatma</div><input id="smo" type="range" min="0" max="90" value="45"><div class="key" id="smov">0.45</div></div>
+        </div>
+        <div>
+          <h2>Eksen</h2>
+          <div class="row"><div class="nm">Y ekseni ters</div><div class="key" id="invy">Kapalı</div></div>
+          <div class="row"><div class="nm">Sağ çubuk ekseni</div><div class="key" id="axm">Oto</div></div>
+          <div class="row"><div class="nm">Çubukları ortala</div><div class="key" id="cal">Kalibre et</div></div>
+          <p class="note">Sağ çubuk kendiliğinden bulunur. Artık tetiğe dokunmak
+          ekseni kilitlemiyor; yalnız iki yöne de hareket eden eksen çubuk sayılır.</p>
+        </div>
+      </div>
+
+      <!-- ── GÖRÜNTÜ ── -->
+      <div class="tp" data-t="gor">
+        <div class="full"><h2>Kalite</h2>
+          <div class="seg" id="qual"><div data-q="low">Düşük</div><div data-q="mid" class="on">Orta</div><div data-q="high">Yüksek</div></div>
+        </div>
+        <div>
+          <h2>Akıcılık</h2>
+          <div class="row"><div class="nm">Otomatik çözünürlük</div><div class="key" id="ares">Açık</div></div>
+          <div class="row"><div class="nm">FPS hedefi</div><div class="key" id="fpst">60</div></div>
+          <div class="row"><div class="nm">FPS göster</div><div class="key" id="fpsv">Açık</div></div>
+        </div>
+        <div>
+          <h2>Ekran</h2>
+          <div class="row"><div class="nm">Film efekti (gren)</div><div class="key" id="fxv">Açık</div></div>
+          <div class="row"><div class="nm">Tam ekran + yatay kilit</div><div class="key" id="fsv">Açık</div></div>
+        </div>
+      </div>
+
+      <!-- ── SES ── -->
+      <div class="tp" data-t="ses">
+        <div>
+          <h2>Ses</h2>
+          <div class="row"><div class="nm">Ses seviyesi</div><input id="vol" type="range" min="0" max="100" value="70"><div class="key" id="volv">70</div></div>
+          <div class="row"><div class="nm">Türkçe seslendirme</div><div class="key" id="sesv">Açık</div></div>
+        </div>
+        <div>
+          <h2>Not</h2>
+          <p class="note">Seslendirme cihazın kendi Türkçe sesini kullanır:
+          ek dosya indirmez, çevrimdışı çalışır. Cihazda Türkçe ses yoksa
+          satırda yazar ve sessiz kalır.</p>
+        </div>
+      </div>
+
+      <!-- ── OYUN ── -->
+      <div class="tp" data-t="oyn">
+        <div>
+          <h2>Yalıkent</h2>
+          <p class="note">Liman şehri. Gün batıyor, martılar alçalıyor,
+          sokak lambaları yanmak üzere. İş al, para kazan, hava değişsin diye bekle.</p>
+          <div class="row"><div class="nm">Polis zekâsı</div><div class="key" id="zeka">—</div></div>
+          <div class="row yok" id="gncRow"><div class="nm">Güncelleme</div><div class="key" id="gnc">Uygulama Merkezi</div></div>
+        </div>
+        <div>
+          <h2>Kayıt</h2>
+          <div class="actions">
+            <button class="ghost" id="reset">Tuşları sıfırla</button>
+            <button class="ghost" id="wipe">Kaydı sil</button>
+          </div>
+          <p class="note" style="margin-top:10px">
+            Yüklü sürüm: <b style="color:var(--amber)">2026-11-29-A</b><br>
+            Oyuncu: <b style="color:var(--teal)" id="menuName">—</b></p>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -265,14 +374,14 @@ body.lite #vig{box-shadow:inset 0 0 18vmax rgba(4,5,10,.72)}
 </div>
 <div id="gate">
   <div class="gbox">
-    <div class="lbl">Sinematik açık dünya · v0.10</div>
+    <div class="lbl">Sinematik açık dünya · v0.11</div>
     <h1>YALI<b>KENT</b></h1>
     <label class="gl" for="pname">İsmini yaz</label>
     <input id="pname" type="text" maxlength="16" placeholder="örn. Deniz"
            autocomplete="off" autocorrect="off" spellcheck="false">
     <div class="gerr" id="gerr"></div>
     <button class="cta" id="gstart">Devam</button>
-    <div class="gver">Yüklü sürüm: <b>2026-09-11-J</b></div>
+    <div class="gver">Yüklü sürüm: <b>2026-11-29-A</b></div>
   </div>
 </div>
 <div id="load">Şehir kuruluyor</div>
@@ -285,6 +394,9 @@ if("serviceWorker" in navigator) addEventListener("load",()=>{
 });
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<!-- yapay zekâ yönlendirme kütüphanesi (MIT). Yüklenmezse oyun yedek
+     sistemle çalışmaya devam eder, açılışta durumu bildirir. -->
+<script src="https://cdn.jsdelivr.net/npm/yuka@0.7.8/build/yuka.min.js"></script>
 <script>
 (() => {
 "use strict";
@@ -320,7 +432,10 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
 const TAU=Math.PI*2, dist2=(ax,az,bx,bz)=>(ax-bx)*(ax-bx)+(az-bz)*(az-bz);
 const TMP={x:0,z:0};   /* her karede yeni nesne üretmemek için ortak tampon */
-const VERSION="2026-09-11-J";
+/* rıhtım duvarının dış yüzü: bunun ötesi deniz */
+const DENIZ_X=SEA_I*CELL+ROAD/2;
+let yuzT=0, nefesUyari=false;   /* suda geçen süre ve nefes uyarısı */
+const VERSION="2026-11-29-A";
 let quality=MOBILE?"mid":"high";
 /* budget = ekrana çizilecek azami piksel sayısı (projeksiyon/4K için kritik) */
 const QSET={low:{px:1,shadow:false,rain:600,ped:12,dog:2,cat:2,bird:12,car:14,fog:1.35,budget:900000},
@@ -348,7 +463,8 @@ const store={
 const ACTIONS=[
   ["fwd","İleri","KeyW",12],["back","Geri","KeyS",13],
   ["left","Sol","KeyA",14],["right","Sağ","KeyD",15],
-  ["sprint","Koş / Gaz","ShiftLeft",7],["brake","Fren / El freni","Space",6],
+  ["sprint","Koş / Gaz","ShiftLeft",7],["brake","Fren / geri vites","Space",6],
+  ["hand","El freni / zıpla","ControlLeft",-1],
   ["use","Araca bin / in","KeyF",0],["horn","Korna","KeyE",1],
   ["job","İş al / bırak","KeyJ",4],["cam","Kamera modu","KeyV",5],
   ["cine","Sinematik bant","KeyC",3],["time","Zamanı hızlandır","KeyT",2],
@@ -374,10 +490,10 @@ const padDpad={u:false,d:false,l:false,r:false};
 let padCal=[], padCalDone=false, padId="", padOn=false;
 let axisMode="auto";                       /* auto | a23 | a34 | a25 */
 const AXPAIR={a23:[2,3],a34:[3,4],a25:[2,5]};
-let lookPair=[2,3], lookLocked=false; const axPeak=[];
+let lookPair=[2,3], lookLocked=false; const axPeak=[], axMin=[];
 
 addEventListener("gamepadconnected",e=>{ pad=e.gamepad.index; padId=e.gamepad.id||"";
-  padCalDone=false; lookLocked=false; axPeak.length=0;
+  padCalDone=false; lookLocked=false; axPeak.length=0; axMin.length=0;
   feed("Oyun kolu bağlandı","kol"); });
 addEventListener("gamepaddisconnected",()=>{ pad=null; padCalDone=false; padOn=false;
   document.getElementById("padstat").textContent="Kol bağlantısı kesildi."; });
@@ -432,15 +548,22 @@ function readDpad(g){
 function pickLookPair(g){
   if(axisMode!=="auto"){ lookPair=AXPAIR[axisMode]||[2,3]; return; }
   if(lookLocked) return;
+  /* Tetikler (çoğu kolda eksen 2 ve 5) durağanda bir uçta bekler ve yalnız
+     tek yöne gider; analog çubuk ortada durur, iki yöne de savrulur.
+     Eskiden tek yönlü bir sıçrama da ekseni KALICI kilitliyordu: kullanıcı
+     yanlışlıkla tetiğe dokunursa sağ çubuk ömür boyu tetiğe bağlı kalıyordu.
+     Artık bir eksen ancak iki yöne de gittiyse çubuk sayılıyor. */
   for(let i=2;i<Math.min(g.axes.length,6);i++){
-    const v=Math.abs(rawAxis(g,i));
+    const v=rawAxis(g,i);
     if(!(axPeak[i]>=0)) axPeak[i]=0;
+    if(!(axMin[i]<=0)) axMin[i]=0;
     if(v>axPeak[i]) axPeak[i]=v;
+    if(v<axMin[i]) axMin[i]=v;
   }
-  const mv=i=>(axPeak[i]||0)>.35;
-  if(mv(2)&&mv(3)) { lookPair=[2,3]; lookLocked=true; }
-  else if(mv(3)&&mv(4)) { lookPair=[3,4]; lookLocked=true; feed("Bakış ekseni: 3·4","kol"); }
-  else if(mv(2)&&mv(5)) { lookPair=[2,5]; lookLocked=true; feed("Bakış ekseni: 2·5","kol"); }
+  const cubuk=i=>(axPeak[i]||0)>.4&&(axMin[i]||0)<-.4;
+  if(cubuk(2)&&cubuk(3)) { lookPair=[2,3]; lookLocked=true; }
+  else if(cubuk(3)&&cubuk(4)) { lookPair=[3,4]; lookLocked=true; feed("Bakış ekseni: 3·4","kol"); }
+  else if(cubuk(2)&&cubuk(5)) { lookPair=[2,5]; lookLocked=true; feed("Bakış ekseni: 2·5","kol"); }
 }
 function pollPad(){
   const g=gp();
@@ -522,8 +645,17 @@ if(MOBILE){
   st.addEventListener("touchend",send,{passive:false}); st.addEventListener("touchcancel",send,{passive:false});
   /* bakış alanı tek parmağa kilitlenir: ikinci parmak değince kamera sıçramaz */
   const lk=document.getElementById("look"); let lid=null; const lastP={x:0,y:0};
+  /* Parmak bir butonun kenarına denk gelirse bakış alanı devralmasın:
+     dokunuş noktası görünür bir butonun içindeyse yok sayılır. */
+  const butonlar=["tUse","tGas","tBrk","tHorn","tCam","tJob","tHand","tMenu"]
+    .map(i=>document.getElementById(i)).filter(Boolean);
+  const butonaMi=(x,y)=>butonlar.some(b=>{
+    if(b.classList.contains("yok")) return false;
+    const r=b.getBoundingClientRect();
+    return x>=r.left-10&&x<=r.right+10&&y>=r.top-10&&y<=r.bottom+10; });
   lk.addEventListener("touchstart",e=>{e.preventDefault();
     if(lid!==null) return; const t=e.changedTouches[0];
+    if(butonaMi(t.clientX,t.clientY)) return;
     lid=t.identifier; lastP.x=t.clientX; lastP.y=t.clientY;},{passive:false});
   lk.addEventListener("touchmove",e=>{e.preventDefault();
     if(lid===null) return;
@@ -540,7 +672,7 @@ if(MOBILE){
     el.addEventListener("touchend",off,{passive:false}); el.addEventListener("touchcancel",off,{passive:false}); };
   const tapB=(id,act)=>{ const el=document.getElementById(id);
     el.addEventListener("touchstart",e=>{e.preventDefault();tapBtn[act]=true;},{passive:false}); };
-  holdBtn("tGas","sprint"); holdBtn("tBrk","brake");
+  holdBtn("tGas","sprint"); holdBtn("tBrk","brake"); holdBtn("tHand","hand");
   tapB("tUse","use"); tapB("tHorn","horn"); tapB("tCam","cam"); tapB("tJob","job"); tapB("tMenu","menu");
 }
 
@@ -605,6 +737,10 @@ const sfx={
   gull(){ beep(1500,900,.18,"triangle",.05); },
   door(){ noiseHit(.12,900,.18); },
   tick(){ beep(1200,null,.04,"square",.06); },
+  /* lastik ve fren sesleri (2. not §8) */
+  lastik(v){ noiseHit(.26,2600,clamp(v/40,.05,.20)); },
+  fren(v){ noiseHit(.2,3400,clamp(v/50,.04,.14)); },
+  su(){ noiseHit(.3,700,.16); },
 };
 function audioFrame(dt){
   if(!A.on) return;
@@ -612,8 +748,13 @@ function audioFrame(dt){
   A.master.gain.value+= (tgt-A.master.gain.value)*Math.min(1,6*dt);
   // motor
   let rpm=0, load=0;
-  if(inCar){ const v=Math.abs(inCar.v); rpm=40+ (v%12)*11 + Math.min(v,34)*3.4;
-    load=clamp(.05+v/34*.16,0,.22); if(inCar.dead) load*=.2; }
+  if(inCar){ const v=Math.abs(inCar.v);
+    /* devir artık gaz pedalına da bağlı: boşta düşük, gaza basınca yükselir */
+    const ped=inCar.pedal||0;
+    rpm=40+ (v%12)*11 + Math.min(v,34)*3.4 + ped*54;
+    load=clamp(.05+v/34*.16+ped*.05,0,.26);
+    if(inCar.vites===-1) rpm*=.82;
+    if(inCar.dead) load*=.2; }
   A.eng.o1.frequency.value=lerp(A.eng.o1.frequency.value, 45+rpm, Math.min(1,10*dt));
   A.eng.o2.frequency.value=A.eng.o1.frequency.value*.5;
   A.eng.f.frequency.value=500+rpm*4;
@@ -664,10 +805,12 @@ function applyFx(){ document.body.classList.toggle("lite",!fxOn||quality==="low"
 applyScale(); applyFx();
 document.body.insertBefore(renderer.domElement,document.body.firstChild);
 renderer.domElement.addEventListener("click",()=>{
-  if(!MOBILE && menuEl.classList.contains("hide")) renderer.domElement.requestPointerLock();
+  if(!MOBILE && menuEl.classList.contains("hide")) kilitIste();
 });
 
 const scene=new THREE.Scene();
+/* Fare kilidi istenirken tarayıcı reddederse (ör. kullanıcı dokunuşu yoksa) oyun hata ekranına düşmesin */
+function kilitIste(){ try{ const r=renderer.domElement.requestPointerLock(); if(r&&r.catch) r.catch(()=>{}); }catch(e){} }
 const camera=new THREE.PerspectiveCamera(56,innerWidth/innerHeight,.35,1500);
 scene.fog=new THREE.FogExp2(0x223047,.0042);
 const hemi=new THREE.HemisphereLight(0x9fbede,0x2a2a33,.55); scene.add(hemi);
@@ -1285,9 +1428,13 @@ function icMekanKur(){
     scene.add(l);
   }
 }
-/* bina kapısı kaydet: yerel +Z cepheye bakıyor */
-function kapiEkle(tip,cx,cz,ry,derinlik){
-  kapilar.push({x:cx+Math.sin(ry)*derinlik,z:cz+Math.cos(ry)*derinlik,tip,ry});
+/* bina kapısı kaydet: yerel +Z cepheye bakıyor.
+   kurum alanı hangi KURUM olduğunu söyler ("hastane", "karakol"…); tip ise
+   hangi iç mekâna açıldığını ("kurum", "dukkan", "daire"). Eskiden yalnız
+   tip saklanıyordu ve haritadaki hastaneyi bulmanın yolu yoktu. */
+function kapiEkle(tip,cx,cz,ry,derinlik,kurum){
+  kapilar.push({x:cx+Math.sin(ry)*derinlik,z:cz+Math.cos(ry)*derinlik,tip,ry,
+                kurum:kurum||null});
 }
 function kurumYerlestir(tip,L){
   kurumSayac[tip]=(kurumSayac[tip]||0)+1;
@@ -1303,7 +1450,7 @@ function kurumYerlestir(tip,L){
   trs(YTABAN,cx,0,cz,0,ry,0);
   KURUM[tip](en*.92,boy*.92);
   kapiEkle(tip==="dukkanlar"||tip==="market"||tip==="eczane"||tip==="kahvehane"?"dukkan":"kurum",
-           cx,cz,ry,boy/2+.9);
+           cx,cz,ry,boy/2+.9,tip);
 }
 
 function buildCity(){
@@ -1320,7 +1467,9 @@ function buildCity(){
   water.position.set(SEA_I*CELL+ROAD/2+450,-.35,WORLD/2);
   scene.add(water);
   // rıhtım duvarı (araç denize düşmesin)
-  addRect({x:SEA_I*CELL+ROAD/2,z:0,w:6,d:WORLD,rihtim:true});
+  /* Duvar 6 m idi: yüksek hızda araç içine saplanıp sıkışabiliyordu.
+     Kalınlaştırıldı ve çarpışmada sert geri tepiyor. */
+  addRect({x:SEA_I*CELL+ROAD/2,z:0,w:11,d:WORLD,rihtim:true,sert:true});
   const quay=new THREE.Mesh(new THREE.BoxGeometry(6,1.6,WORLD),
     new THREE.MeshStandardMaterial({color:0x6d6a62,roughness:.95}));
   quay.position.set(SEA_I*CELL+ROAD/2+3,.4,WORLD/2); quay.receiveShadow=true; castsShadow(quay);
@@ -1328,7 +1477,7 @@ function buildCity(){
   /* Liman. Her tekne kendi içinde tek mesh'e birleştiriliyor (sallanması için
      ayrı nesne olmak zorunda), iskele ve şamandıralar ise şehrin ortak
      kovalarına giriyor — böylece 16 tekne toplam 16 çizim çağrısı tutuyor. */
-  const DENIZ_X=SEA_I*CELL+ROAD/2;
+  /* DENIZ_X artık üstte, tek yerde tanımlı */
   const tekneMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.65,metalness:.05});
   const TEKNE=[
     {uz:9, en:3.2,yuk:1.6,kab:[3,1.6,2.4],  ek:0},
@@ -1966,12 +2115,15 @@ function writeCar(c){
     for(let i=0;i<4;i++){ rigHide(tekMesh.lastik,k*4+i); rigHide(tekMesh.jant,k*4+i); }
     return;
   }
-  const kokM=rigRoot(c.x,c.y||0,c.z,-c.ang-(c.drift||0),0);
+  /* Gövde virajda yatıyor (süspansiyon), tekerlekler yatmıyor: bu yüzden
+     iki ayrı kök matrisi var. */
+  const govdeM=rigRoot(c.x,c.y||0,c.z,-c.ang-(c.drift||0),c.yat||0).clone();
   for(const q of SINIF){
-    if(q===S){ q.boya.setMatrixAt(k,kokM); q.detay.setMatrixAt(k,kokM);
-               q.far.setMatrixAt(k,kokM); q.stop.setMatrixAt(k,kokM); }
+    if(q===S){ q.boya.setMatrixAt(k,govdeM); q.detay.setMatrixAt(k,govdeM);
+               q.far.setMatrixAt(k,govdeM); q.stop.setMatrixAt(k,govdeM); }
     else { rigHide(q.boya,k); rigHide(q.detay,k); rigHide(q.far,k); rigHide(q.stop,k); }
   }
+  const kokM=rigRoot(c.x,c.y||0,c.z,-c.ang-(c.drift||0),0);
   const g=S.g, R=g.R, o=R;
   tekerYaz(tekMesh.lastik,k*4  ,kokM, g.dingil,R, g.tekZ,c.steer,c.spin,o);
   tekerYaz(tekMesh.lastik,k*4+1,kokM, g.dingil,R,-g.tekZ,c.steer,c.spin,o);
@@ -1981,8 +2133,8 @@ function writeCar(c){
   tekerYaz(tekMesh.jant,k*4+1,kokM, g.dingil,R,-g.tekZ-.015,c.steer,c.spin,o);
   tekerYaz(tekMesh.jant,k*4+2,kokM,-g.dingil,R, g.tekZ+.015,0,c.spin,o);
   tekerYaz(tekMesh.jant,k*4+3,kokM,-g.dingil,R,-g.tekZ-.015,0,c.spin,o);
-  if(c.cop){ rigPart(sirenMesh.s1,k,kokM,-.1,g.sirenY,.42);
-             rigPart(sirenMesh.s2,k,kokM,-.1,g.sirenY,-.42); }
+  if(c.cop){ rigPart(sirenMesh.s1,k,govdeM,-.1,g.sirenY,.42);
+             rigPart(sirenMesh.s2,k,govdeM,-.1,g.sirenY,-.42); }
   else { rigHide(sirenMesh.s1,k); rigHide(sirenMesh.s2,k); }
 }
 function carFlush(){
@@ -2008,7 +2160,8 @@ function newCar(k,cop,on){
   SINIF[cl.idx].boya.setColorAt(k,RIG.col.setHex(cop?0x1c2740:pick(CARCOL)));
   return {k,on:!!on,cl,cop:!!cop,i,j,dir:d,ang:Math.atan2(d.z,d.x),
     x:i*CELL+LO.x-d.x*rnd(6,40), z:j*CELL+LO.z-d.z*rnd(6,40),
-    y:0,v:0,sp:rnd(9,15),hp:100,dead:false,drift:0,spin:0,steer:0,chase:false};
+    y:0,v:0,sp:rnd(9,15),hp:100,dead:false,drift:0,spin:0,steer:0,chase:false,
+    yat:0,vites:1,vitesT:0,pedal:0,bekle:0};
 }
 function spawnCop(){
   for(const c of cars){
@@ -2198,6 +2351,19 @@ marker.add(mkRing); marker.add(mkDisc); marker.visible=false; scene.add(marker);
 let mission=null, passenger=null;
 const mTitle=document.getElementById("mtitle"), mSub=document.getElementById("msub"),
       mBox=document.getElementById("mission");
+/* Verilen noktanın yakınında engelsiz bir yer bul: müşteri artık binanın
+   ya da direğin içinde doğmuyor. */
+const BOS={x:0,z:0};
+function bosNokta(x,z,r){
+  for(let k=0;k<16;k++){
+    const a=k*(TAU/8), d=(k<8?2.6:5.2);
+    BOS.x=x+(k?Math.cos(a)*d:0); BOS.z=z+(k?Math.sin(a)*d:0);
+    if(BOS.x<4||BOS.z<4||BOS.x>DENIZ_X-3||BOS.z>WORLD-4) continue;
+    const t={x:BOS.x,z:BOS.z};
+    if(!pushOut(t,r||.8)){ BOS.x=t.x; BOS.z=t.z; return BOS; }
+  }
+  BOS.x=clamp(x,4,DENIZ_X-3); BOS.z=clamp(z,4,WORLD-4); return BOS;
+}
 function roadSpot(minDist){
   for(let k=0;k<40;k++){ const n=pick(roadNodes);
     if(dist2(n.x,n.z,player.x,player.z)>minDist*minDist) return {x:n.x+rnd(-8,8),z:n.z+rnd(-8,8)}; }
@@ -2213,7 +2379,8 @@ function startMission(){
       i:0,t:120,reward:420};
   } else if(type==="taksi"){
     const a=roadSpot(50), b=roadSpot(180);
-    passenger=placePed(peds[PED_MUSTERI],a.x+3,a.z+3);
+    const mp=bosNokta(a.x+3,a.z+3,.9);
+    passenger=placePed(peds[PED_MUSTERI],mp.x,mp.z);
     mission={type,name:"Taksi",stages:[
       {pos:a,txt:"Müşteriyi al",car:true},{pos:b,txt:"Müşteriyi bırak",car:true}],
       i:0,t:150,reward:360};
@@ -2234,8 +2401,10 @@ function updateMarker(){
 }
 function endMission(ok,msg){
   if(passenger){ passenger.on=false; passenger=null; }
-  if(ok){ money+=mission.reward; sfx.cash(); feed("Ödeme alındı: ₺"+mission.reward,"iş"); saveCfg(); }
-  else { sfx.fail(); feed(msg||"İş başarısız","iş"); }
+  if(ok){ money+=mission.reward; sfx.cash(); feed("Ödeme alındı: ₺"+mission.reward,"iş"); saveCfg();
+    konus("İş tamam. "+mission.reward+" lira kazandın",true); }
+  else { sfx.fail(); feed(msg||"İş başarısız","iş");
+    konus(msg||"İş başarısız",true); }
   mission=null; marker.visible=false; mBox.classList.remove("on");
 }
 function updateMission(dt,time){
@@ -2247,7 +2416,10 @@ function updateMission(dt,time){
   const s=mission.stages[mission.i];
   marker.rotation.y=time*.7; mkDisc.scale.setScalar(1+Math.sin(time*3)*.08);
   const near=dist2(player.x,player.z,s.pos.x,s.pos.z)<64;
-  if(near && (!s.car || inCar)){
+  /* Tekne de taşıttır: eskiden tekneyle işaretçiye gidilince görev
+     tetiklenmiyordu. */
+  const tasitta=inCar||inBoat;
+  if(near && (!s.car || tasitta)){
     sfx.tick(); mission.i++;
     if(mission.type==="taksi" && mission.i===1 && passenger){
       passenger.on=false; passenger=null; feed("Müşteri bindi","taksi"); }
@@ -2255,7 +2427,7 @@ function updateMission(dt,time){
       mission.reward=Math.round(mission.reward*(1+clamp(mission.t/120,0,.5)));
       endMission(true); return; }
     updateMarker();
-  } else if(near && s.car && !inCar) hintText="araca binmelisin";
+  } else if(near && s.car && !tasitta) hintText="bir taşıta binmelisin";
 }
 
 /* ═════════════════ zaman & hava ═════════════════ */
@@ -2306,6 +2478,7 @@ function setWeather(w){ weather=w;
 
 /* ═════════════════ hareket ═════════════════ */
 let hintText="", bakisSerbest=0;
+let YK_SEKME=null;
 const MOVE={x:0,y:0}, TMPA={x:0,z:0}, TMPB={x:0,z:0};
 function moveAxes(){
   let x=(held("right")?1:0)-(held("left")?1:0);
@@ -2329,9 +2502,12 @@ function kontrolModu(){
   const yaz=(id,metin,gizli)=>{ const e=g(id); if(!e) return;
     if(metin!==null) e.textContent=metin; e.classList.toggle("yok",!!gizli); };
   const foto=CAMS[camMode]==="Foto";
+  /* araçtayken butonlar büyür: parmak gaz ile fren arasında geziyor */
+  document.body.classList.toggle("surus",arac||!!inBoat);
   yaz("tUse",(arac||inBoat)?"İn":(iceride?"Çık":((yakinKapi||yakinGemi)?"Bin":"Bin")),false);
   yaz("tGas",(arac||inBoat)?"Gaz":"Koş",false);
-  yaz("tBrk","Fren",!arac&&!inBoat);
+  yaz("tBrk",arac?"Fren/geri":"Fren",!arac&&!inBoat);
+  yaz("tHand",arac?"El fr.":"Zıpla",!!inBoat||!!iceride);
   yaz("tHorn",foto?"Çek":"Korna",!arac&&!foto);
   yaz("tCam","Kam",false);
   yaz("tJob","İş",false);
@@ -2442,7 +2618,10 @@ function updatePlayer(dt,time){
     if(Math.abs(lookF.x)>.03||Math.abs(lookF.y)>.03) bakisSerbest=1.3;
     else bakisSerbest=Math.max(0,bakisSerbest-dt);
     if(bakisSerbest<=0){
-      const ang=inCar?inCar.ang:inBoat.userData.ang;
+      let ang=inCar?inCar.ang:inBoat.userData.ang;
+      /* Geri vitesteyken kamera gidilen yöne, yani arkaya baksın:
+         eskiden önü göstermeye çalışıyordu ve geri manevra kör gidiyordu. */
+      if(inCar&&inCar.v<-1.2) ang+=Math.PI;
       let d=(Math.PI/2-ang)-yaw;
       while(d>Math.PI)d-=TAU; while(d<-Math.PI)d+=TAU;
       const hiz=inCar?(1.7+clamp(Math.abs(inCar.v)/10,0,1)*3.0):2.2;
@@ -2457,7 +2636,7 @@ function updatePlayer(dt,time){
     u.v+=thr*7*dt; u.v*=Math.pow(.72,dt);
     u.v=clamp(u.v,-u.top*.35,u.top);
     if(Math.abs(u.v)>.3)
-      u.ang+=(-moveF.x)*.62*dt*clamp(Math.abs(u.v)/6,.25,1)*Math.sign(u.v);
+      u.ang+=moveF.x*.62*dt*clamp(Math.abs(u.v)/6,.25,1)*Math.sign(u.v);
     const nx=b.position.x+Math.cos(u.ang)*u.v*dt;
     const nz=b.position.z+Math.sin(u.ang)*u.v*dt;
     /* denizde kal */
@@ -2470,25 +2649,65 @@ function updatePlayer(dt,time){
     if(Math.abs(u.v)>3&&Math.random()<dt*10)
       puff(b.position.x-Math.cos(u.ang)*u.uz*.5,.3,b.position.z-Math.sin(u.ang)*u.uz*.5,
            SMOKE_TIRE,.5);
-    if(hp<100) hp=clamp(hp+dt*.5,0,100);
+    if(hp>0&&hp<100) hp=clamp(hp+dt*.5,0,100);
     return;
   }
   if(inCar){
     const c=inCar, cl=c.cl;
-    let thr=trig("sprint")-trig("brake");
-    if(Math.abs(thr)<.06) thr=-moveF.y;   /* tetik gürültüsü çubuğu bloklamasın */
+    /* ── VİTES ──
+       Eskiden fren tuşu aynı anda hem geri vites torku uyguluyor hem el
+       freni çekiyordu; düşük hızda geri gitmek isteyen oyuncunun aracı önce
+       duruyor sonra aniden geri fırlıyordu. Artık fren ile el freni ayrı
+       tuşta ve geri vitese geçmek için aracın durması gerekiyor. */
+    const gaz=trig("sprint"), fren=Math.max(trig("brake"),Math.max(0,moveF.y));
+    const ileriIstek=Math.max(gaz,Math.max(0,-moveF.y));
+    const hand=held("hand");
+    if(c.vites===undefined){ c.vites=1; c.vitesT=0; }
+    const durgun=Math.abs(c.v)<.9;
+    c.vitesT=Math.max(0,(c.vitesT||0)-dt);
+    if(c.vitesT<=0){
+      if(c.vites===1&&durgun&&fren>.25&&ileriIstek<.1){ c.vites=-1; c.vitesT=.32; }
+      else if(c.vites===-1&&durgun&&ileriIstek>.25){ c.vites=1; c.vitesT=.32; }
+    }
+    /* ── KADEMELİ GAZ ──
+       Gaz pedalı artık anında tam açılmıyor: ağır araç daha yavaş toparlıyor. */
+    const pedalIstek=(c.vites===1)?ileriIstek:fren;
+    c.pedal=(c.pedal||0); c.pedal+=(pedalIstek-c.pedal)*Math.min(1,(5.5/cl.mass)*dt);
+    if(c.pedal<.01) c.pedal=0;
+    /* ── HASARIN SÜRÜŞE ETKİSİ ──
+       Hurdaya yakın araç hem yavaş hem tutuşsuz: motor kaybı ve sağa çekme. */
+    const saglik=clamp((c.hp||100)/100,0,1);
+    const motorK=c.dead?.22:(.52+saglik*.48);
+    const tutusK=c.dead?.55:(.68+saglik*.32);
+    let thr=c.pedal*c.vites*(c.vitesT>0?0:1);
     if(c.dead) thr=Math.min(thr,0);
-    const steer=-moveF.x, hand=held("brake")&&trig("brake")>.5&&Math.abs(c.v)>7;
-    if(thr>.02) c.v+=cl.acc*thr*dt;
-    else if(thr<-.02) c.v+=cl.acc*.8*thr*dt;
-    else c.v*=Math.pow(.55,dt);
-    if(hand) c.v*=Math.pow(.45,dt);
-    c.v=clamp(c.v-Math.sign(c.v)*2.2*dt,-11,cl.top*(c.dead?.25:1));
-    const gripK=(weather==="rain"?.82:1)*cl.grip;
-    if(Math.abs(c.v)>.4)
+    /* (2026-11-29) Yön düzeltmesi: ileri yön (cos ang, sin ang) ve kamera arkadan bakarken ang ARTINCA
+       araç ekranda SAĞA döner. Eskiden işaret tersti: sağa basınca sola dönüyordu (tekne de aynı). */
+    const steer=moveF.x;
+    if(Math.abs(thr)>.02) c.v+=cl.acc*motorK*thr*dt*(c.vites===-1?.62:1);
+    else c.v*=Math.pow(.62,dt);
+    /* fren: gidiş yönünün tersine basınca durdurur, tork uygulamaz */
+    const frenliyor=(c.vites===1&&fren>.1&&c.v>.2)||(c.vites===-1&&ileriIstek>.1&&c.v<-.2);
+    if(frenliyor){ const g=Math.max(fren,ileriIstek);
+      c.v-=Math.sign(c.v)*(13+9*g)*g*dt*(weather==="rain"?.78:1);
+      if(Math.abs(c.v)<.35) c.v=0;
+      if(Math.abs(c.v)>6&&Math.random()<dt*7) sfx.fren(Math.abs(c.v)); }
+    if(hand){ c.v*=Math.pow(.22,dt);
+      if(Math.abs(c.v)>5&&Math.random()<dt*9) sfx.lastik(Math.abs(c.v)); }
+    c.v=clamp(c.v-Math.sign(c.v)*2.2*dt,-12,cl.top*(c.dead?.25:1)*motorK);
+    const gripK=(weather==="rain"?.82:1)*cl.grip*tutusK;
+    if(Math.abs(c.v)>.4){
       c.ang+=steer*1.35*dt*clamp(Math.abs(c.v)/12,.25,1)*Math.sign(c.v)*(hand?1.7:1)*gripK;
+      /* hasarlıysa direksiyon hafifçe bir yana çeker */
+      if(saglik<.6&&!c.dead){
+        if(c.cek===undefined) c.cek=(c.k%2?1:-1)*.12;
+        c.ang+=c.cek*(.6-saglik)*dt*Math.sign(c.v)*clamp(Math.abs(c.v)/14,0,1); }
+    }
     // drift açısı (görsel)
     const wantDrift=(hand?steer*.55:steer*.13)*clamp(Math.abs(c.v)/cl.top,0,1);
+    /* süspansiyon: virajda ve frende gövde yatar (2. not §3) */
+    const yatIstek=clamp(steer*clamp(Math.abs(c.v)/cl.top,0,1)*.085,-.09,.09);
+    c.yat=lerp(c.yat||0,yatIstek,Math.min(1,7*dt));
     c.drift=lerp(c.drift,wantDrift,Math.min(1,6*dt));
     if(hand&&Math.abs(c.v)>10&&Math.random()<dt*22){
       const bx=c.x-Math.cos(c.ang)*1.6, bz=c.z-Math.sin(c.ang)*1.6;
@@ -2501,8 +2720,18 @@ function updatePlayer(dt,time){
     if(pushOut(TMPA,1.5)||pushOut(TMPB,1.5)){
       const imp=Math.abs(c.v);
       nx=ox; nz=oz; c.v*=-.24;
+      /* rıhtım gibi "sert" engelde araç sıkışmasın: tam durdur ve geri it */
+      for(const b of nearRects(ox,oz)){
+        if(!b.sert) continue;
+        const kx=clamp(ox,b.x,b.x+b.w), kz=clamp(oz,b.z,b.z+b.d);
+        if(dist2(ox,oz,kx,kz)<16){
+          c.v=-Math.sign(imp||1)*Math.min(4,imp*.3);
+          nx=ox-Math.cos(c.ang)*1.4; nz=oz-Math.sin(c.ang)*1.4; break; }
+      }
       if(imp>7){ const dmg=imp*1.6/cl.mass; c.hp-=dmg; hp-=dmg*.55;
         shake=.5; rumble(.9,220); sfx.crash(imp); flash();
+        /* kaza sesini duyan yayalar ve kuşlar kaçışır */
+        scarePeds(clamp(imp*1.6,14,34),1.7); scareBirds(clamp(imp*3,30,80));
         puff(nx,1.2,nz,SMOKE_HIT,.9);
         if(c.hp<=0&&!c.dead){ c.dead=true; feed(cl.n+" hurdaya döndü","hasar"); }
         else feed("Çarpışma","hasar"); }
@@ -2529,16 +2758,52 @@ function updatePlayer(dt,time){
     scarePeds(15,1); if(Math.abs(c.v)>12) scareBirds(42);
   } else {
     headL.intensity=0;
-    const sp=held("sprint")?6.4:3.1, m=Math.hypot(moveF.x,moveF.y);
+    /* ── SU ──
+       Eskiden oyuncu rıhtımdan denize atlayınca suyun dibinde (y=0) yürümeye
+       devam ediyor, hiçbir şey olmuyordu. Artık yüzüyor, yavaşlıyor ve uzun
+       kalırsa boğuluyor. */
+    const suda=player.x>DENIZ_X+1.2;
+    if(suda){
+      yuzT+=dt;
+      if(yuzT>11){ hp-=dt*15;
+        if(!nefesUyari){ nefesUyari=true; feed("Nefesin tükeniyor","deniz");
+          konus("Nefesin tükeniyor, kıyıya dön"); } }
+      if(player.speed>1.2&&Math.random()<dt*3) sfx.su();
+    } else { yuzT=0; nefesUyari=false; }
+    /* ── İVMELENME ──
+       Yürüyüş–koşu–duruş arasında artık kademeli geçiş var; eskiden hız
+       anında değişiyor ve karakter kayıyormuş gibi görünüyordu. */
+    const taban=held("sprint")?6.4:3.1;
+    const sp=suda?2.0:taban;
+    const m=Math.hypot(moveF.x,moveF.y);
+    const istek=m>.08?sp*Math.min(m,1):0;
+    const ivme=(istek>player.speed)?(suda?3.0:9.0):(suda?2.4:12.5);
+    player.speed+=(istek-player.speed)*(1-Math.exp(-ivme*dt));
+    if(player.speed<.02) player.speed=0;
     if(m>.08){
       const ca=Math.cos(yaw), sa=Math.sin(yaw), mm=Math.max(m,1);
-      /* Yanal eksen ekranın tersineydi: sağa basınca karakter sola kayıyordu. */
-      const yx=-moveF.x;
-      const dx=(yx*ca-moveF.y*sa)/mm, dz=(yx*sa+moveF.y*ca)/mm;
-      player.x+=dx*sp*dt*Math.min(m,1); player.z+=dz*sp*dt*Math.min(m,1);
-      player.tAng=Math.atan2(dx,dz); player.speed=sp*Math.min(m,1);
-    } else player.speed*=Math.pow(.02,dt);
+      /* (2026-11-29) Kameraya göre yön: ileri = (sin yaw, cos yaw), sağ = (-cos yaw, sin yaw).
+         Eskiden z bileşeni ters çevrilmişti: görüntü aynalanıyor, sağ tuşu sola/geriye götürüyordu. */
+      const dx=(-moveF.x*ca-moveF.y*sa)/mm, dz=(moveF.x*sa-moveF.y*ca)/mm;
+      const L=Math.hypot(dx,dz)||1;
+      player.x+=dx/L*player.speed*dt; player.z+=dz/L*player.speed*dt;
+      player.tAng=Math.atan2(dx,dz);
+    } else if(player.speed>.01){
+      /* bırakınca son yönde süzülerek dur */
+      player.x+=Math.sin(player.tAng)*player.speed*dt;
+      player.z+=Math.cos(player.tAng)*player.speed*dt;
+    }
+    /* ZIPLAMA: yayada el freni tuşu zıplatır (2. not §1).
+       Yükselen kenar kendimiz ölçülüyor; böylece klavye, oyun kolu ve
+       dokunmatik düğme aynı şekilde çalışıyor. */
+    const hBas=held("hand");
+    if(hBas&&!player.handPrev&&player.havada<=0&&!suda){
+      player.vy=4.7; player.havada=1; sfx.tick(); }
+    player.handPrev=hBas;
     pushOut(player,.55,true);   /* yaya oyuncuya deniz de açık */
+    /* Haritanın dışındaki sonsuz gri düzleme yürümek engellendi. */
+    player.x=clamp(player.x,2,DENIZ_X+150);
+    player.z=clamp(player.z,2,WORLD-2);
     /* araçlar artık katı: içinden geçilmiyor, hızlı gelen çarpıyor */
     player.hitT=Math.max(0,player.hitT-dt);
     for(const c of cars){ if(!c.on) continue;
@@ -2555,9 +2820,18 @@ function updatePlayer(dt,time){
       }
     }
     let d=player.tAng-player.ang; while(d>Math.PI)d-=TAU; while(d<-Math.PI)d+=TAU;
-    player.ang+=d*Math.min(1,12*dt);
+    /* Dönüş yumuşatıldı ve kare hızından bağımsız: sert dönme hissi gitti. */
+    player.ang+=d*(1-Math.exp(-(7+clamp(player.speed,0,7))*dt));
     /* oyuncu da havuzdaki bir yaya yuvası: yürüyüş çevrimi ortak */
-    player.y+=clamp(zeminY(player.x,player.z)-player.y,-5*dt,5*dt);
+    const zem=(player.x>DENIZ_X+1.2)?-.32:zeminY(player.x,player.z);
+    if(player.havada>0){
+      player.vy-=14.5*dt; player.y+=player.vy*dt;
+      if(player.y<=zem){ player.y=zem; player.vy=0; player.havada=0; }
+    } else {
+      /* kaldırım ve merdiven geçişi daha yumuşak: ani basamak yok */
+      player.y+=clamp(zem-player.y,-4.0*dt,4.0*dt);
+      if(Math.abs(zem-player.y)<.002) player.y=zem;
+    }
     playerPed.x=player.x; playerPed.z=player.z; playerPed.y=player.y;
     /* writePed dönüşü -ang+π/2 olarak uyguluyor; player.ang zaten doğrudan
        bir rotation.y. Tersini almak gerekiyor, yoksa model 180° ters durup
@@ -2567,7 +2841,10 @@ function updatePlayer(dt,time){
     writePed(playerPed,dt,player.speed);
     if(player.speed>5) scareBirds(16);
   }
-  if(hp<100) hp=clamp(hp+dt*.5,0,100);
+  /* Can ancak oyuncu HAYATTAYKEN yenilenir. Eskiden sıfıra inen can
+     bir sonraki karede 0.008'e çıkıyor ve ölüm kontrolü bir daha asla
+     tutmuyordu. */
+  if(hp>0&&hp<100) hp=clamp(hp+dt*.5,0,100);
 }
 /* Devriye kovalamacadan çıkınca ızgara hedefini tazele.
    Konuma hiç dokunulmaz — eskiden buradaki hizalama aracı düğüme ışınlıyordu.
@@ -2604,23 +2881,193 @@ function driveAI(c,dt){
   if(c.dir.x){ const w=c.j*CELL+LO.z; c.z+=clamp(w-c.z,-9*dt,9*dt); }
   else       { const w=c.i*CELL+LO.x; c.x+=clamp(w-c.x,-9*dt,9*dt); }
   let slow=false;
+  /* Kavşakta iki araç birbirini keserse ikisi de durup sonsuza kadar
+     bekliyordu. Artık uzun bekleyen araç geçiş hakkını alıyor; eşitlik
+     araç numarasıyla bozuluyor, böylece ikisi birden atılmıyor. */
+  c.bekle=(c.bekle||0);
+  const gecisHakki=c.bekle>2.4;
   for(const o2 of cars){ if(o2===c||!o2.on)continue;
     const dx=o2.x-c.x, dz=o2.z-c.z;
-    if(dx*c.dir.x+dz*c.dir.z>0 && dx*dx+dz*dz<115){slow=true;break;} }
+    if(dx*c.dir.x+dz*c.dir.z>0 && dx*dx+dz*dz<115){
+      /* ikisi de beklemedeyse küçük numaralı geçer */
+      if(gecisHakki&&(o2.bekle||0)>c.bekle) { slow=true; break; }
+      if(gecisHakki&&c.k<o2.k) continue;
+      slow=true; break; } }
   if(!slow) for(const p of peds){ if(!p.on||p.dead)continue;
     const dx=p.x-c.x, dz=p.z-c.z;
     if(dx*c.dir.x+dz*c.dir.z>0 && dx*dx+dz*dz<70){slow=true;break;} }
   if(!slow&&!inCar){ const dx=player.x-c.x, dz=player.z-c.z;
     if(dx*c.dir.x+dz*c.dir.z>0 && dx*dx+dz*dz<70) slow=true; }
-  c.v+=((slow?0:c.sp)-c.v)*Math.min(1,2.4*dt);
+  c.bekle=slow?c.bekle+dt:0;
+  /* 5 sn'den fazla bekleyen araç yavaşça sürünerek düğümü açar */
+  const hedefH=slow?(c.bekle>5?1.8:0):c.sp;
+  c.v+=(hedefH-c.v)*Math.min(1,2.4*dt);
   c.x+=c.dir.x*c.v*dt; c.z+=c.dir.z*c.v*dt;
   c.spin+=c.v*dt*1.6; c.steer=0;
 }
-function chaseAI(c,dt){
+/* ═════════════════ TÜRKÇE SESLENDİRME ═════════════════
+   Cihazın kendi Türkçe sesini kullanır: ek dosya yok, çevrimdışı çalışır,
+   ücretsiz. Cihazda Türkçe ses yoksa sessizce atlanır. */
+const SES={acik:true,ses:null,varMi:false,sonMetin:"",sonT:-9};
+/* ═════════════════ APK KÖPRÜSÜ ═════════════════
+   Oyun tarayıcıda da, Android kabuğunun içinde de aynı dosya. Kabuk varsa
+   window.YKAndroid tanımlı olur; yoksa buradaki her şey sessizce atlanır.
+   Kural: güncelleme uygulamanın içinden yapılmaz, yalnız Uygulama Merkezi
+   üzerinden. Merkez kurulu değilse kabuk bunu kullanıcıya bildirir. */
+const APK={icinde:false,kanal:"web"};
+function apkKur(){
+  const k=(typeof window!=="undefined")?window.YKAndroid:null;
+  if(!k) return;
+  APK.icinde=true;
+  try{ APK.kanal=String(k.kanal&&k.kanal()||"kok"); }catch(e){ APK.kanal="kok"; }
+  if(APK.kanal==="test") document.body.classList.add("kanal-test");
+  const satir=document.getElementById("gncRow");
+  if(satir) satir.classList.remove("yok");
+  const dugme=document.getElementById("gnc");
+  if(dugme) dugme.onclick=()=>{
+    try{ k.guncelle(); }
+    catch(e){ feed("Uygulama Merkezi açılamadı","sistem"); }
+  };
+}
+function sesKur(){
+  if(typeof speechSynthesis==="undefined") return;
+  const sec=()=>{
+    let l=[];
+    try{ l=speechSynthesis.getVoices()||[]; }catch(e){ return; }
+    const tr=l.filter(v=>v&&/^tr/i.test(v.lang||""));
+    SES.ses=tr[0]||null; SES.varMi=tr.length>0;
+    const el=document.getElementById("sesv");
+    if(el) el.textContent=SES.varMi?(SES.acik?"Açık":"Kapalı")
+                                   :"cihazda Türkçe ses yok";
+  };
+  sec();
+  try{ speechSynthesis.onvoiceschanged=sec; }catch(e){}
+}
+function konus(metin,kes){
+  if(!SES.acik||!metin||typeof speechSynthesis==="undefined") return;
+  const t=(typeof performance!=="undefined"?performance.now():Date.now())/1000;
+  if(metin===SES.sonMetin&&t-SES.sonT<4) return;   /* aynı cümleyi tekrarlama */
+  SES.sonMetin=metin; SES.sonT=t;
+  try{
+    if(kes) speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(metin);
+    u.lang="tr-TR"; if(SES.ses) u.voice=SES.ses;
+    u.rate=1.05; u.pitch=1; u.volume=.9;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function sesDurdur(){ try{ speechSynthesis.cancel(); }catch(e){} }
+
+/* ═════════════════ POLİS ZEKÂSI ═════════════════
+   Eski davranış: her devriye dümdüz oyuncunun bulunduğu noktaya gidiyordu,
+   hepsi arka arkaya diziliyor ve hiç kesmeye çalışmıyordu.
+   Yeni davranış: kesişme noktası hesabı, birbirinden ayrışma ve üç durumlu
+   bir durum makinesi (devriye → takip → kesme).
+   Yönlendirmeyi Yuka yapar; kütüphane yüklenmez ya da sürümü uyuşmazsa
+   aynı işi yapan yerleşik hesap devreye girer. */
+const ZEKA={mod:"yedek",yuka:null,hedef:null,denendi:false};
+function zekaKur(){
+  if(ZEKA.denendi) return ZEKA.mod;
+  ZEKA.denendi=true;
+  const Y=(typeof window!=="undefined")?window.YUKA:null;
+  const gerekli=Y&&["EntityManager","Vehicle","MovingEntity","Vector3",
+                    "PursuitBehavior","SeparationBehavior"].every(k=>typeof Y[k]==="function");
+  if(gerekli){
+    try{
+      /* deneme koşusu: API gerçekten beklediğimiz gibi mi çalışıyor */
+      const yon=new Y.EntityManager();
+      const hedef=new Y.MovingEntity();
+      hedef.position.set(40,0,0); hedef.velocity.set(0,0,0);
+      yon.add(hedef);
+      const arac=new Y.Vehicle();
+      arac.position.set(0,0,0); arac.maxSpeed=20; arac.maxForce=40;
+      arac.steering.add(new Y.PursuitBehavior(hedef,1));
+      yon.add(arac);
+      for(let i=0;i<8;i++) yon.update(1/60);
+      if(arac.position.x>0.01&&isFinite(arac.position.x)){
+        ZEKA.yuka=Y; ZEKA.mod="yuka";
+      }
+    }catch(e){ ZEKA.mod="yedek"; }
+  }
+  const el=(typeof document!=="undefined")&&document.getElementById("zeka");
+  if(el) el.textContent=ZEKA.mod==="yuka"?"Yuka":"yerleşik";
+  return ZEKA.mod;
+}
+/* Yuka tarafı: her devriyeye bir "hayalet" ajan. Aracın kendi fiziği
+   değişmiyor — hayalet sadece nereye gidileceğini söylüyor. */
+function zekaHayalet(){
+  if(ZEKA.mod!=="yuka") return null;
+  const Y=ZEKA.yuka;
+  if(!ZEKA.yon){ ZEKA.yon=new Y.EntityManager();
+    ZEKA.hedef=new Y.MovingEntity(); ZEKA.yon.add(ZEKA.hedef); }
+  const v=new Y.Vehicle();
+  v.maxSpeed=30; v.maxForce=42; v.mass=1;
+  v.updateNeighborhood=true; v.neighborhoodRadius=26;
+  v.steering.add(new Y.PursuitBehavior(ZEKA.hedef,1.4));
+  const ayr=new Y.SeparationBehavior(); ayr.weight=4;
+  v.steering.add(ayr);
+  ZEKA.yon.add(v);
+  return v;
+}
+function zekaGuncelle(dt){
+  if(ZEKA.mod!=="yuka"||!ZEKA.hedef) return;
+  const hiz=inCar?Math.abs(inCar.v):player.speed;
+  const ac=inCar?inCar.ang:player.ang;
+  const vx=inCar?Math.cos(ac)*inCar.v:Math.sin(ac)*hiz;
+  const vz=inCar?Math.sin(ac)*inCar.v:Math.cos(ac)*hiz;
+  ZEKA.hedef.position.set(player.x,0,player.z);
+  ZEKA.hedef.velocity.set(vx,0,vz);
+  try{ ZEKA.yon.update(dt); }catch(e){ ZEKA.mod="yedek"; }
+}
+/* Yerleşik hesap: kesişme noktası + ayrışma */
+const POLHEDEF={x:0,z:0};
+function polisHedefi(c){
+  const hiz=inCar?Math.abs(inCar.v):player.speed;
+  const ac=inCar?inCar.ang:player.ang;
+  const vx=inCar?Math.cos(ac)*inCar.v:Math.sin(ac)*hiz;
+  const vz=inCar?Math.sin(ac)*inCar.v:Math.cos(ac)*hiz;
   const dx=player.x-c.x, dz=player.z-c.z, d=Math.hypot(dx,dz)||1;
+  /* kesişme: oyuncunun gideceği yeri tahmin et */
+  const t=clamp(d/Math.max(8,28+hiz),0,2.2);
+  let hx=player.x+vx*t, hz=player.z+vz*t;
+  if(c.durum==="kesme"){ hx=player.x+vx*1.9; hz=player.z+vz*1.9; }
+  /* ayrışma: devriyeler üst üste binmesin */
+  for(const o of cars){
+    if(o===c||!o.on||!o.cop||!o.chase) continue;
+    const ax=c.x-o.x, az=c.z-o.z, ad=Math.hypot(ax,az);
+    if(ad>1e-3&&ad<24){ const g=(24-ad)*.55; hx+=ax/ad*g; hz+=az/ad*g; }
+  }
+  POLHEDEF.x=hx; POLHEDEF.z=hz; return POLHEDEF;
+}
+/* Üç durumlu makine */
+function polisDurum(c,d){
+  const onceki=c.durum||"devriye";
+  let yeni=onceki;
+  if(wanted<=0) yeni="devriye";
+  else if(d<26) yeni="kesme";
+  else yeni="takip";
+  if(yeni!==onceki){
+    c.durum=yeni; c.durumT=0;
+    if(yeni==="kesme") konus("Devriye önünü kesiyor");
+  } else c.durumT=(c.durumT||0)+1;
+  return yeni;
+}
+
+function chaseAI(c,dt){
+  const d=Math.hypot(player.x-c.x,player.z-c.z)||1;
+  polisDurum(c,d);
+  let hx,hz;
+  if(ZEKA.mod==="yuka"&&c.hayalet){
+    const h=c.hayalet;
+    /* hayalet araçtan çok uzaklaşırsa geri çek */
+    if(dist2(h.position.x,h.position.z,c.x,c.z)>30*30) h.position.set(c.x,0,c.z);
+    hx=h.position.x; hz=h.position.z;
+  } else { const t=polisHedefi(c); hx=t.x; hz=t.z; }
+  const dx=hx-c.x, dz=hz-c.z;
   const want=Math.atan2(dz,dx); let diff=((want-c.ang+Math.PI*3)%TAU)-Math.PI;
   c.ang+=clamp(diff,-2*dt,2*dt);
-  c.v+=((d<9?4:28)-c.v)*Math.min(1,1.2*dt);
+  const istenen=(c.durum==="kesme")?(d<9?5:22):28;
+  c.v+=(istenen-c.v)*Math.min(1,1.2*dt);
   TMPA.x=c.x+Math.cos(c.ang)*c.v*dt; TMPA.z=c.z+Math.sin(c.ang)*c.v*dt;
   if(pushOut(TMPA,1.6)){ c.v*=.4; c.ang+=rnd(-1,1)*dt*4; }
   c.x=TMPA.x; c.z=TMPA.z; c.spin+=c.v*dt*1.6; c.steer=-clamp(diff,-.4,.4);
@@ -2628,6 +3075,7 @@ function chaseAI(c,dt){
 }
 function updateWorld(dt,time){
   /* siren yanıp sönmesi artık ortak: tek malzeme, tüm devriyeler senkron */
+  zekaGuncelle(dt);
   const sOn=Math.sin(time*9)>0;
   carMat.sirR.emissiveIntensity=sOn?3.2:.12;
   carMat.sirB.emissiveIntensity=sOn?.12:3.2;
@@ -2635,7 +3083,12 @@ function updateWorld(dt,time){
   for(const c of cars){
     if(!c.on){ writeCar(c); continue; }
     if(c!==inCar){
-      if(c.cop&&wanted>0){ c.chase=true; chaseAI(c,dt); }
+      if(c.cop&&wanted>0){
+        c.chase=true;
+        if(ZEKA.mod==="yuka"&&!c.hayalet){ c.hayalet=zekaHayalet();
+          if(c.hayalet) c.hayalet.position.set(c.x,0,c.z); }
+        chaseAI(c,dt);
+      }
       else{
         if(c.chase){ c.chase=false; syncGrid(c); }
         driveAI(c,dt);
@@ -2743,8 +3196,10 @@ function updateWorld(dt,time){
     crimeT+=dt;
     const near=cars.some(c=>c.on&&c.cop&&dist2(c.x,c.z,player.x,player.z)<120*120);
     let have=0; for(const c of cars) if(c.cop&&c.on) have++;
-    while(have<wanted&&have<4){ if(!spawnCop()) break; have++; feed("Devriye yola çıktı","polis"); }
-    if(crimeT>22&&!near){ wanted--; crimeT=0; feed(wanted?"Baskı azalıyor":"Temizsin","polis"); }
+    while(have<wanted&&have<4){ if(!spawnCop()) break; have++; feed("Devriye yola çıktı","polis");
+      konus("Devriye yola çıktı"); }
+    if(crimeT>22&&!near){ wanted--; crimeT=0; feed(wanted?"Baskı azalıyor":"Temizsin","polis");
+      konus(wanted?"Baskı azalıyor":"Temizsin",true); }
   }
   // yağmur
   if(rain){
@@ -2762,9 +3217,34 @@ function updateWorld(dt,time){
 }
 
 /* ═════════════════ kamera ═════════════════ */
-const CAMS=["Takip","Kaput","Tampon","Sinematik","Foto"];
+/* Oyuncudan kameraya doğru örnekleyip ilk engelin berisine çeker.
+   Böylece araya giren duvar görüşü kapatmıyor. */
+function kamerayiYaklastir(hedef,px,pz,zy){
+  const dx=hedef.x-px, dz=hedef.z-pz, uz=Math.hypot(dx,dz);
+  if(uz<.4) return;
+  /* Tarama OYUNCUDAN başlar ve ilk engelde durur. Kameradan başlayıp ilk boş
+     noktada dönmek yanlıştı: kameranın kendi noktası neredeyse hep boş
+     olduğundan arada duran duvar hiç görülmüyordu. */
+  /* örnek aralığı mesafeye değil ~1.6 m'ye bağlı: ince duvarlar atlanmasın */
+  const N=Math.max(3,Math.min(14,Math.round(uz/1.6)));
+  let iyi=0;
+  for(let k=1;k<=N;k++){
+    const t=k/N;
+    TMP.x=px+dx*t; TMP.z=pz+dz*t;
+    if(pushOut(TMP,1.05)) break;    /* buradan ötesi kapalı */
+    iyi=t;
+  }
+  if(iyi>=1) return;                /* yol tamamen açık, kamera yerinde kalsın */
+  /* İlk örnek bile kapalıysa oyuncu duvara yapışmış: kamerayı omzuna al.
+     Sabit bir oran (ör. %20) uzak kamerada hâlâ duvarın içinde kalıyordu. */
+  const t=Math.max(iyi,Math.min(1.2/uz,1));
+  hedef.x=px+dx*t; hedef.z=pz+dz*t;
+  hedef.y=Math.max(hedef.y*t+(1.5+zy)*(1-t),.9);
+}
+const CAMS=["Takip","Omuz","Kaput","Tampon","İç","Sinematik","Foto"];
 let camMode=0, shake=0, cineT=0, cineShot=0;
 const camPos=new THREE.Vector3(), camLook=new THREE.Vector3();
+const camBak={v:new THREE.Vector3(),bas:false};
 function updateCamera(dt,time){
   const speedK=inCar?clamp(Math.abs(inCar.v)/inCar.cl.top,0,1):
     (inBoat?clamp(Math.abs(inBoat.userData.v)/12,0,1):clamp(player.speed/6.4,0,1));
@@ -2772,7 +3252,23 @@ function updateCamera(dt,time){
   const mode=CAMS[camMode];
   if(hit("look")) yaw=(inCar?inCar.ang:player.ang)+Math.PI;
   const ez=r=>1-Math.exp(-r*dt);          /* kare hızından bağımsız takip */
-  if(mode==="Kaput"&&inCar){
+  if(mode==="Omuz"){
+    /* omuz kamerası: oyuncunun sağ arkasından, yakın plan (2. not §2) */
+    const tgtY=(inCar?1.78:1.52)+zy, sag=inCar?.95:.62;
+    const dist=(inCar?4.6:2.6)+speedK*1.4;
+    camPos.set(player.x-Math.sin(yaw)*Math.cos(pitch)*dist+Math.cos(yaw)*sag,
+               Math.max(tgtY+Math.sin(pitch)*dist+.45,.9),
+               player.z-Math.cos(yaw)*Math.cos(pitch)*dist-Math.sin(yaw)*sag);
+    kamerayiYaklastir(camPos,player.x,player.z,zy);
+    camera.position.lerp(camPos,ez(inCar?11:14));
+    camLook.set(player.x+Math.cos(yaw)*sag*.45,tgtY+.18,player.z-Math.sin(yaw)*sag*.45);
+  } else if(mode==="İç"&&inCar){
+    /* araç içi birinci şahıs: sürücü koltuğundan (2. not §2) */
+    const c=inCar, ya=-Math.sin(c.ang)*.36, yz=Math.cos(c.ang)*.36;
+    camPos.set(c.x+Math.cos(c.ang)*.12+ya,1.16+zy,c.z+Math.sin(c.ang)*.12+yz);
+    camLook.set(c.x+Math.cos(c.ang)*30+ya,1.06+zy,c.z+Math.sin(c.ang)*30+yz);
+    camera.position.lerp(camPos,ez(26));
+  } else if(mode==="Kaput"&&inCar){
     const c=inCar;
     camPos.set(c.x+Math.cos(c.ang)*.3,1.75+zy,c.z+Math.sin(c.ang)*.3);
     camLook.set(c.x+Math.cos(c.ang)*30,1.4+zy,c.z+Math.sin(c.ang)*30);
@@ -2787,7 +3283,10 @@ function updateCamera(dt,time){
     if(cineT<=0){ cineT=rnd(4,7); cineShot=ri(0,3); }
     const ang=[0.7,2.3,4.1,5.4][cineShot], dd=[14,9,20,11][cineShot], hh=[2.2,1.2,7,3][cineShot];
     camPos.set(player.x+Math.cos(ang+time*.05)*dd,hh+zy,player.z+Math.sin(ang+time*.05)*dd);
-    TMP.x=camPos.x; TMP.z=camPos.z; if(pushOut(TMP,1.2)){camPos.x=TMP.x;camPos.z=TMP.z;}
+    /* Eskiden kamera yalnız binanın içinden dışarı itiliyordu; kamerayla
+       oyuncu arasına bina girdiğinde görüş tamamen kapanıyordu. Artık
+       oyuncudan kameraya doğru tarayıp ilk engelin berisinde duruyor. */
+    kamerayiYaklastir(camPos,player.x,player.z,zy);
     camLook.set(player.x,1.3+zy,player.z);
     camera.position.lerp(camPos,ez(2.6));
   } else {
@@ -2796,7 +3295,7 @@ function updateCamera(dt,time){
     camPos.set(player.x-Math.sin(yaw)*Math.cos(pitch)*dist,
                Math.max(tgtY+Math.sin(pitch)*dist+1.1,.9),
                player.z-Math.cos(yaw)*Math.cos(pitch)*dist);
-    TMP.x=camPos.x; TMP.z=camPos.z; if(pushOut(TMP,1.1)){camPos.x=TMP.x;camPos.z=TMP.z;}
+    kamerayiYaklastir(camPos,player.x,player.z,zy);
     camera.position.lerp(camPos,ez(inCar?7:10));
     camLook.set(player.x,tgtY+.35,player.z);
   }
@@ -2807,8 +3306,11 @@ function updateCamera(dt,time){
   const hs=shake*2.2+(inCar?speedK*.035:.003);
   camera.position.x+=Math.sin(time*11.3)*hs*.3+(shake?rnd(-1,1)*shake*.6:0);
   camera.position.y+=Math.sin(time*8.7)*hs*.26+(shake?rnd(-1,1)*shake*.5:0);
-  camera.lookAt(camLook);
-  camera.rotateZ(Math.sin(time*1.7)*.0022);
+  /* Bakış noktası da yumuşatılıyor: kamera dönüşleri artık kırılmıyor. */
+  if(!camBak.bas){ camBak.bas=true; camBak.v.copy(camLook); }
+  camBak.v.lerp(camLook,ez(inCar?16:13));
+  camera.lookAt(camBak.v);
+  camera.rotateZ(Math.sin(time*1.7)*.0016+(inCar?(inCar.yat||0)*.35:0));
   shake=Math.max(0,shake-dt*1.8);
   sky.position.copy(camera.position);
 }
@@ -2829,6 +3331,21 @@ function drawMini(){
   for(let j=Math.max(0,j0);j<=Math.min(GRID,j1);j++){ mg.moveTo(Math.max(player.x-R,0),j*CELL);
     mg.lineTo(Math.min(player.x+R,SEA_I*CELL),j*CELL); }
   mg.stroke();
+  /* Binalar da çizilir: harita artık yalnız yol ızgarası değil. */
+  mg.fillStyle="#262c42";
+  const ci0=clamp(Math.floor((player.x-R)/CELL),0,GRID-1);
+  const ci1=clamp(Math.ceil((player.x+R)/CELL),0,GRID-1);
+  const cj0=clamp(Math.floor((player.z-R)/CELL),0,GRID-1);
+  const cj1=clamp(Math.ceil((player.z+R)/CELL),0,GRID-1);
+  for(let i=ci0;i<=ci1;i++) for(let j=cj0;j<=cj1;j++)
+    for(const b of rectGrid[i][j]){
+      if(b.rihtim||b.w>120||b.d>120) continue;
+      mg.fillRect(b.x,b.z,b.w,b.d); }
+  /* kurum kapıları: nereye girilebileceği haritadan görünsün */
+  mg.fillStyle="#3fe0c0";
+  for(const kp of kapilar){
+    if(dist2(kp.x,kp.z,player.x,player.z)>R*R) continue;
+    mg.fillRect(kp.x-2,kp.z-2,4,4); }
   mg.fillStyle="#5b6280";
   for(const c of cars) if(c.on&&!c.cop) mg.fillRect(c.x-3.4,c.z-3.4,6.8,6.8);
   mg.fillStyle="#ff5468";
@@ -2859,14 +3376,17 @@ function drawBinds(){
     k.textContent=listening===id?"basın…":keyName(bind[id].key);
     k.onclick=()=>{listening=listening===id?null:id;drawBinds();};
     const p=document.createElement("div"); p.className="key pad";
-    p.textContent=PADNAME[bind[id].pad]!==undefined?PADNAME[bind[id].pad]:"B"+bind[id].pad;
+    /* -1 = kolda karşılığı yok (tüm standart düğmeler dolu) */
+    p.textContent=bind[id].pad<0?"—":
+      (PADNAME[bind[id].pad]!==undefined?PADNAME[bind[id].pad]:"B"+bind[id].pad);
     p.onclick=()=>{listening=listening===id?null:id;drawBinds();};
     row.appendChild(k); row.appendChild(p); bindsEl.appendChild(row);
   });
 }
 drawBinds();
 function saveCfg(){ store.set("yalikent:cfg",{bind,money,deadzone,sens,invY,quality,vol:A.vol,
-  name:playerName,smooth,autoRes,fx:fxOn,fps:showFps,fpsCap,axisMode,ver:VERSION}); }
+  name:playerName,smooth,autoRes,fx:fxOn,fps:showFps,fpsCap,axisMode,
+  tts:SES.acik,ver:VERSION}); }
 /* kaydırıcı her piksel hareketinde localStorage'a yazmasın */
 let saveTid=null;
 function saveSoon(){ if(saveTid) clearTimeout(saveTid);
@@ -2888,6 +3408,9 @@ function syncUI(){
   $("fxv").textContent=fxOn?"Açık":"Kapalı";
   $("fpsv").textContent=showFps?"Açık":"Kapalı";
   $("fpst").textContent=fpsCap;
+  $("sesv").textContent=SES.varMi?(SES.acik?"A\u00e7\u0131k":"Kapal\u0131")
+    :"cihazda T\u00fcrk\u00e7e ses yok";
+  $("zeka").textContent=ZEKA.mod==="yuka"?"Yuka":"yerle\u015fik";
   $("fsv").textContent=wantFS?"Açık":"Kapalı";
   $("axm").textContent=AXNAME[axisMode]||"Oto";
   document.querySelectorAll("#qual div").forEach(x=>x.classList.toggle("on",x.dataset.q===quality));
@@ -2911,6 +3434,7 @@ async function loadCfg(){
   if(typeof c.fx==="boolean") fxOn=c.fx;
   if(typeof c.fps==="boolean") showFps=c.fps;
   if(FPSCAPS.indexOf(c.fpsCap)>=0) fpsCap=c.fpsCap;
+  if(typeof c.tts==="boolean") SES.acik=c.tts;
   if(c.axisMode) axisMode=c.axisMode;
   if(typeof c.name==="string") playerName=c.name;
   if(c.quality) applyQuality(c.quality); else { applyScale(); applyFx(); }
@@ -2924,8 +3448,9 @@ $("wipe").onclick=()=>{
   store.del("yalikent:cfg");
   bind=JSON.parse(JSON.stringify(DEF)); listening=null;
   money=0; deadzone=.18; sens=1; invY=false; smooth=.45; A.vol=.7;
-  autoRes=true; fxOn=true; showFps=true; fpsCap=60; wantFS=true;
-  axisMode="auto"; lookLocked=false; axPeak.length=0; padCal=[]; padCalDone=false;
+  autoRes=true; fxOn=true; showFps=true; fpsCap=60; wantFS=true; SES.acik=true;
+  axisMode="auto"; lookLocked=false; axPeak.length=0; axMin.length=0;
+  padCal=[]; padCalDone=false;
   applyQuality(MOBILE?"mid":"high");
   syncUI(); feed("Kayıt silindi","kayıt");
 };
@@ -2949,7 +3474,8 @@ function goFullscreen(){
 }
 $("axm").onclick=function(){
   axisMode=AXORDER[(AXORDER.indexOf(axisMode)+1)%AXORDER.length];
-  lookLocked=false; axPeak.length=0; this.textContent=AXNAME[axisMode]; saveCfg(); };
+  lookLocked=false; axPeak.length=0; axMin.length=0;
+  this.textContent=AXNAME[axisMode]; saveCfg(); };
 $("cal").onclick=function(){
   padCal=[]; padCalDone=false; lookF.x=lookF.y=0;
   this.textContent=calibratePad()?"Tamam ✓":"Kol yok";
@@ -2964,6 +3490,25 @@ $("fpsv").onclick=function(){ showFps=!showFps;
   this.textContent=showFps?"Açık":"Kapalı"; saveCfg(); };
 /* FPS hedefi: eskiden ekranın tazeleme hızı hedefleniyordu; 120 Hz panelde
    oyun 60 FPS'te akıcıyken bile boşuna çözünürlük düşürüyordu */
+/* sekme geçişi: tek dinleyici, hangi sekmeye dokunulduysa onu açar */
+(function(){
+  const tb=document.getElementById("tabs");
+  if(!tb) return;
+  const sekmeler=[].slice.call(tb.children);
+  const sayfalar=[].slice.call(document.querySelectorAll(".tp"));
+  const ac=ad=>{
+    sekmeler.forEach(e=>e.classList.toggle("on",e.dataset.t===ad));
+    sayfalar.forEach(e=>e.classList.toggle("on",e.dataset.t===ad));
+  };
+  sekmeler.forEach(e=>{ e.onclick=()=>ac(e.dataset.t); });
+  YK_SEKME=ac;
+})();
+$("sesv").onclick=function(){
+  SES.acik=!SES.acik;
+  if(!SES.acik) sesDurdur();
+  this.textContent=SES.varMi?(SES.acik?"A\u00e7\u0131k":"Kapal\u0131"):"cihazda T\u00fcrk\u00e7e ses yok";
+  if(SES.acik) konus("Seslendirme a\u00e7\u0131k",true);
+  saveCfg(); };
 $("fpst").onclick=function(){
   fpsCap=FPSCAPS[(FPSCAPS.indexOf(fpsCap)+1)%FPSCAPS.length];
   dynScale=1; applyScale(); this.textContent=fpsCap; saveCfg(); };
@@ -2972,7 +3517,7 @@ let started=false, gateDone=false;
 document.getElementById("play").onclick=()=>{
   menuEl.classList.add("hide"); started=true; listening=null;
   goFullscreen(); initAudio();
-  if(!MOBILE) renderer.domElement.requestPointerLock();
+  if(!MOBILE) kilitIste();
 };
 
 /* ═════════════════ giriş ekranı ═════════════════ */
@@ -2996,7 +3541,8 @@ nameEl.addEventListener("input",()=>{ errEl.textContent=""; });
 
 /* ═════════════════ kurulum ═════════════════ */
 asama("şehir"); buildCity();
-player={x:(SEA_I-2)*CELL+6,z:GRID/2*CELL+6,y:0,ang:0,tAng:0,speed:0,hitT:0};
+player={x:(SEA_I-2)*CELL+6,z:GRID/2*CELL+6,y:0,ang:0,tAng:0,speed:0,hitT:0,
+        vy:0,havada:0};
 playerPed=newPed(PED_OYUNCU,true); playerPed.fixed=true;
 kontrolModu();   /* tuş düzenini başlangıç moduna göre kur */
 asama("aktörler"); dogRig=quadRig(DOGD,Q.dog); catRig=quadRig(CATD,Q.cat);
@@ -3014,6 +3560,7 @@ for(const d of dogs) writeQuad(dogRig,d,0,0);
 for(const c of cats) writeQuad(catRig,c,0,0);
 carFlush(); rigFlush(pedMesh); rigFlush(dogRig); rigFlush(catRig);
 asama("hava ve ışık"); makeBirds(); makeRain(); makeSmoke(); applyTime();
+apkKur(); sesKur(); zekaKur();
 document.getElementById("load").classList.add("hide");
 feed("Gün batımı. Liman sakin.","yalıkent");
 loadCfg().then(()=>{ if(playerName) nameEl.value=playerName;
@@ -3051,6 +3598,7 @@ function frame(now){
   else if(yakinKapi) hintText=keyName(bind.use.key)+" — içeri gir";
 
   if(hit("menu")){ started=!started; menuEl.classList.toggle("hide",started);
+    if(!started) sesDurdur();
     if(started){ goFullscreen(); initAudio(); }
     else if(document.pointerLockElement) document.exitPointerLock();
     drawBinds(); }
@@ -3059,9 +3607,26 @@ function frame(now){
     if(hit("use")){
       if(iceride){ if(icKapidaMi()) icerdenCik(); }
       else if(inBoat) gemidenIn();
-      else if(yakinGemi) gemiyeBin(yakinGemi);
-      else if(yakinKapi) iceriGir(yakinKapi);
-      else toggleCar();
+      else {
+        /* Bir araç bina kapısının önünde park etmişse eskiden kapı önceliğiyle
+           binaya giriliyor, araca binilemiyordu. Artık hangisi yakınsa o. */
+        let aracD=1e9;
+        for(const c of cars){ if(!c.on) continue;
+          const d=dist2(c.x,c.z,player.x,player.z);
+          if(d<aracD) aracD=d; }
+        const aracM=Math.sqrt(aracD);
+        const kapiM=yakinKapi?Math.hypot(yakinKapi.x-player.x,yakinKapi.z-player.z):1e9;
+        const gemiM=yakinGemi?Math.hypot(yakinGemi.position.x-player.x,
+                                         yakinGemi.position.z-player.z):1e9;
+        /* Araç kolu uzunluğundaysa ona binilir. Kapının tam önünde dururken
+           bile 1.6 m'lik bir kayırma araca veriliyor: oyuncu kapıya değecek
+           kadar yakın olsa da yanındaki arabaya binebilsin. Kapı belirgin
+           biçimde daha yakınsa kapı kazanır. */
+        if(aracM<5.3&&aracM<=kapiM+1.6&&aracM<=gemiM+1.6) toggleCar();
+        else if(gemiM<=kapiM&&yakinGemi) gemiyeBin(yakinGemi);
+        else if(yakinKapi) iceriGir(yakinKapi);
+        else toggleCar();
+      }
     }
     /* foto modunda korna tuşu deklanşör olur (mobilde de aynı tuş) */
     const shotNow=hit("shot")||(CAMS[camMode]==="Foto"&&hit("horn"));
@@ -3088,8 +3653,23 @@ function frame(now){
       if(inCar){ inCar=null; playerPed.on=true; kontrolModu(); }
       if(mission) endMission(false,"Hastanede uyandın");
       money=Math.max(0,money-150);
-      player.x=(SEA_I-2)*CELL+6; player.z=GRID/2*CELL+6; player.hitT=0;
-      feed("Hastanede uyandın (−₺150)","olay"); shake=.6; sfx.fail(); }
+      /* İç mekânda ya da teknede ölünce bu alanlar sıfırlanmıyordu: oyuncu
+         hastaneye ışınlanmasına rağmen iç mekân duvarları ve tekne
+         kontrolleri aktif kalıyordu. */
+      if(iceride){ iceride=null; }
+      if(inBoat){ const b=inBoat; inBoat=null; if(b.userData) b.userData.v=0; }
+      playerPed.on=true;
+      player.vy=0; player.havada=0; yuzT=0; nefesUyari=false;
+      /* Sabit koordinat haritada yolun ortasına denk geliyordu. Artık
+         gerçekten kurulan HASTANE binasının kapısının önü. */
+      const hk=kapilar.find(k=>k.kurum==="hastane")||kapilar.find(k=>k.kurum==="karakol");
+      if(hk){ const ds=bosNokta(hk.x+Math.sin(hk.ry)*3.2,hk.z+Math.cos(hk.ry)*3.2,.8);
+        player.x=ds.x; player.z=ds.z; }
+      else { player.x=(SEA_I-2)*CELL+6; player.z=GRID/2*CELL+6; }
+      player.y=zeminY(player.x,player.z); player.hitT=0;
+      sonKontrolMod=null; kontrolModu();
+      feed("Hastanede uyandın (−₺150)","olay"); shake=.6; sfx.fail();
+      konus("Hastanede uyandın. Yüz elli lira kesildi",true); }
   }
   updateCamera(dt,time);
   audioFrame(dt);
@@ -3128,7 +3708,10 @@ function frame(now){
     hudT=0;
     const h=Math.floor(hour), m=Math.floor((hour%1)*60);
     clockEl.textContent=String(h).padStart(2,"0")+":"+String(m).padStart(2,"0");
-    spdEl.innerHTML=(inCar?Math.round(Math.abs(inCar.v)*3.6):0)+' <em>KM/S</em>';
+    /* Tekne hızı da gösterilir: eskiden inCar kontrolü yüzünden tekne ne
+       kadar hızlı giderse gitsin 0 KM/S yazıyordu. */
+    const hizMS=inCar?Math.abs(inCar.v):(inBoat?Math.abs(inBoat.userData.v):0);
+    spdEl.innerHTML=Math.round(hizMS*3.6)+' <em>KM/S</em>';
     carEl.textContent=(inCar?inCar.cl.n:(inBoat?inBoat.userData.ad:"yaya"))+" · "+CAMS[camMode];
     hpEl.style.width=hp+"%"; hpEl.style.background=hp<35?"#ff5468":"#3fe0c0";
     dmgEl.style.width=(inCar?clamp(inCar.hp,0,100):0)+"%";
@@ -3144,7 +3727,9 @@ function frame(now){
     hintEl.classList.toggle("on",!!hintText);
     if(hintText) hintEl.textContent=hintText;
   }
-  miniT+=dt; if(miniT>=1/12){ miniT=0; drawMini(); }
+  /* İçerideyken mini harita görünmüyordu ama arka planda her karede
+     çizilmeye devam ediyor, boşuna CPU yiyordu. */
+  miniT+=dt; if(miniT>=1/12){ miniT=0; if(!iceride) drawMini(); }
   statT+=dt; if(statT>=.25){ statT=0; if(!menuEl.classList.contains("hide")) padStatus(); }
 
   for(const k in pressed) pressed[k]=false;
