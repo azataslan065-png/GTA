@@ -41,6 +41,7 @@ public class Ana extends Activity {
         setContentView(w);
         tamEkran();
         WebSettings s = w.getSettings();
+        Yakinlastirma.kur(w);   // iki parmakla yakınlaştırma kapalı (bkz. Yakinlastirma)
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
@@ -56,6 +57,8 @@ public class Ana extends Activity {
         if (Build.VERSION.SDK_INT >= 26) w.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, false);
         w.addJavascriptInterface(new Kopru(), "YKAndroid");
         w.setWebViewClient(new WebViewClient() {
+            @Override public void onPageCommitVisible(WebView v, String u) { super.onPageCommitVisible(v, u); Yakinlastirma.engelle(v); }
+            @Override public void onPageFinished(WebView v, String u) { super.onPageFinished(v, u); Yakinlastirma.engelle(v); }
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
                 if (!r.isForMainFrame()) return false;
                 Uri u = r.getUrl(); String p = u.getPath();
