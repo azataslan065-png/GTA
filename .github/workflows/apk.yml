@@ -7,6 +7,9 @@ on:
     paths: [android/**, .github/workflows/apk.yml, test/**]
   workflow_dispatch:
     inputs:
+      yeni_anahtar:
+        description: "Yalnizca bilerek: evet yazilirsa sifreli anahtar yoksa YENI imza anahtari uretilir (telefonlarda yeniden kurulum gerekir)"
+        default: hayir
       kanal:
         description: "test ya da kok (kök yalnızca onayla)"
         default: test
@@ -29,6 +32,13 @@ jobs:
           else
             echo "gorev=assembleDenemeRelease" >> $GITHUB_OUTPUT; echo "dizin=deneme" >> $GITHUB_OUTPUT; echo "etiket=apk-test" >> $GITHUB_OUTPUT; echo "ad=Yalikent-Test.apk" >> $GITHUB_OUTPUT; echo "baslik=YALIKENT Test APK" >> $GITHUB_OUTPUT
           fi
+      - name: Oyun motoru (cevrimdisi)
+        # three.js ve Yuka APK'nın içine gömülür; oyun internetsiz de açılır (bkz. Ana.ver)
+        run: |
+          mkdir -p android/lib
+          curl -fsSL https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js -o android/lib/three.min.js
+          curl -fsSL https://cdn.jsdelivr.net/npm/yuka@0.7.8/build/yuka.min.js -o android/lib/yuka.min.js
+          ls -la android/lib
       - name: Imza anahtari
         # Anahtar depoda yalnızca şifreli durur (android/yalikent.jks.enc). Parola: depo ayarlarındaki YALIKENT_IMZA gizli değeri.
         # Şifreli anahtar yoksa ilk derlemede yenisi üretilir, şifrelenip depoya eklenir. Parola hiçbir yere yazılmaz.
@@ -40,6 +50,10 @@ jobs:
             exit 1
           fi
           D="$RUNNER_TEMP/yk.jks"
+          if [ ! -f android/yalikent.jks.enc ] && [ "${{ github.event.inputs.yeni_anahtar }}" != "evet" ]; then
+            echo "::error::Sifreli imza anahtari (android/yalikent.jks.enc) bulunamadi. Silindiyse git gecmisinden geri getir. Yeni anahtar uretmek guncelleme zincirini koparir; bilerek isteniyorsa elle calistirip yeni_anahtar=evet sec."
+            exit 1
+          fi
           if [ ! -f android/yalikent.jks.enc ]; then
             keytool -genkeypair -keystore "$D" -storetype PKCS12 -storepass:env PAROLA -keypass:env PAROLA -alias yalikent \
               -keyalg RSA -keysize 4096 -validity 20000 -dname "CN=Yalikent, O=Azat, C=TR" >/dev/null

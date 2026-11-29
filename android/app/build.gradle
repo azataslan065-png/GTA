@@ -7,6 +7,11 @@ def SITE = ['index.html', 'manifest.json', 'yalikent-icon-192.png', 'yalikent-ic
     def hedef = file("build/site-${kanal}"); hedef.mkdirs()
     SITE.each { ad -> def k = file("${kaynak}/${ad}"); if (k.exists()) new File(hedef, ad).bytes = k.bytes }
 }
+// Oyun motoru (three.js, Yuka) derlemede indirilir (android/lib) ve her iki kanalın lib/ klasörüne gömülür
+['kok', 'deneme'].each { kanal ->
+    def hedef = file("build/site-${kanal}/lib"); hedef.mkdirs()
+    ['three.min.js', 'yuka.min.js'].each { ad -> def k = file("../lib/${ad}"); if (k.exists()) new File(hedef, ad).bytes = k.bytes }
+}
 def NO = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int
 android {
     namespace 'com.azat.yalikent'

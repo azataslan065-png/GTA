@@ -83,7 +83,13 @@ public class Ana extends Activity {
     private WebResourceResponse ver(WebResourceRequest r) {
         try {
             Uri u = r.getUrl();
-            if (!"GET".equalsIgnoreCase(r.getMethod()) || !EV.equals(u.getHost())) return null;
+            if (!"GET".equalsIgnoreCase(r.getMethod())) return null;
+            String kutuphane = kutuphane(u);
+            if (kutuphane != null) {   // oyun motoru APK'nın içinden: internet olmadan da açılır
+                Map<String, String> hd = new HashMap<>(); hd.put("Access-Control-Allow-Origin", "*");
+                return new WebResourceResponse("text/javascript", "utf-8", 200, "OK", hd, getAssets().open("lib/" + kutuphane));
+            }
+            if (!EV.equals(u.getHost())) return null;
             String p = u.getPath();
             if (p == null || !p.startsWith(YOL)) return null;
             String ad = p.substring(YOL.length());
@@ -100,6 +106,15 @@ public class Ana extends Activity {
             hd.put("Cache-Control", "no-store");
             return new WebResourceResponse(tur, tur.startsWith("image/") ? null : "utf-8", 200, "OK", hd, in);
         } catch (Exception e) { return null; }
+    }
+
+    /* three.js (cdnjs, r128) ve Yuka (jsdelivr, 0.7.8) istekleri APK'daki kopyaya yönlendirilir. */
+    private String kutuphane(Uri u) {
+        String h = u.getHost(), p = u.getPath();
+        if (h == null || p == null) return null;
+        if (h.equals("cdnjs.cloudflare.com") && p.endsWith("/three.js/r128/three.min.js")) return "three.min.js";
+        if (h.equals("cdn.jsdelivr.net") && p.startsWith("/npm/yuka@0.7.8/") && p.endsWith("yuka.min.js")) return "yuka.min.js";
+        return null;
     }
 
     @SuppressWarnings("deprecation")
