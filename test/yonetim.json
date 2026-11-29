@@ -1,0 +1,45 @@
+{
+  "surum": 1,
+  "uygulama": "yalikent",
+  "bolumler": [
+    {
+      "baslik": "Şehir",
+      "alanlar": [
+        {
+          "anahtar": "trafikYogunlugu",
+          "ad": "Trafik yoğunluğu",
+          "tur": "sayi",
+          "min": 0,
+          "max": 1,
+          "varsayilan": 1,
+          "aciklama": "0 = boş yollar, 1 = cihazın kaldırdığı en yoğun trafik. Fazla araçlar uzakta kaybolur."
+        },
+        {
+          "anahtar": "gunHizi",
+          "ad": "Gündüz/gece hızı",
+          "tur": "sayi",
+          "min": 0,
+          "max": 10,
+          "varsayilan": 1,
+          "aciklama": "1 normal, 2 iki kat hızlı, 0 saat durur."
+        },
+        {
+          "anahtar": "polisAcik",
+          "ad": "Polis",
+          "tur": "anahtar",
+          "varsayilan": true,
+          "aciklama": "Kapalıysa aranma yıldızı oluşmaz, polis kovalamaz."
+        },
+        {
+          "anahtar": "baslangicParasi",
+          "ad": "Yeni oyuncunun başlangıç parası (₺)",
+          "tur": "sayi",
+          "min": 0,
+          "max": 1000000,
+          "varsayilan": 0,
+          "aciklama": "Yalnızca ilk kez oynayana bir kez verilir."
+        }
+      ]
+    }
+  ]
+}

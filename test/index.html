@@ -3080,7 +3080,14 @@ function updateWorld(dt,time){
   carMat.sirR.emissiveIntensity=sOn?3.2:.12;
   carMat.sirB.emissiveIntensity=sOn?.12:3.2;
   carMat.far.emissiveIntensity=nightF*2.4+.15;
+  // yönetici: trafik yoğunluğu (0-1). Fazla araçlar oyuncudan uzaktayken kaybolur, artınca uzakta yeniden belirir.
+  const TRF=Math.round(Q.car*(window.AY?Math.max(0,Math.min(1,AY("trafikYogunlugu",1))):1));
   for(const c of cars){
+    if(!c.cop&&c!==inCar&&!c.dead&&!iceride){
+      if(c.k>=TRF&&c.on&&dist2(c.x,c.z,player.x,player.z)>140*140){ c.on=false; writeCar(c); continue; }
+      if(c.k<TRF&&!c.on){ const d=pick(DIRS), i=clamp(Math.round(player.x/CELL)+ri(-3,3),1,SEA_I-1), j=clamp(Math.round(player.z/CELL)+ri(-3,3),1,GRID-1);
+        laneOff(d,LO); c.i=i;c.j=j;c.dir=d;c.ang=Math.atan2(d.z,d.x); c.x=i*CELL+LO.x-d.x*70; c.z=j*CELL+LO.z-d.z*70; c.v=0; c.on=true; }
+    }
     if(!c.on){ writeCar(c); continue; }
     if(c!==inCar){
       if(c.cop&&wanted>0){
@@ -3423,8 +3430,9 @@ function applyQuality(q){
   Q=Object.assign({},QSET[quality],{ped:Q.ped,dog:Q.dog,cat:Q.cat,bird:Q.bird,car:Q.car,rain:Q.rain});
   dynScale=1; applyScale(); applyFx(); setShadows(QSET[quality].shadow);
 }
+let yeniOyuncu=false;
 async function loadCfg(){
-  const c=await store.get("yalikent:cfg"); if(!c) return;
+  const c=await store.get("yalikent:cfg"); if(!c){ yeniOyuncu=true; ilkPara(); return; }
   if(c.bind) bind=Object.assign(JSON.parse(JSON.stringify(DEF)),c.bind);
   if(typeof c.money==="number") money=c.money;
   if(c.deadzone) deadzone=c.deadzone; if(c.sens) sens=c.sens; if(c.invY) invY=c.invY;
@@ -3539,6 +3547,9 @@ nameEl.addEventListener("keydown",e=>{ e.stopPropagation();
 nameEl.addEventListener("keyup",e=>e.stopPropagation());
 nameEl.addEventListener("input",()=>{ errEl.textContent=""; });
 /* (2026-11-30) Ortak hesapla girildiyse oyunun kendi isim ekranı atlanır: ad hesaptan gelir. Misafir kendi takma adını yine buradan yazar. */
+// yönetici: yeni oyuncunun başlangıç parası (bir kez)
+function ilkPara(){ if(!yeniOyuncu||!window.Baglanti||!Baglanti.ayarlar) return; const p=Math.max(0,Math.min(1e6,Math.round(AY("baslangicParasi",0)))); if(!p) return; yeniOyuncu=false; money+=p; try{ saveCfg(); }catch{} }
+window.addEventListener("baglanti:ayar",ilkPara); window.addEventListener("baglanti:giris",ilkPara);
 window.addEventListener("baglanti:giris",e=>{ const o=e.detail||{};
   if(gateDone||o.misafir||!o.ad) return;
   nameEl.value=String(o.ad).slice(0,16); enterGame(); });
@@ -3649,7 +3660,8 @@ function frame(now){
     updatePlayer(dt,time);
     updateWorld(dt,time);
     updateMission(dt,time);
-    hour=(hour+dt*rate/240)%24;
+    hour=(hour+dt*rate*(window.AY?Math.max(0,Math.min(10,AY("gunHizi",1))):1)/240)%24;   // yönetici: gün/gece hızı (0 = saat durur)
+    if(wanted&&window.AY&&AY("polisAcik",true)===false){ wanted=0; crimeT=0; }   // yönetici: polis kapalı
     acc+=dt; if(acc>.25){ acc=0; applyTime(); }
     wxT+=dt; if(wxT>rnd(75,140)){ wxT=0; setWeather(weather==="rain"?"clear":"rain"); }
     saveT+=dt; if(saveT>25){ saveT=0; saveCfg(); }
@@ -3755,6 +3767,7 @@ requestAnimationFrame(frame);
 })();
 </script>
 <!-- Ortak bağlantı (Admin Paneli Adım 1): giriş ekranı, ortak hesap (Puan Tablosu/SAHA ile aynı), çevrim içi kaydı -->
+<script>window.AY=function(k,d){try{var v=window.Baglanti&&Baglanti.ayar?Baglanti.ayar(k,d):d;if(typeof d==="number"){v=Number(v);return isFinite(v)?v:d}return v==null?d:v}catch(e){return d}};</script>
 <script src="https://azataslan065-png.github.io/futbol-ligi/ortak/baglanti.js" charset="utf-8" data-uygulama="yalikent" data-ad="YALIKENT" data-logo="yalikent-icon-192.png" data-renk="#e8a33d" data-surum="2026-11-30-A" defer></script>
 </body>
 </html>
