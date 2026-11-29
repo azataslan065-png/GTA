@@ -37,11 +37,16 @@ android {
     }
     signingConfigs {
         imza {
-            // Anahtar depoda durur: her derleme aynı imzayı taşır, yeni APK eskisinin üstüne kurulur.
-            storeFile file('../yalikent.jks')
-            storePassword 'yalikent'
-            keyAlias 'yalikent'
-            keyPassword 'yalikent'
+            /* İmza anahtarı depoda AÇIK durmaz (depo herkese açık). Derleme sırasında GitHub Actions,
+               depodaki şifreli android/yalikent.jks.enc dosyasını YALIKENT_IMZA gizli değeriyle çözüp geçici
+               bir dosyaya yazar; yol ve parola buraya ortam değişkeniyle gelir. Parola hiçbir dosyada yoktur. */
+            def dosya = System.getenv('YK_IMZA_DOSYA'), parola = System.getenv('YK_IMZA_PAROLA')
+            if (dosya && parola) {
+                storeFile file(dosya)
+                storePassword parola
+                keyAlias 'yalikent'
+                keyPassword parola
+            }
         }
     }
     buildTypes { release { minifyEnabled false; signingConfig signingConfigs.imza } }

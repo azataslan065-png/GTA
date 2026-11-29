@@ -29,9 +29,37 @@ jobs:
           else
             echo "gorev=assembleDenemeRelease" >> $GITHUB_OUTPUT; echo "dizin=deneme" >> $GITHUB_OUTPUT; echo "etiket=apk-test" >> $GITHUB_OUTPUT; echo "ad=Yalikent-Test.apk" >> $GITHUB_OUTPUT; echo "baslik=YALIKENT Test APK" >> $GITHUB_OUTPUT
           fi
+      - name: Imza anahtari
+        # Anahtar depoda yalnızca şifreli durur (android/yalikent.jks.enc). Parola: depo ayarlarındaki YALIKENT_IMZA gizli değeri.
+        # Şifreli anahtar yoksa ilk derlemede yenisi üretilir, şifrelenip depoya eklenir. Parola hiçbir yere yazılmaz.
+        env:
+          PAROLA: ${{ secrets.YALIKENT_IMZA }}
+        run: |
+          if [ -z "$PAROLA" ] || [ ${#PAROLA} -lt 12 ]; then
+            echo "::error::YALIKENT_IMZA gizli degeri yok ya da 12 karakterden kisa. GitHub > GTA > Settings > Secrets and variables > Actions > New repository secret."
+            exit 1
+          fi
+          D="$RUNNER_TEMP/yk.jks"
+          if [ ! -f android/yalikent.jks.enc ]; then
+            keytool -genkeypair -keystore "$D" -storetype PKCS12 -storepass:env PAROLA -keypass:env PAROLA -alias yalikent \
+              -keyalg RSA -keysize 4096 -validity 20000 -dname "CN=Yalikent, O=Azat, C=TR" >/dev/null
+            openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -in "$D" -out android/yalikent.jks.enc -pass env:PAROLA
+            git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add android/yalikent.jks.enc && git commit -q -m "Sifreli imza anahtari eklendi" && git push -q
+          else
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in android/yalikent.jks.enc -out "$D" -pass env:PAROLA
+          fi
+          echo "YK_IMZA_DOSYA=$D" >> $GITHUB_ENV
+          echo "::add-mask::$PAROLA"
+          echo "YK_IMZA_PAROLA=$PAROLA" >> $GITHUB_ENV
       - name: Derle
         working-directory: android
         run: gradle ${{ steps.k.outputs.gorev }} --no-daemon --console=plain
+      - name: Imzayi dogrula
+        run: |
+          A=$(ls android/app/build/outputs/apk/${{ steps.k.outputs.dizin }}/release/*.apk | head -1)
+          case "$A" in *unsigned*) echo "::error::APK imzasiz"; exit 1;; esac
+          rm -f "$YK_IMZA_DOSYA"
       - name: Yayinla
         env:
           GH_TOKEN: ${{ github.token }}
