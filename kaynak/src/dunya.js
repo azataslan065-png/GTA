@@ -6,7 +6,7 @@ import {Gokyuzu} from './gokyuzu.js';
 import {Deniz} from './deniz.js';
 import {Hat} from './hat.js';
 import {rng} from './sahne_ortak.js';
-import {uzakKur} from './uzak.js';
+import {uzakKur} from './uzak.js';import {yapilar} from './yapi.js';
 const V3=THREE.Vector3,PI=Math.PI;
 export function bitkiYeri(h){const r=rng(91),ag=[],dir=[],palm=[],iz=new Map(),bos=(x,z,m)=>{const i=x/8|0,j=z/8|0,e=Math.ceil(m/8);for(let a=-e;a<=e;a++)for(let b=-e;b<=e;b++)for(const q of iz.get((i+a)*1000+j+b)||[])if((q[0]-x)**2+(q[1]-z)**2<m*m)return false;return true},koy=(x,z)=>{const k=(x/8|0)*1000+(z/8|0);(iz.get(k)||iz.set(k,[]).get(k)).push([x,z])},ton=()=>{const k=.75+r()*.4;return[k*(.92+r()*.2),k,k*(.85+r()*.2)]};
  const agac=(x,z,s=1)=>{ag.push({x,z,y:KH*.6,s:s*(.76+r()*.42),a:r()*6.28,t:r()<.7?0:1,r:ton()});koy(x,z)};
@@ -24,7 +24,7 @@ export class Dunya{
  static async kur(R,{is=()=>{},golge=2048}={}){const d=new Dunya();d.R=R;const S=d.S=new THREE.Scene();secili.sil();is('gökyüzü',.05);d.gok=await Gokyuzu.kur(R,S);d.gok.gunes.shadow.mapSize.set(golge,golge);d.gok.gunes.shadow.bias=-.0002;d.gok.gunes.shadow.normalBias=.035;d.gok.gunes.shadow.radius=2.2;
   is('yerleşim',.12);const h=d.h=haritaYap();is('yollar',.18);const zem=d.zem=await zeminKur(S,h);bordur(S,h,kenarlar(h),zem);cizgiler(S,h,zem);
   is('binalar',.35);const gor=h.B.map((b,i)=>[b,h.renk[i]]).filter(([b])=>!b.cami),hb={...h,B:gor.map(a=>a[0])};const bn=await binalar(S,hb,gor.map(a=>a[1]));d.bn=bn;parcalar(S,bn,zem);
-  is('kıyı',.5);d.deniz=await Deniz.kur(S);await uzakKur(S,h,zem);
+  is('kıyı',.5);d.deniz=await Deniz.kur(S);await uzakKur(S,h,zem);d.yapi=await yapilar(S,h);
   is('ağaçlar',.58);const by=d.by=bitkiYeri(h);d.agac=await agacKur(R,S,by.ag);agacDibi(S,by.ag,h);h.dkl=[...by.ag,...by.dir];direkler(S,by.dir,0);await sokakEk(S,h,hb.B,zem,0);const ce=cevreHarita(h,by.ag,by.dir,h.dukkan);OR.ceT.value=ce.ce;OR.yuT.value=ce.yu;OR.mrk.value.set(h.mx,h.mz,N,0);
   is('çimen',.7);d.cim=await cimKur(S,h);d.gok.ayarla(12,0,true);return d}
  hatKur(cam){this.H=new Hat(this.R,this.S,cam);this.H.ayar.sisU=1;return this.H}

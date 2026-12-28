@@ -18,7 +18,7 @@ const PLAN=[
 'kkkkooopoookkkk',
 'kkkkoooooookkkk',
 'kkpkkooopookkek',
-'kkkkkkooookkkkk',
+'kkikkkooookkkkk',
 'ekkkkkkoookkpkk',
 'eekkpkkkkkkkkkk',
 'eeekkkkkpkkkkeek'.slice(0,15),
@@ -35,7 +35,7 @@ export const KURUM_AD=AD;
 const DUVAR=[[.62,.57,.48],[.66,.63,.56],[.56,.50,.42],[.60,.46,.36],[.64,.55,.42],[.52,.54,.55],[.68,.66,.62],[.58,.40,.32],[.55,.60,.57],[.67,.58,.46],[.50,.46,.43]],
  OFIS=[[.30,.32,.35],[.52,.52,.50],[.20,.22,.25],[.44,.40,.36],[.58,.58,.57],[.26,.30,.32]],ESKI=[[.70,.66,.58],[.66,.50,.38],[.62,.56,.40],[.50,.56,.58],[.70,.58,.50],[.60,.38,.30],[.72,.70,.66]],
  KIREMIT=[[.30,.115,.065],[.34,.14,.08],[.26,.10,.06],[.31,.15,.10]];
-export function haritaYap(){const r=rng(4021),B=[],renk=[],kapi=[],kutu=[],park=[],kurum=[],sahaBen=[],bahce=[];
+export function haritaYap(){const r=rng(4021),B=[],renk=[],kapi=[],kutu=[],park=[],kurum=[],sahaBen=[],bahce=[];let insaat=null;
  const ekle=(x,z,w,d,h,q,ek={})=>{const b={x,z,w,d,h,t:0,c:1,n:0,s:null,...ek};B.push(b);renk.push(q);if(!ek.hayalet)kutu.push({x:x-w/2,z:z-d/2,w,d,h});return b};
  const kapiKoy=(b,ry,tip,kr)=>{const e=(Math.abs(Math.sin(ry))>.5?b.w:b.d)/2+.9;kapi.push({x:b.x+Math.sin(ry)*e,z:b.z+Math.cos(ry)*e,ry,tip,kurum:kr||null,b})};
  const tur=(i,j)=>PLAN[j][i],K=new Map(KURUMLAR.map(k=>[k[1]*100+k[2],k[0]]));
@@ -43,6 +43,7 @@ export function haritaYap(){const r=rng(4021),B=[],renk=[],kapi=[],kutu=[],park=
   if(ku){kurumAda(ku,i,j,q);continue}
   if(t==='p'){park.push({i,j,x:(q.x0+q.x1)/2,z:(q.z0+q.z1)/2});continue}
   if(t==='s'){liman(i,j,q);continue}
+  if(t==='i'){insaat={i,j,x:(q.x0+q.x1)/2,z:(q.z0+q.z1)/2};kutu.push({x:insaat.x-15,z:insaat.z-12,w:24,d:20,h:20});kutu.push({x:insaat.x+15,z:insaat.z+10,w:5,d:5,h:40});continue}
   cevre(i,j,q,t,PAD)}
  function boy(t,m){return t==='o'?Math.round((22+Math.pow(r(),1.6)*46)*m):t==='e'?6.2+Math.floor(r()*2.4)*3.05:9.7+Math.floor(Math.pow(r(),1.1)*6)*3.05}
  function renkSec(t){if(t==='o'){const d=OFIS[r()*OFIS.length|0];return{d,c:[.19,.185,.18],tip:r()<.72?1:0,kirma:false,b:d}}if(t==='e'){const d=ESKI[r()*ESKI.length|0].map(v=>v*(.9+r()*.15));return{d,c:KIREMIT[r()*4|0],tip:3,kirma:true,b:d}}const d=DUVAR[r()*DUVAR.length|0].map(v=>v*(.9+r()*.16)),k=r()<.22;return{d,c:k?KIREMIT[r()*4|0]:[.24+r()*.1,.225+r()*.08,.21+r()*.07],tip:0,kirma:k,b:r()<.5?d.map(v=>v*.92):[.62,.61,.58]}}
@@ -79,9 +80,13 @@ export function haritaYap(){const r=rng(4021),B=[],renk=[],kapi=[],kutu=[],park=
  for(const g of bahce)if(g.w>2)boya(g.x,g.z,g.w,g.d,(k,x,z)=>{Y[k]=g.yes*(.7+.6*Math.abs(Math.sin(x*.35+z*.21)));if(Y[k]>.5)Kk.set([.08,.095,.04],k*3)});
  for(const b of B)boya(b.x,b.z,b.w,b.d,k=>{Yu[k]=Math.max(Yu[k],b.h)});
  const seg=(x,z,y)=>y.yat?Math.max(Math.abs(z-y.i*CELL),0):Math.abs(x-y.i*CELL);
- const h={B,yol:yedi,S,D2,Y,Yu,K:Kk,dolu,gri:[1,1,1],al2:(a,b,c)=>[a,b,c],x0:X0,z0:Z0,mx:X0+N/2,mz:Z0+N/2,y:{yolYon:0},seg,kapi,kutu,park,kurum,bahce,tur,
+ const h={B,yol:yedi,S,D2,Y,Yu,K:Kk,dolu,gri:[1,1,1],al2:(a,b,c)=>[a,b,c],x0:X0,z0:Z0,mx:X0+N/2,mz:Z0+N/2,y:{yolYon:0},seg,kapi,kutu,park,kurum,bahce,tur,insaat,
   hu:(x,z)=>{const i=x-X0|0,j=z-Z0|0;return i<0||j<0||i>=N||j>=N?-1:j*N+i},
   sdf(X,Z){const a=X-X0-.5,b=Z-Z0-.5,i=Math.floor(a),j=Math.floor(b);if(i<0||j<0||i>=N-1||j>=N-1)return 60;const u=a-i,w=b-j,k=j*N+i,m=(p,q,t)=>p+(q-p)*t;return m(m(S[k],S[k+1],u),m(S[k+N],S[k+N+1],u),w)}};
  const iz=new Map();for(const b of kutu)for(let i=Math.floor(b.x/16);i<=Math.floor((b.x+b.w)/16);i++)for(let j=Math.floor(b.z/16);j<=Math.floor((b.z+b.d)/16);j++){const k=i*1000+j;(iz.get(k)||iz.set(k,[]).get(k)).push(b)}
  h.engel=(x,z,m=0)=>{for(let i=Math.floor((x-m)/16);i<=Math.floor((x+m)/16);i++)for(let j=Math.floor((z-m)/16);j<=Math.floor((z+m)/16);j++)for(const b of iz.get(i*1000+j)||[])if(x>b.x-m&&x<b.x+b.w+m&&z>b.z-m&&z<b.z+b.d+m)return b;return null};
  h.renk=renk;return h}
+
+export const CADDE=['Batı Çevre Yolu','Zeytinlik Cad.','Değirmen Cad.','Mimoza Cad.','İstasyon Cad.','Pazar Cad.','Hükümet Cad.','Palmiye Bulvarı','Çınar Cad.','Terzi Sok.','Liman Cad.','Balıkçı Cad.','Fener Cad.','Yelken Cad.','Martı Cad.','Kordon Boyu'];
+export const SOKAK=['Kuzey Çevre Yolu','Plaj Sok.','Kumsal Sok.','Begonvil Sok.','Hastane Cad.','Okul Sok.','Banka Sok.','Belediye Cad.','Cami Sok.','Marina Cad.','Kiremit Sok.','Çeşme Sok.','Taş Sok.','Tersane Cad.','Gümrük Cad.','Güney Çevre Yolu'];
+export function mahalle(x,z){if(x>KIYI)return z<KUMSAL[1]?'Plaj':z<MARINA[1]+10?'Marina':'Liman';const i=Math.min(14,Math.max(0,x/CELL|0)),j=Math.min(14,Math.max(0,z/CELL|0));if(i>=13&&j>=12)return'Liman';if(i>=5&&i<=9&&j>=2&&j<=8)return'Merkez';if(j>=9&&i<=4)return'Eski Yalı';if(i>=12)return j<9?'Kordon':'Tersane';return j<5?'Kuzey Mahallesi':j>10?'Güney Mahallesi':'Bahçelievler'}
