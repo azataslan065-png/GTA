@@ -20,12 +20,14 @@ func tut(L: Array, sn: float) -> void:
 func dokunma() -> void:
 	o.hud.dokun = true; for x in o.trafik.A: x.visible = false; x.ai.on = false
 	for e in o.H: e.ol = 99.
-	o.yer = Vector3(448, 0, 448); o.yaw = 0.; await bas([], .3)
+	o.yer = Vector3(448, 0, 448); o.yaw = 0.; await bas([], 2.)
 	await tut(["zipla"], .15); var tepe := 0.; var son := 0
 	for i in 150:
 		await get_tree().process_frame; tepe = maxf(tepe, o.yer.y)
 		if o.yer.y > .3: son = i
-	b("dokun: zıpla bir kez zıplatır", tepe > .5 and son < 70, [tepe, son]); await tut(["kos"], .2); b("dokun: bırakınca koş kapanır", not o.hud.dok.bas("kos"))
+	b("dokun: zıpla bir kez zıplatır", tepe > .5 and son < 70, [tepe, son]); await tut(["zipla"], .1); var t2 := 0.
+	for i in 40: await get_tree().process_frame; t2 = maxf(t2, o.yer.y)
+	b("dokun: ikinci kez de zıplar", t2 > .5, t2); await bas([], 1.); await tut(["kos"], .2); b("dokun: bırakınca koş kapanır", not o.hud.dok.bas("kos"))
 	tt(0, dg("zipla"), true); o.hud.menu.visible = true; await bas([], .1); tt(0, dg("zipla"), false); o.hud.menu.visible = false; await bas([], .1); b("dokun: menü açılınca düğme takılmaz", o.hud.dok.par.is_empty())
 	var p: Vector3 = o.yer; tt(3, Vector2(170, 600), true); var e := InputEventScreenDrag.new(); e.index = 3; e.position = get_viewport().get_final_transform() * Vector2(170, 500); e.relative = Vector2(0, -100); Input.parse_input_event(e); await bas([], 1.); tt(3, Vector2(170, 500), false); b("dokun: çubuk ileri yürütür", o.yer.z - p.z > 2, o.yer.z - p.z)
 	for tip in Tasit.TIP:
@@ -46,8 +48,21 @@ func dokunma() -> void:
 				await get_tree().process_frame; if h.st > 0 and soz == "": soz = h.soz
 				mod[h.mod] = 1
 			b("tepki: %s insana %s" % [huy, x], hd and soz != "" and mod.size() > 1, [soz, mod.keys()])
+	o.yer = Vector3(977, .3, 655); o.yaw = PI / 2; await bas(["ileri"], 6.); b("iskelede yürünür", o.yer.x > 985 and absf(o.yer.y - .38) < .05, o.yer); o.yer = Vector3(1000, -2, 657.2); await bas([], 1.); await tut(["zipla"], .1); b("sudan iskeleye çıkılır", o.yer.y > .3, o.yer); o.yer = Vector3(977.5, -2, 600); await bas([], .8); await tut(["zipla"], .1); b("sudan rıhtıma çıkılır", o.yer.y > .1, o.yer)
 	o.yer = Vector3(1070, -2, 300); o.yaw = PI / 2; await bas(["ileri"], 1.5); b("denizde yüzer", o.suda and o.ben.klip == "yuz_kulac", [o.ben.klip, o.yer.y]); await bas([], 2.); b("suda bekler", o.ben.klip == "su_dur"); o.yer = Vector3(448, 0, 448); await bas([], 1.); b("karada yürüyüşe döner", o.ben.klip == "" and not o.suda, o.ben.klip)
 	for e2 in o.H: e2.ol = .01
+	o.can = 100; o.aranma = 0
+func isler() -> void:
+	for u in o.U:
+		if not u is Tekne: continue
+		o.can = 100; o.hud.dokun = true; o.yer = u.position + Vector3(-u.en / 2 - 2, 0, 0).rotated(Vector3.UP, u.yon); o._bin(); var z0: Vector3 = u.position; u.position.x += 60; z0 = u.position; await tut(["gaz"], 9.); var yl: float = z0.distance_to(u.position); var r0: float = u.yon; await bas(["sag", "ileri"], 3.); b("tekne: %s yürür, sağa döner" % u.ad, o.ucak == u and yl > 7 and angle_difference(r0, u.yon) < -.02, [snappedf(yl, .1), snappedf(u.v, .1), snappedf(angle_difference(r0, u.yon), .01)])
+		u.yon = -PI / 2; await bas(["ileri"], 25.); b("tekne: %s karaya çıkmaz" % u.ad, u.position.x > 976, u.position); u.v = 0; u.yerde = true; o._bin(); b("tekne: %s iner" % u.ad, o.ucak == null, o.yer); u.position = Vector3(1300 + o.U.find(u) * 60, u.su, -300)
+	for g in ["taksi", "ambulans", "otobus", "tanker", "mopet", "bisiklet"]:
+		var a := Tasit.yap(g); o.trafik.add_child(a); o.trafik.park.append(a); a.position = Vector3(445.2, 0, 60); o.yer = a.position + Vector3(a.en / 2 + .6, 0, 0); o._bin(); await bas([], .1); await tut(["isbas"], .1); var bs: bool = o.gorev.ad == g; var p0: int = o.para; var n := 0
+		while o.gorev.ad != "" and n < 14: var h: Vector2 = o.gorev.L[o.gorev.i].p; a.position = Vector3(h.x, 0, h.y); a.v = 0; n += 1; await bas([], 1.4)
+		b("iş: %s biter ve öder" % a.ad, bs and o.para > p0, [n, o.para - p0]); a.v = 0; o._bin(); o.trafik.park.erase(a); a.queue_free()
+	o.yer = Vector3(448, 0.145, 448); o.gorev.canta_t = .1; await bas([], .4); var ct = o.gorev.canta; b("çanta belirir", ct != null)
+	if ct: o.yer = ct.position; await bas([], .3); var pp: int = o.para; await tut(["teslim"], .1); b("çanta teslim edilir", o.para > pp and o.gorev.canta == null)
 	o.can = 100; o.aranma = 0
 func sagda(p0: Vector3, p1: Vector3, y: float) -> float: return (p1 - p0).dot(Vector3(-cos(y), 0, sin(y)))
 func _ready() -> void:
@@ -58,7 +73,9 @@ func _ready() -> void:
 	o.yer = Vector3(902.4, 0, 402); await get_tree().process_frame; o._bin(); b("arabaya bin", o.arac != null)
 	var a = o.arac; a.position = Vector3(954, 0, 80); a.rotation.y = 0; o.serbest = 0; var p1: Vector3 = a.position; await bas(["ileri"], 3.); b("araç ileri gider", a.position.z > p1.z + 25, a.v); var r0: float = a.rotation.y; p1 = a.position; await bas(["ileri", "sag"], .7); b("sağ tuşu sağa döndürür", sagda(p1, a.position, r0) > .3, sagda(p1, a.position, r0)); r0 = a.rotation.y; p1 = a.position; await bas(["ileri", "sol"], .9); b("sol tuşu sola döndürür", sagda(p1, a.position, r0) < -.2); await bas(["fren"], 2.5); b("fren durdurur / geri", a.v < 1, a.v); a.v = 0; o._bin(); b("arabadan in", o.arac == null)
 	a.rotation.y = -PI / 2; o.yer = a.position + Vector3(1.5, 0, 0); o._bin(); a.position = Vector3(920, 0, 448); a.rotation.y = PI; await bas(["ileri"], 6.); b("binanın içinden geçmez", o.it(a.position, .5).distance_to(a.position) < .3); a.v = 0; o._bin()
+	await isler()
 	for u in o.U:
+		if u is Tekne: continue
 		o.can = 100; o.yer = u.position + Vector3(2, 0, 0); o._bin(); if o.ucak != u: b(u.ad + " binilir", false); continue
 		u.position = Vector3(120, 0, -118); u.yon = PI / 2; var y0: float = u.position.y
 		if u.tur == 0: await bas(["gaz"], 9.); await bas(["gaz", "ileri"], 3.)

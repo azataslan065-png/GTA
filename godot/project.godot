@@ -24,5 +24,10 @@ anti_aliasing/quality/use_taa=true
 environment/ssao/quality=2
 environment/screen_space_reflection/roughness_quality=2
 [shader_globals]
+
+zaman={
+"type": "float",
+"value": 0.0
+}
 gece={"type":"float","value":0.0}
 islak={"type":"float","value":0.0}

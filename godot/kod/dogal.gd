@@ -3,6 +3,8 @@ class_name Dogal extends Node3D
 var plan: Dictionary
 static func kum(z: float) -> float: return smoothstep(-50., 70., z) * (1. - smoothstep(536., 554., z))
 static func kiyi(z: float) -> float: return 976.5 + kum(z) * (44. + 7. * sin(z * .013 + 1.) + 4. * sin(z * .041))
+static func iskele(x: float, z: float, pay := 0.) -> bool:
+	return x > 975. and x < 1022.6 + pay and minf(minf(absf(z - 615), absf(z - 655)), minf(absf(z - 695), absf(z - 735))) < 1.25 + pay
 static func yer(x: float, z: float) -> float:
 	if x > 967.5:
 		var k := kum(z); var D := kiyi(z)

@@ -20,12 +20,16 @@ Kural: yalnız TEST klasörüne çıkar; köke AZAT onayı olmadan dokunma.
 - [x] Açılış: video (giris/acilis.ogv) → kapak (giris/kapak.webp) → oyun. Godot açılış ekranı kapalı.
 - [x] Şehir hazır sahne: değişince `godot --headless --path godot res://sinama/pisir.tscn` yeniden pişir. Ayrıntılar: kaynak/src/ayrinti_aktar.js + araclar/ayrinti_yaz.py
 - [x] APK burada derleniyor (gradle gerekmez): sınama geçmeden derleme yok. Test imzası geçici (depoda YOK); kalıcı imza için YALIKENT_IMZA ile GitHub akışı yazılacak.
+- [x] 4c. (AZAT 28.12 19:22) takılan düğme düzeltildi (kod/dugme.gd: değerler parmaklardan hesaplanır), direksiyon/gaz/fren/ileri-geri, iskeletli insan + 50 hareket (kaynak/araclar/insan_aktar.mjs → sinama/insan_pisir.gd → godot/insan), yüzme, karşılıklı tepki (kod/tepki.gd), video her açılışta ve dokununca GEÇİLMEZ
+- [x] 4b-1. İşler: taksi, ambulans, otobüs, tanker, kurye, deniz devriyesi, para çantası (kod/gorev.gd)
+- [x] 5b. 5 binilebilir tekne (kod/tekne.gd), iskelelerde yürüme
 - [ ] 3b. Süs kuşlar (martı, kartal, karga, ördek, papağan), köpek
-- [ ] 4b. Görevler, iç mekânlar, yağmur, ses, konuşma, kol ayarları
-- [ ] 5b. Tekneler
-- [ ] 6. Garaj, yakıt, envanter, model koyma
-- [ ] 7b. Ayarların tamamı, Kaynaklar (CC BY adları: veri/kaynaklar.json), marka temizliği (otobüs, tanker, pompa, plaka)
-- [ ] 8. Performans (kare başı ~4-6 M üçgen, 900-1500 çizim: telefona göre düşürülmeli), hareket bulanıklığı, uzman eleştirisi, ikinci tur
-- [ ] 9. Android test uygulaması (derleme akışı, imza), ortak hesap/yönetici ayarı bağlantısı
+- [ ] 4b-2. İç mekânlar, yağmur, seslendirme, kol ayarları
+- [ ] 6. Garaj, yakıt, tamirci, envanter/market, model koyma
+- [ ] AZAT'ın üreteceği modeller/hareketler (liste sohbette 28.12 19:37): polis_erkek, itfaiye, arabaya_bin ... gelince ekle; lisansı/planı sor
+- [ ] 7b. Ayarların tamamı, marka temizliği (otobüs, tanker, pompa, plaka)
+- [ ] 8. Performans (telefon FPS'i), hareket bulanıklığı, uzman eleştirisi (alt ajan), ikinci tur
+- [ ] 9. Kalıcı imza (YALIKENT_IMZA, GitHub akışı), ortak hesap/yönetici, Uygulama Merkezi
 ## Şu an
-Test APK'sı 28.12 19:10 AZAT'a gönderildi (com.azat.yalikent.godot.test). Telefondan sonuç bekleniyor. Sıradaki: 4b görev/iç mekân, 5b tekne, 3b kuşlar, 6 garaj/yakıt.
+2. test APK'sı gönderildi (28.12 21:00). Sınama 120/120. AZAT'tan FPS sayısı bekleniyor. Sıradaki: 6 (garaj, yakıt), 3b (kuşlar), 4b-2 (iç mekân).
+Uyarı: GDScript'te tek satırda `if a: b; if c: d` + `else` yanlış bağlanır; hep alt satıra aç.

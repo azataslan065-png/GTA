@@ -47,7 +47,9 @@ func _draw() -> void:
 	for k in o.plan.kurum: _simge(ek(Vector2(k.x, k.z)), KU[k.ku], olc > 1.7)
 	for u in o.U:
 		if u == o.ucak: continue
-		var p := ek(Vector2(u.position.x, u.position.z)); _simge(p, ["✈", "1f8a8c", u.ad], olc > 1.3)
+		var p := ek(Vector2(u.position.x, u.position.z)); _simge(p, ["⚓" if u is Tekne else "✈", "1f8a8c", u.ad], olc > 1.3)
+	for a in o.trafik.park:
+		if a != o.arac and Gorev.ISLER.has(a.tip): _simge(ek(Vector2(a.position.x, a.position.z)), ["İş", "f2b632", Gorev.ISLER[a.tip]], olc > 1.3)
 	for a in o.trafik.A: if a.ai.get("kovala", false): draw_circle(ek(Vector2(a.position.x, a.position.z)), 7, KIR)
 	var b := ek(Vector2(o.yer.x, o.yer.z))
 	if o.hedef != null: var h := ek(o.hedef); draw_dashed_line(b, h, Color(KIR, .8), 3, 10); draw_circle(h, 13, EMA); draw_circle(h, 9, KIR); _y(h + Vector2(0, -26), "%d m" % int(o.hedef.distance_to(Vector2(o.yer.x, o.yer.z))), 20, KIR)

@@ -28,7 +28,6 @@ func kur() -> void:
 		var p = plan.park[i]
 		for q in 4: var a := q * PI / 2; _model("bank", Vector3(p.x + sin(a) * 6.4, .145, p.z + cos(a) * 6.4), a + PI)
 	for j in range(1, 15, 2): for i in [3, 11]: _model("durak", Vector3(i * 64 + 9.4, .145, j * 64 + 24), -PI / 2)
-	for e in [[KIYI, 700, "yukgemisi", 34., 860., PI], [KIYI, 0, "romorkor", 14., 760., 0.], [KIYI, 0, "sahilguvenlik", 20., 635., .1], [KIYI, 0, "sandal", 16., 675., PI], [KIYI, 0, "yelkenli", 150., 690., 2.3]]: _model(e[2], Vector3(KIYI + e[3], -1.4 if e[2] != "yukgemisi" else -4.2, e[4]), e[5], 0.)
 	_alan(); var z := MeshInstance3D.new(); var pm := PlaneMesh.new(); pm.size = Vector2(7000, 9000); z.mesh = pm; z.position = Vector3(967 - 3500, -.35, 480); var zm := ShaderMaterial.new(); zm.shader = load("res://golge/tepe.gdshader"); z.material_override = zm; z.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(z)
 const KIYI := 976.5
 func _alan() -> void: # havaalanı

@@ -43,7 +43,13 @@ func _ciz() -> void:
 	ciz.draw_arc(m, R + 2, PI / 2 - PI * o.can / 100, PI / 2 + PI * o.can / 100, 48, KIR if o.can < 35 else DEN, 5)
 	if o.aranma: _t(Vector2(s.x / 2 - 100, 40), "ARANIYOR  " + "★".repeat(o.aranma), 26, KIR, F7, HORIZONTAL_ALIGNMENT_CENTER, 200)
 	if o.arac or o.ucak:
-		var v: float = absf(o.arac.v) if o.arac else o.ucak.h.length(); var p := Vector2(s.x - 40, s.y - 40) if not dokun else Vector2(s.x / 2 + 70, s.y - 26); _t(p - Vector2(200, 22), str(int(v * 3.6)), 64, EMA, F7, HORIZONTAL_ALIGNMENT_RIGHT, 140); _t(p - Vector2(54, 22), "km/s", 20, EMA, F5); _t(p - Vector2(300, -2), o.arac.ad if o.arac else "%s · %d m · gaz %%%d" % [o.ucak.ad, int(o.ucak.position.y), int(o.ucak.gaz * 100)], 20, EMA, F5, HORIZONTAL_ALIGNMENT_RIGHT, 300)
+		var v: float = absf(o.arac.v) if o.arac else o.ucak.h.length(); var p := Vector2(s.x - 40, s.y - 40) if not dokun else Vector2(s.x / 2 + 70, s.y - 26); _t(p - Vector2(200, 22), str(int(v * 3.6)), 64, EMA, F7, HORIZONTAL_ALIGNMENT_RIGHT, 140); _t(p - Vector2(54, 22), "km/s", 20, EMA, F5); _t(p - Vector2(300, -2), o.arac.ad if o.arac else (o.ucak.ad if o.ucak is Tekne else "%s · %d m · gaz %%%d" % [o.ucak.ad, int(o.ucak.position.y), int(o.ucak.gaz * 100)]), 20, EMA, F5, HORIZONTAL_ALIGNMENT_RIGHT, 300)
+	var gv: Gorev = o.gorev
+	if gv.ad != "":
+		var st := StyleBoxFlat.new(); st.bg_color = Color(LAC, .82); st.set_corner_radius_all(8); st.border_width_left = 6; st.border_color = SARI; ciz.draw_style_box(st, Rect2(20, 92, 360, 92)); ciz.draw_string(F7, Vector2(40, 122), Gorev.ISLER[gv.ad], 0, -1, 24, SARI); ciz.draw_string(F5, Vector2(40, 148), gv.L[gv.i].y, 0, 330, 20, EMA)
+		if gv.top > 0: ciz.draw_rect(Rect2(40, 162, 320, 7), Color(EMA, .2)); ciz.draw_rect(Rect2(40, 162, 320 * clampf(gv.sure / gv.top, 0, 1), 7), KIR if gv.sure < 20 else DEN); _t(Vector2(300, 122) if not dokun else Vector2(250, 122), "%d:%02d" % [int(gv.sure) / 60, int(gv.sure) % 60], 22, EMA)
+	elif not dokun and gv.isi() != "": _t(Vector2(s.x / 2 - 300, s.y * .72), "G: işe başla (%s)" % Gorev.ISLER[gv.isi()], 24, SARI, F7, HORIZONTAL_ALIGNMENT_CENTER, 600)
+	if gv.canta and not gv.secim: var q: Vector2 = (Vector2(gv.canta.position.x - y.x, gv.canta.position.z - y.z) * k).limit_length(R - 8); ciz.draw_circle(m + q, 9, EMA); ciz.draw_circle(m + q, 7.5, SARI); ciz.draw_string(F7, m + q + Vector2(-9, 5), "₺", 1, 18, 13, LAC)
 	if ilt > 0: _t(Vector2(s.x / 2 - 300, s.y * .8), ileti, 26, Color(EMA, minf(1, ilt)), F7, HORIZONTAL_ALIGNMENT_CENTER, 600)
 	if OS.has_feature("deneme"): _t(Vector2(s.x / 2 - 80, 18), "TEST SÜRÜMÜ", 16, SARI, F7, HORIZONTAL_ALIGNMENT_CENTER, 160)
 	if fps: _t(Vector2(96, 30), "%d FPS" % Engine.get_frames_per_second(), 15, EMA, F5)

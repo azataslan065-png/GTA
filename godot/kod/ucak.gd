@@ -2,6 +2,7 @@ class_name Ucak extends Node3D
 ## Binilebilir uçan araçlar. tur: 0 uçak (hız ister), 1 helikopter, 2 uzay aracı (havada durur, çok hızlı)
 const TIP := {ciftkanat = ["Çift kanatlı uçak", 0, 38., 15.], pervaneli = ["Pervaneli uçak", 0, 52., 18.], yolcuucagi = ["Yolcu uçağı", 0, 72., 26.], roketucak = ["Roket uçak", 0, 120., 28.], helikopter = ["Helikopter", 1, 42., 0.], uzaygemisi = ["Uzay gemisi", 2, 110., 0.], uzayavcisi = ["Uzay avcısı", 2, 150., 0.]}
 var tip := ""; var ad := ""; var tur := 0; var top := 0.; var kalkis := 0.; var h := Vector3.ZERO; var gaz := 0.; var yunus := 0.; var yatis := 0.; var yon := 0.; var boy := 10.; var yerde := true; var devir := 0.; var disk: MeshInstance3D
+static var zaman := 0.
 static func yap(t: String) -> Ucak:
 	var u := Ucak.new(); u.tip = t; var T: Array = TIP[t]; u.ad = T[0]; u.tur = T[1]; u.top = T[2]; u.kalkis = T[3]; var s: Node3D = load("res://model/%s.glb" % t).instantiate(); u.add_child(s); var k := AABB()
 	for m in s.find_children("*", "MeshInstance3D", true, false): k = k.merge(m.mesh.get_aabb()); m.lod_bias = 6.
