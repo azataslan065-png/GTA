@@ -2,7 +2,7 @@ extends Node3D
 ## Yalıkent — oyun akışı: yaya, araç, uçak; çarpışma, kamera, saat, polis, kayıt
 const C := 64.
 var plan: Dictionary; var kam := Camera3D.new(); var gunes := DirectionalLight3D.new(); var cevre := Environment.new(); var trafik: Trafik; var ins: Insanlar; var hud: Hud; var gok: PanoramaSkyMaterial
-var yer := Vector3(904, .145, 420); var hiz := 0.; var bak := 0.; var yaw := PI * .5; var pitch := .12; var dusey := 0.; var arac: Tasit; var ucak: Ucak; var can := 100.; var para := 500; var aranma := 0; var suc := 0.; var saat := 10.5; var ben: Dictionary; var H: Array = []; var U: Array[Ucak] = []; var serbest := 0.; var iz := {}; var basla := false; var ks := 0.
+var yer := Vector3(904, .145, 420); var hiz := 0.; var bak := 0.; var yaw := PI * .5; var pitch := .12; var dusey := 0.; var arac: Tasit; var ucak: Ucak; var can := 100.; var para := 500; var aranma := 0; var suc := 0.; var saat := 10.5; var ben: Dictionary; var H: Array = []; var U: Array[Ucak] = []; var serbest := 0.; var iz := {}; var basla := false; var ks := 0.; var hedef = null
 func _ready() -> void:
 	randomize(); plan = JSON.parse_string(FileAccess.get_file_as_string("res://veri/sehir.json")); _tuslar(); _isik()
 	add_child(Sehir.new()); var d := Dogal.new(); add_child(d); d.kur(plan); ins = Insanlar.new(); add_child(ins)
@@ -19,8 +19,8 @@ func _ready() -> void:
 	var a := OS.get_cmdline_user_args()
 	if a.size(): _cek(a[0])
 func _tuslar() -> void:
-	for e in {ileri = KEY_W, geri = KEY_S, sol = KEY_A, sag = KEY_D, gaz = KEY_SHIFT, fren = KEY_SPACE, bin = KEY_F, kamera = KEY_V, menu = KEY_ESCAPE, saat = KEY_T}.keys():
-		var k = {ileri = KEY_W, geri = KEY_S, sol = KEY_A, sag = KEY_D, gaz = KEY_SHIFT, fren = KEY_SPACE, bin = KEY_F, kamera = KEY_V, menu = KEY_ESCAPE, saat = KEY_T}[e]; InputMap.add_action(e, .2); var q := InputEventKey.new(); q.physical_keycode = k; InputMap.action_add_event(e, q)
+	for e in {ileri = KEY_W, geri = KEY_S, sol = KEY_A, sag = KEY_D, gaz = KEY_SHIFT, fren = KEY_SPACE, bin = KEY_F, kamera = KEY_V, menu = KEY_ESCAPE, saat = KEY_T, harita = KEY_M}.keys():
+		var k = {ileri = KEY_W, geri = KEY_S, sol = KEY_A, sag = KEY_D, gaz = KEY_SHIFT, fren = KEY_SPACE, bin = KEY_F, kamera = KEY_V, menu = KEY_ESCAPE, saat = KEY_T, harita = KEY_M}[e]; InputMap.add_action(e, .2); var q := InputEventKey.new(); q.physical_keycode = k; InputMap.action_add_event(e, q)
 	for e in [["ileri", 1, -1], ["geri", 1, 1], ["sol", 0, -1], ["sag", 0, 1], ["gaz", 5, 1], ["fren", 4, 1]]: var q := InputEventJoypadMotion.new(); q.axis = e[1]; q.axis_value = e[2]; InputMap.action_add_event(e[0], q)
 	for e in [["bin", 0], ["kamera", 5], ["menu", 6]]: var q := InputEventJoypadButton.new(); q.button_index = e[1]; InputMap.action_add_event(e[0], q)
 func _isik() -> void:
@@ -31,7 +31,7 @@ var _g := ""
 func _hava() -> void:
 	var f := saat; var g := "gece" if f < 5 or f > 20.3 else ("aksam" if f < 7 or f > 18.2 else "gun"); if g != _g: _g = g; gok.panorama = load("res://gok/%s.hdr" % g)
 	var e := sin(clampf((f - 5.6) / 13.6, 0, 1) * PI); var el := maxf(e * 56, 12); var az := deg_to_rad(110 - (f - 5.6) / 13.6 * 200.); gunes.rotation = Vector3(-deg_to_rad(el), az, 0); var gc: bool = g == "gece"; gunes.light_color = Color(.55, .66, 1.) if gc else Color(1, lerpf(.62, .96, clampf(e * 2, 0, 1)), lerpf(.36, .88, clampf(e * 2, 0, 1))); gunes.light_energy = .12 if gc else lerpf(.5, 2.9, clampf(e * 1.6, 0, 1))
-	cevre.sky_rotation = Vector3(0, az - 0.6, 0); cevre.tonemap_exposure = {gun = 1.18, aksam = 1.0, gece = 2.3}[g]; cevre.fog_density = {gun = .00045, aksam = .0006, gece = .0009}[g]; RenderingServer.global_shader_parameter_set("gece", {gun = 0., aksam = .7, gece = 1.}[g])
+	cevre.sky_rotation = Vector3(0, az - 0.6, 0); cevre.tonemap_exposure = {gun = 1.18, aksam = .58, gece = 2.3}[g]; cevre.fog_density = {gun = .00045, aksam = .0006, gece = .0009}[g]; RenderingServer.global_shader_parameter_set("gece", {gun = 0., aksam = .7, gece = 1.}[g])
 func zemin(x: float, z: float) -> float: return Dogal.yer(x, z)
 func it(p: Vector3, r: float) -> Vector3:
 	for i in range(floori((p.x - r) / 16), floori((p.x + r) / 16) + 1): for j in range(floori((p.z - r) / 16), floori((p.z + r) / 16) + 1):

@@ -1,19 +1,27 @@
 class_name Hud extends CanvasLayer
 ## Arayüz: emaye sokak levhası, gösterge, harita, dokunmatik düğmeler, ana menü ve ayarlar
 const LAC := Color("0e2a47"); const EMA := Color("f3efe4"); const SARI := Color("f2b632"); const KIR := Color("d23b34"); const DEN := Color("1f8a8c")
-var o; var cubuk := Vector2.ZERO; var gaz := 0.; var fren := 0.; var sars := 0.; var _al := {}; var kok := Control.new(); var ciz := Control.new(); var menu := Control.new(); var ileti := ""; var ilt := 0.; var F5: Font; var F7: Font; var parmak := {}; var dokun := false; var fps := true
+var o; var cubuk := Vector2.ZERO; var gaz := 0.; var fren := 0.; var sars := 0.; var _al := {}; var kok := Control.new(); var ciz := Control.new(); var menu := Control.new(); var ileti := ""; var ilt := 0.; var F5: Font; var F7: Font; var parmak := {}; var dokun := false; var fps := true; var har := Harita.new(); var hm := Vector2(-999, -999)
 func al(k: String) -> bool: var v: bool = _al.get(k, false); _al[k] = false; return v
 func yaz(t: String) -> void: ileti = t; ilt = 3.5
 func _ready() -> void:
-	F5 = _yazi(500); F7 = _yazi(700); dokun = DisplayServer.is_touchscreen_available(); kok.set_anchors_preset(Control.PRESET_FULL_RECT); kok.mouse_filter = Control.MOUSE_FILTER_IGNORE; add_child(kok); ciz.set_anchors_preset(Control.PRESET_FULL_RECT); ciz.mouse_filter = Control.MOUSE_FILTER_IGNORE; kok.add_child(ciz); ciz.draw.connect(_ciz); _menu()
+	F5 = _yazi(500); F7 = _yazi(700); dokun = DisplayServer.is_touchscreen_available(); kok.set_anchors_preset(Control.PRESET_FULL_RECT); kok.mouse_filter = Control.MOUSE_FILTER_IGNORE; add_child(kok); ciz.set_anchors_preset(Control.PRESET_FULL_RECT); ciz.mouse_filter = Control.MOUSE_FILTER_IGNORE; kok.add_child(ciz); ciz.draw.connect(_ciz); har.o = o; har.hud = self; kok.add_child(har); _menu()
 func _yazi(k: int) -> Font:
 	var f: FontFile = load("res://yazi/barlow-condensed-latin-%d-normal.woff2" % k); f.fallbacks = [load("res://yazi/barlow-condensed-latin-ext-%d-normal.woff2" % k)]; return f
-func _process(dt: float) -> void: ilt = maxf(0, ilt - dt); ciz.queue_redraw(); ciz.visible = o.basla and not menu.visible; if Input.is_action_just_pressed("menu") and o.basla: menu.visible = not menu.visible; Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+func _process(dt: float) -> void:
+	ilt = maxf(0, ilt - dt); ciz.queue_redraw(); ciz.visible = o.basla and not menu.visible and not har.visible
+	if o.basla and not menu.visible and Input.is_action_just_pressed("harita"):
+		if har.visible: har.visible = false
+		else: har.ac()
+	if o.basla and Input.is_action_just_pressed("menu"):
+		if har.visible: har.visible = false
+		else: menu.visible = not menu.visible; Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 func _dugme() -> Dictionary:
 	var s := ciz.size; var b := {bin = [s - Vector2(84, 196), 44., "İn" if o.arac or o.ucak else "Bin"], gaz = [s - Vector2(84, 84), 56., "Yüksel" if o.ucak and o.ucak.tur else ("Gaz" if o.arac or o.ucak else "Koş")], fren = [s - Vector2(204, 76), 46., "Alçal" if o.ucak and o.ucak.tur else ("Fren" if o.arac or o.ucak else "Zıpla")]}
-	b.menu = [Vector2(s.x - 44, 44), 28., "≡"]; return b
+	b.menu = [Vector2(50, 50), 28., "≡"]; return b
 func _input(e: InputEvent) -> void:
-	if not o.basla or menu.visible: return
+	if not o.basla or menu.visible or har.visible: return
+	if (e is InputEventScreenTouch or e is InputEventMouseButton) and e.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and e.position.distance_to(hm) < 92: har.ac(); get_viewport().set_input_as_handled(); return
 	if e is InputEventScreenTouch:
 		var p: Vector2 = e.position
 		if e.pressed:
@@ -38,22 +46,23 @@ func _levha(p: Vector2, ust: String, alt: String) -> void:
 	var w := maxf(F7.get_string_size(ust, 0, -1, 24).x, 90) + 30; var st := StyleBoxFlat.new(); st.bg_color = LAC; st.set_corner_radius_all(5); st.border_color = EMA; st.set_border_width_all(2); st.set_expand_margin_all(0); ciz.draw_style_box(st, Rect2(p, Vector2(w, 40))); ciz.draw_string(F7, p + Vector2(15, 29), ust, 0, -1, 24, EMA); _t(p + Vector2(4, 60), alt, 17, EMA, F5)
 func _ciz() -> void:
 	var s := ciz.size; var y: Vector3 = o.yer; var i := clampi(roundi(y.x / 64), 0, 15); var j := clampi(roundi(y.z / 64), 0, 15); var dx := absf(y.x - i * 64); var dz := absf(y.z - j * 64); var ad: String = o.plan.cadde[i] if dx < dz else o.plan.sokak[j]; if y.x > 975: ad = "Halk Plajı" if y.z < 550 else "Marina"
-	var R := 78.; var m := Vector2(24 + R, s.y - 24 - R) if not dokun else Vector2(24 + R, 24 + R); _levha(Vector2(m.x + R + 14, m.y - R + 4), ad, "%02d:%02d   ·   ₺%s" % [int(o.saat), int(fmod(o.saat, 1) * 60), str(o.para)])
-	ciz.draw_circle(m, R + 4, EMA); ciz.draw_circle(m, R, Color("c9d3c6")); var k := .62
-	for a in range(-3, 4):
-		for c in 2:
-			var q := (i + a if c == 0 else j + a) * 64. - (y.x if c == 0 else y.z); q *= k; if absf(q) > R - 3 or (i if c == 0 else j) + a < 0 or (i if c == 0 else j) + a > 15: continue
-			var L := sqrt(R * R - q * q); ciz.draw_line(m + (Vector2(q, -L) if c == 0 else Vector2(-L, q)), m + (Vector2(q, L) if c == 0 else Vector2(L, q)), Color.WHITE, 8.5)
-	var dn := (976 - y.x) * k; if dn < R: var P: PackedVector2Array = []; var t0 := acos(clampf(dn / R, -1, 1)); for q in 25: var a := lerpf(-t0, t0, q / 24.); P.append(m + Vector2(cos(a), sin(a)) * R); if P.size() > 2 and t0 > .05: ciz.draw_colored_polygon(P, Color("5fa9c4"))
-	for u in o.U: var q: Vector2 = Vector2(u.position.x - y.x, u.position.z - y.z) * k; ciz.draw_circle(m + q.limit_length(R - 6), 5, DEN)
-	for a in o.trafik.A: if a.ai.get("kovala", false): var q: Vector2 = Vector2(a.position.x - y.x, a.position.z - y.z) * k; if q.length() < R: ciz.draw_circle(m + q, 5, KIR)
+	var R := 84.; var m := Vector2(s.x - R - 22, R + 22); hm = m; var wl := maxf(F7.get_string_size(ad, 0, -1, 24).x, 90) + 30; _levha(Vector2(m.x - R - 16 - wl, 24), ad, "%02d:%02d   ·   ₺%s" % [int(o.saat), int(fmod(o.saat, 1) * 60), str(o.para)])
+	ciz.draw_circle(m + Vector2(0, 3), R + 6, Color(0, 0, 0, .3)); ciz.draw_circle(m, R + 5, EMA); var gor := 150. if not o.ucak else 330.; var k := R / gor; var P: PackedVector2Array = []; var UV: PackedVector2Array = []
+	for q in 48: var a := q / 48. * TAU; var v := Vector2(cos(a), sin(a)); P.append(m + v * R); UV.append((Vector2(y.x + 60, y.z + 60) + v * gor) / Vector2(1260, 1080))
+	ciz.draw_colored_polygon(P, Color.WHITE, UV, har.D)
+	for u in o.plan.kurum: var q: Vector2 = Vector2(u.x - y.x, u.z - y.z) * k; if q.length() < R - 9: var K: Array = Harita.KU[u.ku]; ciz.draw_circle(m + q, 8.5, EMA); ciz.draw_circle(m + q, 7.2, Color(K[1])); ciz.draw_string(F7, m + q + Vector2(-10, 4), K[0], 1, 20, 12, EMA)
+	for u in o.U: if u != o.ucak: var q: Vector2 = (Vector2(u.position.x - y.x, u.position.z - y.z) * k).limit_length(R - 7); ciz.draw_circle(m + q, 5.5, EMA); ciz.draw_circle(m + q, 4, DEN)
+	for a in o.trafik.A: if a.ai.get("kovala", false): var q: Vector2 = (Vector2(a.position.x - y.x, a.position.z - y.z) * k).limit_length(R - 7); ciz.draw_circle(m + q, 6, KIR)
+	if o.hedef != null: var q: Vector2 = ((o.hedef as Vector2) - Vector2(y.x, y.z)); if q.length() < 12: o.hedef = null; yaz("Hedefe vardın")
+	if o.hedef != null: var q: Vector2 = ((o.hedef as Vector2) - Vector2(y.x, y.z)); ciz.draw_dashed_line(m, m + (q * k).limit_length(R - 8), Color(KIR, .8), 2.5, 6); ciz.draw_circle(m + (q * k).limit_length(R - 8), 7, EMA); ciz.draw_circle(m + (q * k).limit_length(R - 8), 5, KIR); _t(Vector2(m.x - 60, m.y + R + 28), "%d m" % int(q.length()), 19, EMA, F7, HORIZONTAL_ALIGNMENT_CENTER, 120)
+	_t(m + Vector2(-6, -R + 16), "K", 15, LAC)
 	var yn: float = o.arac.rotation.y if o.arac else (o.ucak.yon if o.ucak else o.bak); var f := Vector2(sin(yn), cos(yn)); var g := Vector2(-f.y, f.x); ciz.draw_colored_polygon([m + f * 11, m - f * 7 + g * 7, m - f * 3, m - f * 7 - g * 7], LAC)
 	ciz.draw_arc(m, R + 2, PI / 2 - PI * o.can / 100, PI / 2 + PI * o.can / 100, 48, KIR if o.can < 35 else DEN, 5)
 	if o.aranma: _t(Vector2(s.x / 2 - 100, 40), "ARANIYOR  " + "★".repeat(o.aranma), 26, KIR, F7, HORIZONTAL_ALIGNMENT_CENTER, 200)
 	if o.arac or o.ucak:
 		var v: float = absf(o.arac.v) if o.arac else o.ucak.h.length(); var p := Vector2(s.x - 40, s.y - 40) if not dokun else Vector2(s.x / 2 + 70, s.y - 26); _t(p - Vector2(200, 22), str(int(v * 3.6)), 64, EMA, F7, HORIZONTAL_ALIGNMENT_RIGHT, 140); _t(p - Vector2(54, 22), "km/s", 20, EMA, F5); _t(p - Vector2(300, -2), o.arac.ad if o.arac else "%s · %d m · gaz %%%d" % [o.ucak.ad, int(o.ucak.position.y), int(o.ucak.gaz * 100)], 20, EMA, F5, HORIZONTAL_ALIGNMENT_RIGHT, 300)
 	if ilt > 0: _t(Vector2(s.x / 2 - 300, s.y * .8), ileti, 26, Color(EMA, minf(1, ilt)), F7, HORIZONTAL_ALIGNMENT_CENTER, 600)
-	if fps: _t(Vector2(s.x - 150, 24), "%d FPS" % Engine.get_frames_per_second(), 15, EMA, F5)
+	if fps: _t(Vector2(96, 30), "%d FPS" % Engine.get_frames_per_second(), 15, EMA, F5)
 	if dokun:
 		var b := _dugme(); for q in b: ciz.draw_circle(b[q][0], b[q][1], Color(LAC, .55)); ciz.draw_arc(b[q][0], b[q][1], 0, TAU, 40, Color(EMA, .7), 2); ciz.draw_string(F7, b[q][0] + Vector2(-50, 8), b[q][2], HORIZONTAL_ALIGNMENT_CENTER, 100, 22, EMA)
 		for q in parmak.values(): if q is Array and q[0] == "sol": ciz.draw_arc(q[1], 62, 0, TAU, 40, Color(EMA, .4), 3); ciz.draw_circle(q[1] + (q[2] - q[1]).limit_length(62), 26, Color(EMA, .55))
