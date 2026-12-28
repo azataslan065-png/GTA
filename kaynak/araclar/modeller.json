@@ -1,0 +1,377 @@
+{
+"ciftkanat": [
+"Çift kanatlı eski uçak",
+9000,
+1024
+],
+"pervaneli": [
+"Pervaneli küçük uçak",
+12000,
+1024
+],
+"oyuncakucak": [
+"Oyuncak uçak",
+5000,
+512
+],
+"roketucak": [
+"Roket uçak",
+9000,
+1024
+],
+"yolcuucagi": [
+"Çift motorlu yolcu uçağı",
+12000,
+1024
+],
+"helikopter": [
+"Askerî helikopter",
+12000,
+1024
+],
+"uzaygemisi": [
+"Uzay gemisi",
+10000,
+1024
+],
+"uzayavcisi": [
+"Turuncu uzay avcısı",
+9000,
+1024
+],
+"uydu": [
+"Uydu",
+7000,
+512
+],
+"ordek": [
+"Yeşilbaş ördek",
+3000,
+512
+],
+"kus": [
+"Kuş",
+3000,
+512
+],
+"kelebek1": [
+"Uçan kelebek",
+1500,
+512
+],
+"kelebek2": [
+"Kral kelebeği",
+1500,
+512
+],
+"ari": [
+"Bal arısı",
+2500,
+512
+],
+"ejderha": [
+"Kanatlı ejderha",
+16000,
+1024
+],
+"beyazkartal": [
+"Beyaz kartal",
+5000,
+512
+],
+"karga": [
+"Karga",
+3000,
+512
+],
+"papagan": [
+"Kırmızı papağan",
+4000,
+512
+],
+"ucankartal": [
+"Uçan kartal",
+7000,
+512
+],
+"anka": [
+"Anka kuşu",
+9000,
+1024
+],
+"kizilanka": [
+"Kızıl anka",
+9000,
+1024
+],
+"otobus": [
+"Yeşil şehir otobüsü",
+9000,
+1024
+],
+"tanker": [
+"Tanker kamyon",
+12000,
+1024
+],
+"motosiklet": [
+"Klasik motosiklet",
+12000,
+1024
+],
+"uzunyol": [
+"Uzun yol motosikleti",
+12000,
+1024
+],
+"mopet": [
+"Sarı mopet",
+10000,
+1024
+],
+"bisiklet": [
+"Sarı şehir bisikleti",
+9000,
+512
+],
+"kasaraba": [
+"Turuncu kas arabası",
+16000,
+1024
+],
+"kirmizispor": [
+"Kırmızı spor araba",
+16000,
+1024
+],
+"gumusspor": [
+"Gümüş spor araba",
+16000,
+1024
+],
+"kepce": [
+"Kepçe",
+9000,
+1024
+],
+"forklift": [
+"Forklift",
+8000,
+512
+],
+"sahilguvenlik": [
+"Sahil güvenlik botu",
+10000,
+1024
+],
+"yukgemisi": [
+"Yük gemisi",
+16000,
+1024
+],
+"yelkenli": [
+"Pinas yelkenli",
+12000,
+1024
+],
+"romorkor": [
+"Römorkör",
+10000,
+1024
+],
+"sandal": [
+"Kürekli sandal",
+4000,
+512
+],
+"yunus": [
+"Yunus",
+4000,
+512
+],
+"kambur": [
+"Kambur balina",
+5000,
+512
+],
+"durak": [
+"Otobüs durağı",
+6000,
+1024
+],
+"bank": [
+"Park bankı",
+4000,
+512
+],
+"otomat": [
+"İçecek otomatı",
+3000,
+512
+],
+"reklam": [
+"Reklam panosu",
+3000,
+1024
+],
+"vinc": [
+"Kule vinç",
+16000,
+1024
+],
+"bariyer": [
+"Yol bariyeri ve koniler",
+12000,
+1024
+],
+"pompa": [
+"Benzin pompası",
+4000,
+512
+],
+"palmiye": [
+"Uzun palmiye",
+5000,
+1024
+],
+"copk": [
+"Çöp kutusu",
+3000,
+512
+],
+"labrador": [
+"Labrador",
+5000,
+512
+],
+"shiba": [
+"Shiba köpeği",
+5000,
+512
+],
+"kanepe": [
+"Modern gri kanepe",
+4000,
+512
+],
+"yatak": [
+"Çift kişilik yatak",
+5000,
+512
+],
+"masa": [
+"Yemek masası takımı",
+7000,
+512
+],
+"dolap": [
+"Modern ahşap dolap",
+3000,
+512
+],
+"tvunite": [
+"Televizyon ünitesi",
+3000,
+512
+],
+"buzdolabi": [
+"Gri buzdolabı",
+3000,
+512
+],
+"ocak": [
+"Ocak",
+3000,
+512
+],
+"sehpa": [
+"Orta sehpa",
+2000,
+512
+],
+"kitaplik": [
+"Kitaplık",
+4000,
+512
+],
+"hastaneyatak": [
+"Hastane yatağı",
+5000,
+512
+],
+"ofismasa": [
+"Metal çalışma masası",
+3000,
+512
+],
+"ofiskoltuk": [
+"Ofis koltuğu",
+5000,
+512
+],
+"kasa": [
+"Yazar kasa",
+3000,
+512
+],
+"raf": [
+"Kare bölmeli raf",
+3000,
+512
+],
+"bitki": [
+"Yapraklı saksı bitkisi",
+4000,
+512
+],
+"celikkasa": [
+"Eski çelik kasa",
+3000,
+512
+],
+"paracanta": [
+"Para dolu çanta",
+4000,
+512
+],
+"tekersandalye": [
+"Tekerlekli sandalye",
+5000,
+512
+],
+"monitor": [
+"Kavisli monitör",
+2500,
+512
+],
+"lamba": [
+"Pirinç masa lambası",
+2500,
+512
+],
+"vitrin": [
+"Camlı vitrin",
+3000,
+512
+],
+"tramvay": [
+"Kırmızı tramvay",
+9000,
+1024
+],
+"kargokutu": [
+"Uzay kargo kutusu",
+1500,
+512
+],
+"tavuk": [
+"Tavuk",
+3000,
+512
+],
+"cicek": [
+"Saksıda çiçekler",
+3000,
+512
+]
+}
