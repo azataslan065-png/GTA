@@ -1,25 +1,158 @@
 extends Node3D
-var kam := Camera3D.new(); var gunes := DirectionalLight3D.new(); var cevre := Environment.new()
+## Yalıkent — oyun akışı: yaya, araç, uçak; çarpışma, kamera, saat, polis, kayıt
+const C := 64.
+var plan: Dictionary; var kam := Camera3D.new(); var gunes := DirectionalLight3D.new(); var cevre := Environment.new(); var trafik: Trafik; var ins: Insanlar; var hud: Hud; var gok: PanoramaSkyMaterial
+var yer := Vector3(904, .145, 420); var hiz := 0.; var bak := 0.; var yaw := PI * .5; var pitch := .12; var dusey := 0.; var arac: Tasit; var ucak: Ucak; var can := 100.; var para := 500; var aranma := 0; var suc := 0.; var saat := 10.5; var ben: Dictionary; var H: Array = []; var U: Array[Ucak] = []; var serbest := 0.; var iz := {}; var basla := false; var ks := 0.
 func _ready() -> void:
-	add_child(Sehir.new()); _isik(); kam.fov = 58; kam.near = .12; kam.far = 5000; add_child(kam); kam.current = true
+	randomize(); plan = JSON.parse_string(FileAccess.get_file_as_string("res://veri/sehir.json")); _tuslar(); _isik()
+	add_child(Sehir.new()); var d := Dogal.new(); add_child(d); d.kur(plan); ins = Insanlar.new(); add_child(ins)
+	for b in plan.kutu: for i in range(floori(b.x / 16), floori((b.x + b.w) / 16) + 1): for j in range(floori(b.z / 16), floori((b.z + b.d) / 16) + 1):
+		var k := Vector2i(i, j)
+		if not iz.has(k): iz[k] = []
+		iz[k].append(b)
+	for i in 44: H.append({on = true, x = 0., y = .145, z = 0., a = 0., kare = randf() * 16, dur = 0., poz = 0., b = randf_range(.94, 1.06), k = i % 4, r = Insanlar.renk(), hz = randf_range(1.1, 1.5), ol = 0., korku = 0.}); _yaya_koy(H[i], true)
+	ben = {on = true, x = 0., y = 0., z = 0., a = 0., kare = 0., dur = 1., poz = 0., b = 1., k = 0, r = [[.03, .04, .06], [.05, .08, .16], [1., 1., 1.], [.02, .014, .01]]}
+	trafik = Trafik.new(); add_child(trafik); trafik.kur(18 if OS.has_feature("mobile") else 26, self)
+	for e in [["kirmizispor", 911, 402], ["motosiklet", 911, 409], ["gumusspor", 953, 440], ["uzunyol", 911, 413], ["sedan", 953, 400]]: var a := Tasit.yap(e[0]); add_child(a); a.position = Vector3(e[1], 0 if e[1] > 900 and e[1] < 904 else 0, e[2]); trafik.park.append(a); a.position.x = 902.4 if e[1] == 911 else 953.6
+	for e in [["pervaneli", 989, 100, 0.], ["ciftkanat", 989, 130, 0.], ["roketucak", 989, 160, 0.], ["yolcuucagi", 992, 195, 0.], ["helikopter", 1000, 415, -1.2], ["uzaygemisi", 1000, 455, -1.], ["uzayavcisi", 1000, 485, -1.]]: var u := Ucak.yap(e[0]); add_child(u); u.position = Vector3(e[1], Dogal.yer(e[1], e[2]) + .02, e[2]); u.yon = e[3]; u.rotation.y = u.yon; U.append(u)
+	kam.near = .12; kam.far = 6000; kam.fov = 60; add_child(kam); kam.current = true; hud = Hud.new(); hud.o = self; add_child(hud); _yukle(); _hava()
 	var a := OS.get_cmdline_user_args()
 	if a.size(): _cek(a[0])
+func _tuslar() -> void:
+	for e in {ileri = KEY_W, geri = KEY_S, sol = KEY_A, sag = KEY_D, gaz = KEY_SHIFT, fren = KEY_SPACE, bin = KEY_F, kamera = KEY_V, menu = KEY_ESCAPE, saat = KEY_T}.keys():
+		var k = {ileri = KEY_W, geri = KEY_S, sol = KEY_A, sag = KEY_D, gaz = KEY_SHIFT, fren = KEY_SPACE, bin = KEY_F, kamera = KEY_V, menu = KEY_ESCAPE, saat = KEY_T}[e]; InputMap.add_action(e, .2); var q := InputEventKey.new(); q.physical_keycode = k; InputMap.action_add_event(e, q)
+	for e in [["ileri", 1, -1], ["geri", 1, 1], ["sol", 0, -1], ["sag", 0, 1], ["gaz", 5, 1], ["fren", 4, 1]]: var q := InputEventJoypadMotion.new(); q.axis = e[1]; q.axis_value = e[2]; InputMap.action_add_event(e[0], q)
+	for e in [["bin", 0], ["kamera", 5], ["menu", 6]]: var q := InputEventJoypadButton.new(); q.button_index = e[1]; InputMap.action_add_event(e[0], q)
 func _isik() -> void:
-	var g := PanoramaSkyMaterial.new(); g.panorama = load("res://gok/gun.hdr"); g.energy_multiplier = 1.0
-	var s := Sky.new(); s.sky_material = g; s.radiance_size = Sky.RADIANCE_SIZE_256
-	var c := cevre; c.background_mode = Environment.BG_SKY; c.sky = s; c.ambient_light_source = Environment.AMBIENT_SOURCE_SKY; c.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
-	c.tonemap_mode = Environment.TONE_MAPPER_AGX; c.tonemap_exposure = 1.0
-	c.ssao_enabled = true; c.ssao_radius = 1.6; c.ssao_intensity = 2.2; c.ssil_enabled = true; c.ssr_enabled = true; c.ssr_max_steps = 48
-	c.glow_enabled = true; c.glow_intensity = .5; c.glow_bloom = .04; c.glow_hdr_threshold = 1.2
-	c.fog_enabled = true; c.fog_density = .00035; c.fog_aerial_perspective = .8; c.fog_sky_affect = 0
-	c.adjustment_enabled = true; c.adjustment_saturation = 1.12; c.adjustment_contrast = 1.06
-	var w := WorldEnvironment.new(); w.environment = c; add_child(w)
-	var y := Vector3(.555, .741, .377); gunes.look_at_from_position(y * 100, Vector3.ZERO); gunes.light_color = Color(1, .96, .88); gunes.light_energy = 2.6
-	gunes.shadow_enabled = true; gunes.directional_shadow_max_distance = 260; gunes.directional_shadow_split_1 = .06; gunes.directional_shadow_split_2 = .18; gunes.directional_shadow_split_3 = .45; gunes.directional_shadow_blend_splits = true; gunes.light_angular_distance = .5; gunes.shadow_bias = .04; gunes.shadow_normal_bias = 1.2; add_child(gunes)
+	gok = PanoramaSkyMaterial.new(); gok.panorama = load("res://gok/gun.hdr"); var s := Sky.new(); s.sky_material = gok; s.radiance_size = Sky.RADIANCE_SIZE_256; var c := cevre; c.background_mode = Environment.BG_SKY; c.sky = s; c.ambient_light_source = Environment.AMBIENT_SOURCE_SKY; c.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+	c.tonemap_mode = Environment.TONE_MAPPER_AGX; c.ssao_enabled = true; c.ssao_radius = 1.6; c.ssao_intensity = 2.; c.ssil_enabled = not OS.has_feature("mobile"); c.ssr_enabled = true; c.ssr_max_steps = 40; c.glow_enabled = true; c.glow_intensity = .45; c.glow_bloom = .03; c.glow_hdr_threshold = 1.3; c.fog_enabled = true; c.fog_aerial_perspective = .85; c.fog_sky_affect = 0; c.adjustment_enabled = true; c.adjustment_saturation = 1.18; c.adjustment_contrast = 1.08
+	var w := WorldEnvironment.new(); w.environment = c; add_child(w); gunes.shadow_enabled = true; gunes.directional_shadow_max_distance = 240; gunes.directional_shadow_split_1 = .06; gunes.directional_shadow_split_2 = .18; gunes.directional_shadow_split_3 = .45; gunes.directional_shadow_blend_splits = true; gunes.light_angular_distance = .5; gunes.shadow_bias = .04; gunes.shadow_normal_bias = 1.2; add_child(gunes)
+var _g := ""
+func _hava() -> void:
+	var f := saat; var g := "gece" if f < 5 or f > 20.3 else ("aksam" if f < 7 or f > 18.2 else "gun"); if g != _g: _g = g; gok.panorama = load("res://gok/%s.hdr" % g)
+	var e := sin(clampf((f - 5.6) / 13.6, 0, 1) * PI); var el := maxf(e * 56, 12); var az := deg_to_rad(110 - (f - 5.6) / 13.6 * 200.); gunes.rotation = Vector3(-deg_to_rad(el), az, 0); var gc: bool = g == "gece"; gunes.light_color = Color(.55, .66, 1.) if gc else Color(1, lerpf(.62, .96, clampf(e * 2, 0, 1)), lerpf(.36, .88, clampf(e * 2, 0, 1))); gunes.light_energy = .12 if gc else lerpf(.5, 2.9, clampf(e * 1.6, 0, 1))
+	cevre.sky_rotation = Vector3(0, az - 0.6, 0); cevre.tonemap_exposure = {gun = 1.18, aksam = 1.0, gece = 2.3}[g]; cevre.fog_density = {gun = .00045, aksam = .0006, gece = .0009}[g]; RenderingServer.global_shader_parameter_set("gece", {gun = 0., aksam = .7, gece = 1.}[g])
+func zemin(x: float, z: float) -> float: return Dogal.yer(x, z)
+func it(p: Vector3, r: float) -> Vector3:
+	for i in range(floori((p.x - r) / 16), floori((p.x + r) / 16) + 1): for j in range(floori((p.z - r) / 16), floori((p.z + r) / 16) + 1):
+		for b in iz.get(Vector2i(i, j), []):
+			if p.y > b.h + 1: continue
+			var n := Vector2(clampf(p.x, b.x, b.x + b.w), clampf(p.z, b.z, b.z + b.d)); var e := Vector2(p.x, p.z) - n; var m := e.length()
+			if m >= r: continue
+			if m > .001: p.x = n.x + e.x / m * r; p.z = n.y + e.y / m * r
+			else:
+				var s := [p.x - b.x, b.x + b.w - p.x, p.z - b.z, b.z + b.d - p.z]; var k := s.find(s.min())
+				if k == 0: p.x = b.x - r
+				elif k == 1: p.x = b.x + b.w + r
+				elif k == 2: p.z = b.z - r
+				else: p.z = b.z + b.d + r
+	return p
+func _yaya_koy(e: Dictionary, ilk := false) -> void:
+	for q in 12:
+		e.ci = clampi(int(yer.x / C) + randi_range(-2, 2), 0, 14); e.cj = clampi(int(yer.z / C) + randi_range(-2, 2), 0, 14); e.u = randf() * 176; e.yn = [1, -1].pick_random(); _yaya_yer(e); if ilk or Vector2(e.x - yer.x, e.z - yer.z).length() > 45: break
+	e.ol = 0.; e.poz = 0.; e.korku = 0.
+func _yaya_yer(e: Dictionary) -> void:
+	const L := 43.9; var u := fposmod(e.u, L * 4); var k := int(u / L); var t := fmod(u, L); var o := Vector2(e.ci * C + 10.05, e.cj * C + 10.05); var p: Vector2 = [Vector2(t, 0), Vector2(L, t), Vector2(L - t, L), Vector2(0, L - t)][k] + o; e.x = p.x; e.z = p.y; e.a_ = [PI / 2, 0., -PI / 2, PI][k] + (0. if e.yn > 0 else PI)
+func _unhandled_input(e: InputEvent) -> void:
+	if e is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED: dondur(e.relative * .0025)
+	if e is InputEventMouseButton and e.pressed and basla and not OS.has_feature("mobile"): Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+func dondur(v: Vector2) -> void: yaw -= v.x; pitch = clampf(pitch + v.y, -.5, 1.1); serbest = 1.4
+func _process(dt: float) -> void:
+	dt = minf(dt, .05); ks += dt
+	if basla: _oyna(dt)
+	_yayalar(dt); trafik.ilerle(dt); _kamera(dt); saat = fmod(saat + dt / 120. * (60. if Input.is_action_pressed("saat") else 1.), 24.); if Engine.get_process_frames() % 20 == 0: _hava()
+func _oyna(dt: float) -> void:
+	var g := Vector2(Input.get_axis("sol", "sag"), Input.get_axis("geri", "ileri")) + hud.cubuk; g = g.limit_length(1); var j := Input.get_vector("ui_left", "ui_left", "ui_up", "ui_up"); var gz := maxf(Input.get_action_strength("gaz"), hud.gaz); var fr := maxf(Input.get_action_strength("fren"), hud.fren)
+	if Input.is_action_just_pressed("bin") or hud.al("bin"): _bin()
+	if ucak: _uc(dt, g, gz, fr)
+	elif arac: _sur(dt, g, gz, fr)
+	else: _yuru(dt, g, gz, fr)
+	if aranma > 0:
+		suc += dt; if suc > 24: suc = 0; aranma -= 1; hud.yaz("Baskı azalıyor" if aranma else "Temizsin"); trafik.polis(aranma)
+	can = minf(100, can + dt * .5) if can > 0 else can
+	if can <= 0: can = 100; aranma = 0; trafik.polis(0); para = maxi(0, para - 150); if arac: _in(); 
+	if can == 100 and yer.y < -900: pass
+	if Engine.get_process_frames() % 900 == 0: _kaydet()
+func _yuru(dt: float, g: Vector2, gz: float, fr: float) -> void:
+	var su := yer.x > 967 and zemin(yer.x, yer.z) < -2.3; var m := g.length(); var hedef := m * (1.7 if su else (6.2 if gz > .3 else 2.2)); hiz = lerpf(hiz, hedef, 1 - exp(-dt * 8))
+	if m > .08: var y := yaw + atan2(-g.x, g.y); bak = lerp_angle(bak, y, 1 - exp(-dt * 10))
+	var p := yer + Vector3(sin(bak), 0, cos(bak)) * hiz * dt; p = it(p, .42)
+	for a in trafik.A + trafik.park: if a.visible: p = _aractan(p, a, .4)
+	p.x = clampf(p.x, 2, 1160); p.z = clampf(p.z, 2, 958); var z := maxf(zemin(p.x, p.z), -2.35); if fr > .5 and p.y <= z + .02 and not su: dusey = 4.6
+	dusey -= 14 * dt; p.y += dusey * dt; if p.y <= z: p.y = lerpf(yer.y, z, minf(1, dt * 14)) if z > yer.y else z; dusey = 0
+	yer = p; ben.x = p.x; ben.y = p.y; ben.z = p.z; ben.a = bak; ben.dur = lerpf(ben.dur, 0. if hiz > .15 else 1., dt * 8); ben.kare += ins.adim(ben.k, hiz * dt * (1. if hiz < 3 else .62)); ben.poz = 4. if su else 0.
+func _aractan(p: Vector3, a: Node3D, r: float) -> Vector3:
+	var l: Vector3 = a.to_local(p); var en: float = a.en / 2 + r; var by: float = a.boy / 2 + r; if absf(l.x) > en or absf(l.z) > by or l.y > 1.6: return p
+	if en - absf(l.x) < by - absf(l.z): l.x = signf(l.x) * en
+	else: l.z = signf(l.z) * by
+	var q: Vector3 = a.to_global(l); q.y = p.y
+	if absf(a.v) > 4: can -= absf(a.v) * 1.4; hud.yaz("Araç çarptı")
+	return q
+func _sur(dt: float, g: Vector2, gz: float, fr: float) -> void:
+	var a := arac; var i := maxf(gz, maxf(0, g.y)); var b := maxf(fr, maxf(0, -g.y)); var on := a.v; var hs := clampf(a.hp / 100, .35, 1)
+	if i > .05: a.v += a.acc * hs * i * (1. - clampf(a.v / a.top, 0, 1)) * dt * (2.2 if a.v < 0 else 1.)
+	if b > .05: a.v = move_toward(a.v, 0, 22 * b * dt) if a.v > .4 else maxf(-9, a.v - 7 * b * dt)
+	if i < .05 and b < .05: a.v *= exp(-dt * .45)
+	a.kir = lerpf(a.kir, -g.x * lerpf(.55, .13, clampf(absf(a.v) / 32, 0, 1)), 1 - exp(-dt * 9)); var don := a.v / (a.boy * .60) * tan(a.kir); don = clampf(don, -9.5 * a.tutus / maxf(absf(a.v), 1), 9.5 * a.tutus / maxf(absf(a.v), 1)); a.rotation.y += don * dt
+	a.yat = lerpf(a.yat, clampf(don * a.v * .0045, -.09, .09), dt * 6); a.egil = lerpf(a.egil, clampf((on - a.v) / dt * .0035, -.04, .04), dt * 6); a.fren = b > .1 and a.v > .5
+	var f := Vector3(sin(a.rotation.y), 0, cos(a.rotation.y)); var p := a.position + f * a.v * dt; var it_ := Vector3.ZERO
+	for k in [.38, -.38]: var q: Vector3 = p + f * a.boy * k; it_ += it(q, a.en * .52) - q
+	if it_.length() > .004: _carp(absf(a.v)); a.v *= -.22 if absf(it_.normalized().dot(f)) > .6 else .92; p += it_
+	for c in trafik.A + trafik.park: if c != a and c.visible and c.position.distance_to(p) < (a.boy + c.boy) / 2 + .2:
+		var e: Vector3 = p - c.position; e.y = 0; var l: Vector3 = c.to_local(p); if absf(l.x) < (a.en + c.en) / 2 and absf(l.z) < (a.boy + c.boy) / 2 - .3: _carp(absf(a.v - c.v) * .7); p += e.normalized() * .12; c.v = lerpf(c.v, a.v, .4); a.v *= .55; c.hp -= absf(a.v) * 2
+	for e in H: if e.on and e.ol <= 0 and Vector2(e.x - p.x, e.z - p.z).length() < 2.1 and absf(a.v) > 4: var l: Vector3 = a.to_local(Vector3(e.x, 0, e.z)); if absf(l.x) < a.en / 2 + .3: e.ol = 25.; e.poz = 3.; aranma = mini(5, aranma + 1); suc = 0; trafik.polis(aranma); a.v *= .7; hud.yaz("Yayaya çarptın — aranıyorsun")
+	p.x = clampf(p.x, 2, 1015); p.z = clampf(p.z, 2, 958); if Dogal.kum(p.z) < .02: p.x = minf(p.x, 974)
+	p.y = lerpf(a.position.y, maxf(zemin(p.x, p.z), -1.6), minf(1, dt * 9)); a.position = p; yer = p; a.gorsel(dt); if a.iki: var o: Vector3 = a.govde.to_global(Tasit.OTUR[a.tip]); ben.x = o.x; ben.y = o.y; ben.z = o.z; ben.a = a.rotation.y; ben.dur = 1.; ben.poz = 2.
+func _carp(s: float) -> void:
+	if s < 5: return
+	arac.hp -= s * 1.3 / arac.kutle; can -= s * .45; hud.sars = minf(1, s / 25); if can < 1: can = 1
+func _uc(dt: float, g: Vector2, gz: float, fr: float) -> void:
+	var u := ucak; u.uc(dt, gz - fr, g.x, g.y, zemin(u.position.x, u.position.z) if u.position.x < 1015 or Dogal.kum(u.position.z) < .02 else maxf(zemin(u.position.x, u.position.z), -.9), func(p): return it(p, 2.).distance_to(p) > .01); yer = u.position
+func _bin() -> void:
+	if ucak:
+		if not ucak.yerde: hud.yaz("Önce yere in"); return
+		yer = ucak.position + Vector3(-cos(ucak.yon), 0, sin(ucak.yon)) * (ucak.boy * .3 + 2); ucak = null; return
+	if arac:
+		if absf(arac.v) > 4: hud.yaz("Önce yavaşla"); return
+		_in(); return
+	var en := 1e9; var n = null
+	for a in trafik.A + trafik.park: if a.visible: var m: float = a.position.distance_to(yer); if m < a.boy / 2 + 1.9 and m < en: en = m; n = a
+	for u in U: var m := u.position.distance_to(yer); if m < u.boy * .5 + 3 and m < en: en = m; n = u
+	if n is Tasit: arac = n; n.surucu = true; bak = n.rotation.y; yaw = bak; hud.yaz(n.ad); if n.ai.get("polis", false): aranma = 2; trafik.polis(2)
+	elif n is Ucak: ucak = n; yaw = n.yon; hud.yaz(n.ad)
+func _in() -> void:
+	yer = it(arac.position + Vector3(cos(arac.rotation.y), 0, -sin(arac.rotation.y)) * (arac.en / 2 + .8), .45); arac.surucu = false; arac.v = 0; arac.ai = {on = false, polis = false}; if arac in trafik.A: trafik.A.erase(arac); trafik.park.append(arac); var y := Tasit.yap(["sedan", "hatchback", "suv", "kompakt"].pick_random()); trafik.add_child(y); trafik.A.append(y); trafik.dog(y)
+	arac = null; ben.poz = 0.
+func _yayalar(dt: float) -> void:
+	for e in H:
+		if e.ol > 0: e.ol -= dt; e.dur = 1.; if e.ol <= 0: _yaya_koy(e); 
+		if e.ol > 0: continue
+		var d := Vector2(e.x - yer.x, e.z - yer.z).length(); if d > 150: _yaya_koy(e); continue
+		if arac and absf(arac.v) > 7 and d < 12: e.korku = 2.
+		e.korku = maxf(0, e.korku - dt); var h: float = e.hz * (2.6 if e.korku > 0 else 1.); e.u += e.yn * h * dt; _yaya_yer(e); e.a = lerp_angle(e.a, e.a_, 1 - exp(-dt * 5)); e.dur = 0.; e.kare += ins.adim(e.k, h * dt * (1. if h < 2.4 else .65))
+	var L := H.duplicate(); if not ucak and (not arac or arac.iki): L.append(ben)
+	ins.yaz(L, kam.position)
+func _kamera(dt: float) -> void:
+	if not basla and not _cekim: var a := ks * .03; kam.look_at_from_position(Vector3(1080 + sin(a) * 50, 34 + sin(a * 2) * 5, 300 + cos(a) * 160), Vector3(900, 8, 330)); return
+	if _cekim: return
+	serbest = maxf(0, serbest - dt); var h := 1.5; var m := 4.2; if arac: m = arac.boy * .75 + 4 + arac.v * .05; h = arac.yuk + .35
+	if ucak: m = ucak.boy * .9 + 7; h = 3.5
+	if (arac or ucak) and serbest <= 0: yaw = lerp_angle(yaw, (arac.rotation.y + (PI if arac.v < -1.5 else 0.)) if arac else ucak.yon, 1 - exp(-dt * 3)); pitch = lerpf(pitch, .16 if arac else .2, dt * 2)
+	var o := yer + Vector3.UP * h; var y := Vector3(sin(yaw) * cos(pitch), -sin(pitch), cos(yaw) * cos(pitch)); var k := m
+	for q in range(1, 9): var p := o - y * m * q / 8.; if it(p, .35).distance_to(p) > .01 or p.y < zemin(p.x, p.z) + .2: k = m * (q - 1) / 8. + .15; break
+	var hp_ := o - y * maxf(k, .6); kam.position = kam.position.lerp(hp_, 1 - exp(-dt * 16)) if kam.position.distance_to(hp_) < 25 else hp_; hud.sars = maxf(0, hud.sars - dt * 2); kam.look_at(o + y * 6 + Vector3(randf() - .5, randf() - .5, 0) * hud.sars * .25); kam.fov = lerpf(kam.fov, 60 + (clampf(absf(arac.v) / 45, 0, 1) * 14 if arac else 0.), dt * 3)
+func _kaydet() -> void:
+	var f := FileAccess.open("user://kayit.json", FileAccess.WRITE); if f: f.store_string(JSON.stringify({para = para, saat = saat, x = yer.x, z = yer.z}))
+func _yukle() -> void:
+	if FileAccess.file_exists("user://kayit.json"): var k = JSON.parse_string(FileAccess.get_file_as_string("user://kayit.json")); if k: para = int(k.para); saat = k.saat
+var _cekim := false
 func _cek(l: String) -> void:
 	for o in JSON.parse_string(l):
-		kam.look_at_from_position(Vector3(o.p[0], o.p[1], o.p[2]), Vector3(o.b[0], o.b[1], o.b[2]))
-		for i in 14: await RenderingServer.frame_post_draw
+		if o.has("s"): saat = o.s; _hava()
+		if o.has("yer"): yer = Vector3(o.yer[0], 0, o.yer[1])
+		if o.has("kod"): var s := GDScript.new(); s.source_code = "extends RefCounted\nfunc f(o):\n\t" + o.kod; s.reload(); s.new().f(self)
+		_cekim = o.has("p"); if _cekim: kam.look_at_from_position(Vector3(o.p[0], o.p[1], o.p[2]), Vector3(o.b[0], o.b[1], o.b[2]))
+		for i in int(o.get("n", 14)): await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_jpg("/tmp/k_%s.jpg" % o.ad, .92)
-		print(o.ad, " çizim ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), " üçgen ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME))
+		print(o.ad, " çizim ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), " üçgen ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME), " yer ", yer)
 	get_tree().quit()

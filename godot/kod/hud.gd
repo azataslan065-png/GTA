@@ -1,0 +1,76 @@
+class_name Hud extends CanvasLayer
+## Arayüz: emaye sokak levhası, gösterge, harita, dokunmatik düğmeler, ana menü ve ayarlar
+const LAC := Color("0e2a47"); const EMA := Color("f3efe4"); const SARI := Color("f2b632"); const KIR := Color("d23b34"); const DEN := Color("1f8a8c")
+var o; var cubuk := Vector2.ZERO; var gaz := 0.; var fren := 0.; var sars := 0.; var _al := {}; var kok := Control.new(); var ciz := Control.new(); var menu := Control.new(); var ileti := ""; var ilt := 0.; var F5: Font; var F7: Font; var parmak := {}; var dokun := false; var fps := true
+func al(k: String) -> bool: var v: bool = _al.get(k, false); _al[k] = false; return v
+func yaz(t: String) -> void: ileti = t; ilt = 3.5
+func _ready() -> void:
+	F5 = _yazi(500); F7 = _yazi(700); dokun = DisplayServer.is_touchscreen_available(); kok.set_anchors_preset(Control.PRESET_FULL_RECT); kok.mouse_filter = Control.MOUSE_FILTER_IGNORE; add_child(kok); ciz.set_anchors_preset(Control.PRESET_FULL_RECT); ciz.mouse_filter = Control.MOUSE_FILTER_IGNORE; kok.add_child(ciz); ciz.draw.connect(_ciz); _menu()
+func _yazi(k: int) -> Font:
+	var f: FontFile = load("res://yazi/barlow-condensed-latin-%d-normal.woff2" % k); f.fallbacks = [load("res://yazi/barlow-condensed-latin-ext-%d-normal.woff2" % k)]; return f
+func _process(dt: float) -> void: ilt = maxf(0, ilt - dt); ciz.queue_redraw(); ciz.visible = o.basla and not menu.visible; if Input.is_action_just_pressed("menu") and o.basla: menu.visible = not menu.visible; Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+func _dugme() -> Dictionary:
+	var s := ciz.size; var b := {bin = [s - Vector2(84, 196), 44., "İn" if o.arac or o.ucak else "Bin"], gaz = [s - Vector2(84, 84), 56., "Yüksel" if o.ucak and o.ucak.tur else ("Gaz" if o.arac or o.ucak else "Koş")], fren = [s - Vector2(204, 76), 46., "Alçal" if o.ucak and o.ucak.tur else ("Fren" if o.arac or o.ucak else "Zıpla")]}
+	b.menu = [Vector2(s.x - 44, 44), 28., "≡"]; return b
+func _input(e: InputEvent) -> void:
+	if not o.basla or menu.visible: return
+	if e is InputEventScreenTouch:
+		var p: Vector2 = e.position
+		if e.pressed:
+			for k in _dugme(): if p.distance_to(_dugme()[k][0]) < _dugme()[k][1] + 10:
+				parmak[e.index] = k; if k == "bin": _al.bin = true
+				elif k == "menu": menu.visible = true
+				elif k == "gaz": gaz = 1.
+				else: fren = 1.
+				return
+			parmak[e.index] = ["sol", p, p] if p.x < ciz.size.x * .42 else ["bak", p, p]
+		else:
+			var k = parmak.get(e.index); if k is String: if k == "gaz": gaz = 0. 
+			if k is String and k == "fren": fren = 0.
+			if k is Array and k[0] == "sol": cubuk = Vector2.ZERO
+			parmak.erase(e.index)
+	elif e is InputEventScreenDrag:
+		var k = parmak.get(e.index)
+		if k is Array: k[2] = e.position; if k[0] == "sol": var v: Vector2 = (k[2] - k[1]).limit_length(62) / 62; cubuk = Vector2(v.x, -v.y)
+		if k is Array and k[0] == "bak": o.dondur(e.relative * .005)
+func _t(p: Vector2, t: String, b: int, r: Color, f: Font = F7, hiza := HORIZONTAL_ALIGNMENT_LEFT, w := -1.) -> void: ciz.draw_string_outline(f, p, t, hiza, w, b, 5, Color(0, 0, 0, .45)); ciz.draw_string(f, p, t, hiza, w, b, r)
+func _levha(p: Vector2, ust: String, alt: String) -> void:
+	var w := maxf(F7.get_string_size(ust, 0, -1, 24).x, 90) + 30; var st := StyleBoxFlat.new(); st.bg_color = LAC; st.set_corner_radius_all(5); st.border_color = EMA; st.set_border_width_all(2); st.set_expand_margin_all(0); ciz.draw_style_box(st, Rect2(p, Vector2(w, 40))); ciz.draw_string(F7, p + Vector2(15, 29), ust, 0, -1, 24, EMA); _t(p + Vector2(4, 60), alt, 17, EMA, F5)
+func _ciz() -> void:
+	var s := ciz.size; var y: Vector3 = o.yer; var i := clampi(roundi(y.x / 64), 0, 15); var j := clampi(roundi(y.z / 64), 0, 15); var dx := absf(y.x - i * 64); var dz := absf(y.z - j * 64); var ad: String = o.plan.cadde[i] if dx < dz else o.plan.sokak[j]; if y.x > 975: ad = "Halk Plajı" if y.z < 550 else "Marina"
+	var R := 78.; var m := Vector2(24 + R, s.y - 24 - R) if not dokun else Vector2(24 + R, 24 + R); _levha(Vector2(m.x + R + 14, m.y - R + 4), ad, "%02d:%02d   ·   ₺%s" % [int(o.saat), int(fmod(o.saat, 1) * 60), str(o.para)])
+	ciz.draw_circle(m, R + 4, EMA); ciz.draw_circle(m, R, Color("c9d3c6")); var k := .62
+	for a in range(-3, 4):
+		for c in 2:
+			var q := (i + a if c == 0 else j + a) * 64. - (y.x if c == 0 else y.z); q *= k; if absf(q) > R - 3 or (i if c == 0 else j) + a < 0 or (i if c == 0 else j) + a > 15: continue
+			var L := sqrt(R * R - q * q); ciz.draw_line(m + (Vector2(q, -L) if c == 0 else Vector2(-L, q)), m + (Vector2(q, L) if c == 0 else Vector2(L, q)), Color.WHITE, 8.5)
+	var dn := (976 - y.x) * k; if dn < R: var P: PackedVector2Array = []; var t0 := acos(clampf(dn / R, -1, 1)); for q in 25: var a := lerpf(-t0, t0, q / 24.); P.append(m + Vector2(cos(a), sin(a)) * R); if P.size() > 2 and t0 > .05: ciz.draw_colored_polygon(P, Color("5fa9c4"))
+	for u in o.U: var q: Vector2 = Vector2(u.position.x - y.x, u.position.z - y.z) * k; ciz.draw_circle(m + q.limit_length(R - 6), 5, DEN)
+	for a in o.trafik.A: if a.ai.get("kovala", false): var q: Vector2 = Vector2(a.position.x - y.x, a.position.z - y.z) * k; if q.length() < R: ciz.draw_circle(m + q, 5, KIR)
+	var yn: float = o.arac.rotation.y if o.arac else (o.ucak.yon if o.ucak else o.bak); var f := Vector2(sin(yn), cos(yn)); var g := Vector2(-f.y, f.x); ciz.draw_colored_polygon([m + f * 11, m - f * 7 + g * 7, m - f * 3, m - f * 7 - g * 7], LAC)
+	ciz.draw_arc(m, R + 2, PI / 2 - PI * o.can / 100, PI / 2 + PI * o.can / 100, 48, KIR if o.can < 35 else DEN, 5)
+	if o.aranma: _t(Vector2(s.x / 2 - 100, 40), "ARANIYOR  " + "★".repeat(o.aranma), 26, KIR, F7, HORIZONTAL_ALIGNMENT_CENTER, 200)
+	if o.arac or o.ucak:
+		var v: float = absf(o.arac.v) if o.arac else o.ucak.h.length(); var p := Vector2(s.x - 40, s.y - 40) if not dokun else Vector2(s.x / 2 + 70, s.y - 26); _t(p - Vector2(200, 22), str(int(v * 3.6)), 64, EMA, F7, HORIZONTAL_ALIGNMENT_RIGHT, 140); _t(p - Vector2(54, 22), "km/s", 20, EMA, F5); _t(p - Vector2(300, -2), o.arac.ad if o.arac else "%s · %d m · gaz %%%d" % [o.ucak.ad, int(o.ucak.position.y), int(o.ucak.gaz * 100)], 20, EMA, F5, HORIZONTAL_ALIGNMENT_RIGHT, 300)
+	if ilt > 0: _t(Vector2(s.x / 2 - 300, s.y * .8), ileti, 26, Color(EMA, minf(1, ilt)), F7, HORIZONTAL_ALIGNMENT_CENTER, 600)
+	if fps: _t(Vector2(s.x - 150, 24), "%d FPS" % Engine.get_frames_per_second(), 15, EMA, F5)
+	if dokun:
+		var b := _dugme(); for q in b: ciz.draw_circle(b[q][0], b[q][1], Color(LAC, .55)); ciz.draw_arc(b[q][0], b[q][1], 0, TAU, 40, Color(EMA, .7), 2); ciz.draw_string(F7, b[q][0] + Vector2(-50, 8), b[q][2], HORIZONTAL_ALIGNMENT_CENTER, 100, 22, EMA)
+		for q in parmak.values(): if q is Array and q[0] == "sol": ciz.draw_arc(q[1], 62, 0, TAU, 40, Color(EMA, .4), 3); ciz.draw_circle(q[1] + (q[2] - q[1]).limit_length(62), 26, Color(EMA, .55))
+func _menu() -> void:
+	menu.set_anchors_preset(Control.PRESET_FULL_RECT); kok.add_child(menu); var z := TextureRect.new(); var g := GradientTexture2D.new(); g.gradient = Gradient.new(); g.gradient.colors = [Color(LAC, .92), Color(LAC, 0.)]; z.texture = g; z.set_anchors_preset(Control.PRESET_FULL_RECT); z.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; z.mouse_filter = Control.MOUSE_FILTER_IGNORE; z.anchor_right = .62; menu.add_child(z)
+	var k := VBoxContainer.new(); k.position = Vector2(64, 48); k.add_theme_constant_override("separation", 6); menu.add_child(k); k.add_child(_l("YALIKENT", 84, EMA)); var ic := VBoxContainer.new(); ic.add_theme_constant_override("separation", 4)
+	var ay := VBoxContainer.new(); ay.visible = false; ay.position = Vector2(400, 170); ay.add_theme_constant_override("separation", 14); menu.add_child(ay)
+	k.add_child(_b("Şehre çık", func(): menu.visible = false; o.basla = true)); k.add_child(_b("Ayarlar", func(): ay.visible = not ay.visible)); k.add_child(_b("Çıkış", func(): o._kaydet(); get_tree().quit()))
+	ay.add_child(_sec("Görüntü kalitesi", ["Düşük", "Orta", "Yüksek"], 1 if OS.has_feature("mobile") else 2, kalite)); ay.add_child(_sec("Kare hızı göstergesi", ["Kapalı", "Açık"], 1, func(i): fps = i == 1)); ay.add_child(_sec("Kare sınırı", ["30", "60", "Sınırsız"], 1, func(i): Engine.max_fps = [30, 60, 0][i])); kalite(1 if OS.has_feature("mobile") else 2)
+func _l(t: String, b: int, r: Color) -> Label: var l := Label.new(); l.text = t; l.add_theme_font_override("font", F7); l.add_theme_font_size_override("font_size", b); l.add_theme_color_override("font_color", r); return l
+func _b(t: String, f: Callable) -> Button:
+	var b := Button.new(); b.text = t; b.alignment = HORIZONTAL_ALIGNMENT_LEFT; b.custom_minimum_size = Vector2(280, 60); b.add_theme_font_override("font", F7); b.add_theme_font_size_override("font_size", 34); b.pressed.connect(f)
+	for e in [["normal", Color(1, 1, 1, 0), EMA], ["hover", Color(EMA, .12), EMA], ["pressed", EMA, LAC], ["focus", Color(EMA, .08), EMA]]: var s := StyleBoxFlat.new(); s.bg_color = e[1]; s.content_margin_left = 14; s.set_corner_radius_all(5); b.add_theme_stylebox_override(e[0], s); b.add_theme_color_override("font_color" if e[0] == "normal" else "font_%s_color" % e[0], e[2])
+	return b
+func _sec(t: String, S: Array, ilk: int, f: Callable) -> Control:
+	var v := VBoxContainer.new(); v.add_child(_l(t, 22, EMA)); var h := HBoxContainer.new(); v.add_child(h); var g := ButtonGroup.new()
+	for i in S.size(): var b := _b(S[i], func(): f.call(i)); b.toggle_mode = true; b.button_group = g; b.button_pressed = i == ilk; b.custom_minimum_size = Vector2(130, 52); b.alignment = HORIZONTAL_ALIGNMENT_CENTER; b.add_theme_font_size_override("font_size", 26); var s := StyleBoxFlat.new(); s.bg_color = Color(EMA, .14); s.set_corner_radius_all(5); b.add_theme_stylebox_override("normal", s); h.add_child(b)
+	return v
+func kalite(i: int) -> void:
+	var c: Environment = o.cevre; var v := get_viewport(); v.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2 if i == 2 else Viewport.SCALING_3D_MODE_BILINEAR; v.scaling_3d_scale = [.55, .7, 1.][i]; v.use_taa = i == 1; c.ssr_enabled = i == 2; c.ssao_enabled = i > 0; c.ssil_enabled = i == 2 and not OS.has_feature("mobile"); o.gunes.directional_shadow_max_distance = [90, 160, 240][i]; RenderingServer.directional_shadow_atlas_set_size([1024, 2048, 4096][i], true)
