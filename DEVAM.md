@@ -1,4 +1,19 @@
-SIRA: Claude Duet  (devir 29.12.2026 01:20, Claude'dan; neden: AZAT "Limit" yazdı)
+SIRA: Claude Duet  (devraldı 29.12.2026 01:25; çalışıyor)
+
+# CLAUDE DUET OTURUMU (29.12.2026, devam ediyor)
+**Denetim tur 2, kod raporu (issue #2):**
+- 1 `kac` (duran yaya kaçmaz): YANLIŞ. `kisi()` kaç modunda false döner, `_yayalar` (ana.gd) o modda hızı 5'e çeker. Sınama eklendi: "denetim2: duran yaya kaçınca uzaklaşır".
+- 2 bayılana vurma: KISMEN GERÇEK. ₺150 bir kez kesiliyordu (Gemini'nin dediği gibi tekrar tekrar değil), ama kavga sürüyor, yere düşen oyuncuya darbe işleniyordu. Düzeltme: `tepki.gd` kavga modu `o.olum > 0` iken biter, vuruş zamanlayıcısı olum ve tekneyi de denetler; `ana.gd darbe()` baygınken çalışmaz. 2 sınama (eski kodda kalıyor).
+- 3 çift ödeme: TUZAK (denetimin kendi koyduğu hata), gerçek kodda yok.
+- 4 yüzücü suyun altında: KISMEN GERÇEK. -2.5 oyuncunun su_dur yüksekliğiyle (-2.54) aynı, görünüyordu; ama dalgayla inip kalkmadığı için tepede batıyordu. Düzeltme: `gorev.gd` YUZER_Y + Tekne.dalga her kare. Sınama eklendi.
+**Görüntü raporu:**
+- 1 havaalanı zemini: `pist.gdshader` yakında ince çim, çim telleri, seyrek çim lekeleri, çim ve asfalt normal haritası. `ayrinti.gd` yeni dokular. Pişirildi.
+- 2 sert duruş: bekleme klibinde kollar yana açıktı. `kisi.gd` dururken üst kolları gövdeye 0,17 rad yaklaştırır (yürürken, klipte ve jestte kapalı). Sınama eklendi.
+- 3 gece ışığı patlaması: yeniden çekimde 21:30 gökyüzü doğru (yıldızlı), o kare yeniden üretilemedi. Gölgeler zaten var.
+- 8 ve 10 çizgi titremesi, çit moiré: telefonda (mobile işleyici) TAA çalışmıyor, kenar yumuşatma hiç yoktu. `project.godot` `msaa_3d.mobile=1` (2x). FPS'e etkisi telefonda ölçülmeli. Sınama eklendi.
+- Kalan görüntü maddeleri (köpük parçacığı, yüzme halkası, yaprak ışığı, bina yansıması, tabela yazısı, sokak eşyası) aşağıdaki sıradaki adımlara katıldı.
+**Kare çekimi bu ortamda:** `apt-get install mesa-vulkan-drivers`, Godot 4.8 /home/claude/godot. `araclar/cek.sh` lavapipe yolunu kendisi bulur.
+**Sınama:** 130/130.
 
 # DEVİR NOTU (önce bunu oku)
 **İstenen iş:** Yalıkent'in büyük güncellemesi (Godot 4.8, `godot/`). AZAT'ın son onayı (29.12, gruptan): "Eksik modeller için prompt almıştım, modeller gelsin bakarız, bunun dışındakileri uygula."
