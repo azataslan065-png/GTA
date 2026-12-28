@@ -1,5 +1,5 @@
 {
- "ad": "Tur 1 (29.12.2026)",
+ "ad": "Tur 1 (29.12.2026, 2. deneme)",
  "istek": "- Düğme yalnız parmak ekrandayken basılıdır; bırakınca, menü açılınca ya da uygulama arkaya geçince hiçbir düğme takılı kalmaz.\n- Zıpla bir basışta bir kez zıplatır; suda iskele ya da rıhtım yanındaysa yukarı çıkarır. Çok hızlı koşarken bile bina içine girilmez.\n- Araçta gaz seçili yöne (İLERİ/GERİ) götürür, fren durdurur ve geri götürmez, direksiyon sağa çevrilince araç sağa döner, araçtan inince vites ileriye döner.\n- Yakındaki insana selam, konuş, laf at, vur yapılabilir; huyuna göre cevap verir, kavga eder, kaçar ya da düşer ve sonra normale döner.\n- İşlerde süre geriye sayar, bitince iş kaçar; hedefler sırayla tamamlanır; ödeme bir kez yapılır; araçtan 20 sn uzak kalınca iptal olur.\n- Tekne karaya çıkamaz, dalgayla yükselir; inen oyuncu rıhtıma ya da suya bırakılır.\n- Can bitince oyuncu bayılır, hastanede uyanır ve 150 lira öder.",
  "dosyalar": [
   "dugme.gd",
