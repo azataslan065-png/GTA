@@ -4,8 +4,8 @@ const LAC := Color("0e2a47"); const EMA := Color("f3efe4"); const SARI := Color(
 const KU := {hastane = ["H", "c9302c", "Hastane"], karakol = ["P", "1f4fa3", "Polis"], okul = ["O", "c77716", "Okul"], itfaiye = ["İ", "b3261e", "İtfaiye"], benzinlik = ["Y", "0a6f6c", "Benzinlik"], cami = ["C", "3d7a53", "Cami"], market = ["M", "8a3fa0", "Market"], banka = ["₺", "2c6e49", "Banka"], galeri = ["G", "30343b", "Oto galeri"], tamirci = ["T", "a86a12", "Tamirci"], belediye = ["B", "6a4a2c", "Belediye"], helikopter = ["H", "1f8a8c", "Heliport"]}
 const MAH := {"MERKEZ": Vector2(480, 352), "ESKİ YALI": Vector2(128, 736), "KUZEY MAH.": Vector2(190, 160), "BAHÇELİEVLER": Vector2(230, 480), "KORDON": Vector2(864, 256), "TERSANE": Vector2(700, 700), "GÜNEY MAH.": Vector2(480, 864), "LİMAN": Vector2(900, 864), "HALK PLAJI": Vector2(1010, 300), "MARİNA": Vector2(1040, 700)}
 var o; var hud; var D: Texture2D; var mer := Vector2(480, 480); var olc := 1.; var bas_ := Vector2.ZERO; var sur := false; var P := {}; var suz := true
-func _ready() -> void: D = load("res://doku/harita.webp"); set_anchors_preset(PRESET_FULL_RECT); mouse_filter = MOUSE_FILTER_STOP; visible = false
-func ac() -> void: visible = true; mer = Vector2(o.yer.x, o.yer.z); olc = maxf(size.y / 620., .9); Input.mouse_mode = Input.MOUSE_MODE_VISIBLE; queue_redraw()
+func _ready() -> void: D = load("res://doku/harita.webp"); set_anchors_and_offsets_preset(PRESET_FULL_RECT); mouse_filter = MOUSE_FILTER_STOP; visible = false
+func ac() -> void: visible = true; size = get_viewport_rect().size; mer = Vector2(o.yer.x, o.yer.z); olc = maxf(size.y / 620., .9); Input.mouse_mode = Input.MOUSE_MODE_VISIBLE; queue_redraw()
 func ek(d: Vector2) -> Vector2: return size / 2 + (d - mer) * olc
 func dun(e: Vector2) -> Vector2: return mer + (e - size / 2) / olc
 func _yak(k: float, p: Vector2) -> void: var a := dun(p); olc = clampf(olc * k, .5, 5.); mer += a - dun(p); _sinir()

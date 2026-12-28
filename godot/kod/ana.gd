@@ -118,8 +118,11 @@ func _bin() -> void:
 	var en := 1e9; var n = null
 	for a in trafik.A + trafik.park: if a.visible: var m: float = a.position.distance_to(yer); if m < a.boy / 2 + 1.9 and m < en: en = m; n = a
 	for u in U: var m := u.position.distance_to(yer); if m < u.boy * .5 + 3 and m < en: en = m; n = u
-	if n is Tasit: arac = n; n.surucu = true; bak = n.rotation.y; yaw = bak; hud.yaz(n.ad); if n.ai.get("polis", false): aranma = 2; trafik.polis(2)
-	elif n is Ucak: ucak = n; yaw = n.yon; hud.yaz(n.ad)
+	if n is Tasit:
+		arac = n; n.surucu = true; bak = n.rotation.y; yaw = bak; hud.yaz(n.ad)
+		if n.ai.get("polis", false): aranma = maxi(aranma, 2); trafik.polis(2)
+	elif n is Ucak:
+		ucak = n; yaw = n.yon; hud.yaz(n.ad)
 func _in() -> void:
 	yer = it(arac.position + Vector3(cos(arac.rotation.y), 0, -sin(arac.rotation.y)) * (arac.en / 2 + .8), .45); arac.surucu = false; arac.v = 0; arac.ai = {on = false, polis = false}; if arac in trafik.A: trafik.A.erase(arac); trafik.park.append(arac); var y := Tasit.yap(["sedan", "hatchback", "suv", "kompakt"].pick_random()); trafik.add_child(y); trafik.A.append(y); trafik.dog(y)
 	arac = null; ben.poz = 0.
