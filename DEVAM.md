@@ -16,7 +16,10 @@ Kural: yalnız TEST klasörüne çıkar; köke AZAT onayı olmadan dokunma.
 - [x] 5a. 7 binilebilir uçan araç; motosikletler
 - [x] 7a. Ana menü, HUD, sağ üst harita (dokununca büyür, hedef konur), kapak
 - [x] Sınama: `godot --headless --fixed-fps 60 --path godot res://sinama/oyna.tscn` → 31/31
-- [ ] 2b. Kurum yapıları/tabelalar (cami, benzinlik, liman, inşaat; yapi.js referans), trafik ışığı modeli, balkon, sokak eşyası, tepeler, plaj şemsiyesi
+- [x] 2b. Kurum yapıları, tabela, balkon, sokak eşyası, tepeler, plaj, liman, havaalanı, trafik ışığı, gece ışıkları
+- [x] Açılış: video (giris/acilis.ogv) → kapak (giris/kapak.webp) → oyun. Godot açılış ekranı kapalı.
+- [x] Şehir hazır sahne: değişince `godot --headless --path godot res://sinama/pisir.tscn` yeniden pişir. Ayrıntılar: kaynak/src/ayrinti_aktar.js + araclar/ayrinti_yaz.py
+- [x] APK burada derleniyor (gradle gerekmez): sınama geçmeden derleme yok. Test imzası geçici (depoda YOK); kalıcı imza için YALIKENT_IMZA ile GitHub akışı yazılacak.
 - [ ] 3b. Süs kuşlar (martı, kartal, karga, ördek, papağan), köpek
 - [ ] 4b. Görevler, iç mekânlar, yağmur, ses, konuşma, kol ayarları
 - [ ] 5b. Tekneler
@@ -25,4 +28,4 @@ Kural: yalnız TEST klasörüne çıkar; köke AZAT onayı olmadan dokunma.
 - [ ] 8. Performans (kare başı ~4-6 M üçgen, 900-1500 çizim: telefona göre düşürülmeli), hareket bulanıklığı, uzman eleştirisi, ikinci tur
 - [ ] 9. Android test uygulaması (derleme akışı, imza), ortak hesap/yönetici ayarı bağlantısı
 ## Şu an
-2b ve 9'dan devam. Telefonda hiç denenmedi.
+Test APK'sı 28.12 19:10 AZAT'a gönderildi (com.azat.yalikent.godot.test). Telefondan sonuç bekleniyor. Sıradaki: 4b görev/iç mekân, 5b tekne, 3b kuşlar, 6 garaj/yakıt.
