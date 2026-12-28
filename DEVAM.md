@@ -30,8 +30,8 @@ Kural: yalnız TEST klasörüne çıkar; köke AZAT onayı olmadan dokunma.
 - [ ] 7b. Ayarların tamamı, marka temizliği (otobüs, tanker, pompa, plaka)
 - [ ] 8. Performans (telefon FPS'i), hareket bulanıklığı, uzman eleştirisi (alt ajan), ikinci tur
 - [ ] 9. Kalıcı imza (YALIKENT_IMZA, GitHub akışı), ortak hesap/yönetici, Uygulama Merkezi
-- [ ] D. Denetim (AZAT 29.12 00:20): Gemini+Groq kör kod denetimi, kare denetimi, tuzak hata. Kuruldu (denetim/, .github/workflows/denetim.yml); rapor "Yalıkent denetim grubu" issue'suna düşer. BEKLEYEN: AZAT GTA deposuna GEMINI_API_KEY ve GROQ_API_KEY ekleyecek; sonra istek.json'daki "ad" değiştirilip push edilir, bulgular tek tek sınanıp düzeltilir
 - [x] N. Nöbetçi (AZAT 29.12 00:33): `.github/workflows/nobetci.yml` + `godot/sinama/nobetci.sh` (oyna.tscn + 3 tohumla `nobet.tscn` rastgele oyun). godot/** her push'ta çalışır, raporu "Yalıkent denetim grubu"na 🛡️ **Nöbetçi** olarak yazar (grup sayfası bu işareti de tanımalı). AZAT'ın bulduğu her hata için önce buraya onu yakalayan sınama eklenir.
+- [ ] D. Denetim (AZAT 29.12 00:20): Gemini+Groq kör kod denetimi, kare denetimi, tuzak hata. Kuruldu (denetim/, .github/workflows/denetim.yml); rapor "Yalıkent denetim grubu" issue'suna düşer. Anahtarlar eklendi (29.12 00:37). Tur 1 çalışması: Actions run 52390857702. Görüntü raporu geldi, 12 madde. Grup sayfası: https://claude.ai/artifact/B5dNGitPZFHGhqjBKMppig (db: mesaj, is, kare, bilgi/oyun); HER yanıtın sonuna bu bağlantı konur. Yaya yoluna 0,8 m'den yakın 2 ağaç: (686.8,394.1) ve (297.9,458.8), kaydırılacak. "gruba bak" denince mesaj koleksiyonundaki AZAT mesajlarını oku, okundu:true yap, cevapla
 ## Şu an
 2. test APK'sı gönderildi (28.12 21:00). Sınama 120/120. AZAT'tan FPS sayısı bekleniyor. Sıradaki: 6 (garaj, yakıt), 3b (kuşlar), 4b-2 (iç mekân).
 Uyarı: GDScript'te tek satırda `if a: b; if c: d` + `else` yanlış bağlanır; hep alt satıra aç.
