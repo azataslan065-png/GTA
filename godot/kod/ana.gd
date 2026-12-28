@@ -104,7 +104,9 @@ func _diril() -> void:
 	for u in plan.kurum:
 		if u.ku == "hastane": yer = it(Vector3(u.x, .145, u.z), 1.2); break
 	hud.yaz("Hastaneden çıktın. Tedavi ₺150")
-func darbe(n: float) -> void: can -= n; hud.sars = .5; ben.jest("darbe"); jest_t = .4; ses.cal("carp", -14, 1.5)
+func darbe(n: float) -> void:
+	if olum > 0: return # baygınken darbe sayılmaz
+	can -= n; hud.sars = .5; ben.jest("darbe"); jest_t = .4; ses.cal("carp", -14, 1.5)
 func _yumruk() -> void: ben.oyna(["yumruk", "yumruk2"].pick_random(), true, 1.35, .1)
 func sucla(n: int, t: String) -> void: aranma = mini(5, aranma + n); suc = 0; trafik.polis(aranma); hud.yaz(t)
 func yakin_arac() -> bool:

@@ -99,6 +99,8 @@ func kisi(e: Dictionary, dt: float) -> bool:
 				if e.get("sonra", "") == "kac": e.sonra = ""; kac(e)
 			return true
 		"kavga":
+			if o.olum > 0: # bayılana vurulmaz; kavga biter
+				e.mod = ""; return false
 			e.a = lerp_angle(e.a, y, minf(1, dt * 8)); e.vt = e.get("vt", .5) - dt
 			if m > 1.15: e.v = move_toward(e.v, 4.2 if m > 3 else 1.6, dt * 9)
 			else: e.v = move_toward(e.v, 0, dt * 14)
@@ -106,7 +108,7 @@ func kisi(e: Dictionary, dt: float) -> bool:
 			if m < 1.5 and e.vt <= 0 and not o.arac and not o.ucak:
 				e.vt = randf_range(1.2, 1.9)
 				if e.get("kisi"): e.kisi.oyna(["yumruk", "yumruk2", "tekme"].pick_random(), true, 1.25, .1)
-				get_tree().create_timer(.35).timeout.connect(func(): if e.mod == "kavga" and uzak(e) < 1.7 and not o.arac: o.darbe(9))
+				get_tree().create_timer(.35).timeout.connect(func(): if e.mod == "kavga" and uzak(e) < 1.7 and not o.arac and not o.ucak and o.olum <= 0: o.darbe(9))
 			if e.mt <= 0 or m > 22: e.mod = ""; soyle(e, "laf")
 			return true
 		"yer":

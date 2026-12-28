@@ -54,6 +54,14 @@ func dokunma() -> void:
 	var ca := Tasit.yap("sedan"); o.trafik.add_child(ca); o.trafik.park.append(ca); o.yer = Vector3(448, 0, 60); o.can = 100; ca.position = o.yer - Vector3(0, 0, ca.boy / 2 + .1); ca.v = 8.; await bas([], .3); b("denetim: çarpma bir kez hasar verir", o.can > 70 and o.can < 100, o.can); o.trafik.park.erase(ca); ca.queue_free()
 	var kh: Dictionary = o.H[0]; kh.ol = 0.; o._yaya_koy(kh); o._yaya_yer(kh); var k0 := Vector2(kh.x, kh.z); o.tepki.kac(kh, 3.); o._yaya_yer(kh); b("denetim: kaçan yerinden sıçramaz", k0.distance_to(Vector2(kh.x, kh.z)) < .05, k0.distance_to(Vector2(kh.x, kh.z))); kh.ol = 99.
 	o.ucak = o.U.filter(func(q): return q is Tekne)[0]; o.can = 0; await bas([], .2); b("denetim: teknede bayılınca iner", o.ucak == null); o.olum = .01; await bas([], .3); b("denetim: hastanede uyanır", o.can > 90 and o.olum <= 0, o.can); o.yer = Vector3(448, 0, 448)
+	# Gemini tur 2: duran yaya kaçınca gerçekten uzaklaşır; bayılana vurulmaz, ₺150 bir kez kesilir; kurtarılacak yüzücü dalgayla yüzeyde kalır
+	for y in o.H: y.ol = 99.
+	var kc: Dictionary = o.H[1]; kc.ol = 0.; o._yaya_koy(kc); kc.ci = 7; kc.cj = 7; kc.u = 20.; kc.hz = .01; Tepki.kur(kc); o._yaya_yer(kc); kc.v = 0.; o.yer = Vector3(kc.x, .145, kc.z - 1.2); var kd0: float = o.tepki.uzak(kc); o.tepki.kac(kc, 4.); await bas([], 1.5); b("denetim2: duran yaya kaçınca uzaklaşır", o.tepki.uzak(kc) > kd0 + 3 and kc.v > 3, [snappedf(kd0, .1), snappedf(o.tepki.uzak(kc), .1), snappedf(kc.v, .1)])
+	kc.ol = 0.; o._yaya_koy(kc); kc.ci = 7; kc.cj = 7; kc.u = 20.; kc.hz = .01; Tepki.kur(kc); o._yaya_yer(kc); o.yer = Vector3(kc.x, .145, kc.z - 1.); o.can = 100; o.aranma = 0; o.para = 1000; o.tepki.kavga(kc); kc.vt = 0.; await bas([], .6); var vurdu: bool = o.can < 100
+	o.can = 1; o.tepki.kavga(kc); kc.vt = 0.; await bas([], .5); var cb: float = o.can; var ob: bool = o.olum > 0; o.darbe(9); await bas([], 1.5); b("denetim2: bayılana vurulmaz, kavga biter", vurdu and ob and o.can == cb and kc.mod != "kavga", [vurdu, ob, cb, o.can, kc.mod]); o.olum = .01; await bas([], .3); b("denetim2: tedavi bir kez ₺150", o.para == 850 and o.olum <= 0, o.para); kc.ol = 99.
+	var gv = o.gorev; var gt = o.U.filter(func(q): return q is Tekne)[0]; gv.ad = "sahilguvenlik"; gv.arac = gt; gv.L = [{p = Vector2(1150, 420), ne = "al", y = "Yüzücüyü tekneye al"}]; gv.i = 0; gv.top = 0; gv.ayri = 0.; gv._adim(); var yk := 0.
+	for i in 90: await get_tree().process_frame; yk = maxf(yk, absf(gv.yolcu.position.y - (Gorev.YUZER_Y + Tekne.dalga(gv.yolcu.position.x, gv.yolcu.position.z))))
+	b("denetim2: yüzücü dalgayla yüzeyde kalır", gv.yolcu.visible and yk < .02, snappedf(yk, .001)); gv.seri = 0; gv.bitir("")
 	for e2 in o.H: e2.ol = .01
 	o.can = 100; o.aranma = 0
 func isler() -> void:

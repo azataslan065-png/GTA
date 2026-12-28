@@ -2,6 +2,7 @@ class_name Gorev extends Node3D
 ## İşler: taksi, ambulans, otobüs hattı, tanker, kurye, deniz devriyesi; yaya para çantası. Hedef ışığı, süre, ödeme.
 const ISLER := {taksi = "Taksi", ambulans = "Ambulans", otobus = "Otobüs hattı", tanker = "Yakıt dağıtımı", mopet = "Kurye", bisiklet = "Kurye", motosiklet = "Kurye", sahilguvenlik = "Deniz devriyesi"}
 var o; var ad := ""; var L: Array = []; var i := 0; var sure := 0.; var top := 1.; var pay := 0; var bek := 0.; var arac; var seri := 0
+const YUZER_Y := -2.54
 var isik := MeshInstance3D.new(); var hal := MeshInstance3D.new(); var yolcu: Kisi; var canta: Node3D; var canta_t := 25.; var secim := false; var hp0 := 100.; var ayri := 0.
 func _ready() -> void:
 	for m in [isik, hal]:
@@ -55,7 +56,7 @@ func _uzak(a: Vector2, mn: float, mx: float) -> Vector2:
 func _adim() -> void:
 	var s: Dictionary = L[i]; o.hedef = s.p; o.hud.yaz(s.y); yolcu.visible = false
 	if s.ne == "al":
-		var deniz: bool = ad == "sahilguvenlik"; yolcu.visible = true; yolcu.renk(Insanlar.renk()); var ky := signf(fposmod(s.p.x + 32, 64) - 32); yolcu.position = Vector3(s.p.x + (3.6 * ky if not deniz else 4.), .145 if not deniz else -2.5, s.p.y); yolcu.rotation.y = -PI / 2 * ky; yolcu.oyna("su_dur" if deniz else ("imdat" if ad != "ambulans" else "yarali"), false)
+		var deniz: bool = ad == "sahilguvenlik"; yolcu.visible = true; yolcu.renk(Insanlar.renk()); var ky := signf(fposmod(s.p.x + 32, 64) - 32); yolcu.position = Vector3(s.p.x + (3.6 * ky if not deniz else 4.), .145 if not deniz else YUZER_Y + Tekne.dalga(s.p.x + 4., s.p.y), s.p.y); yolcu.rotation.y = -PI / 2 * ky; yolcu.oyna("su_dur" if deniz else ("imdat" if ad != "ambulans" else "yarali"), false)
 func bitir(t: String, para := 0) -> void:
 	ad = ""; L = []; o.hedef = null; yolcu.visible = false; o.para += para; o.hud.yaz(t); o._kaydet()
 func ilerle(dt: float) -> void:
@@ -77,7 +78,9 @@ func ilerle(dt: float) -> void:
 	isik.visible = ad != ""; hal.visible = false
 	if ad != "":
 		var p: Vector2 = L[i].p; var y := -1.2 if ad == "sahilguvenlik" else .02; var r := 12. if ad == "sahilguvenlik" else 4.2; isik.position = Vector3(p.x, y + 1.1, p.y); isik.scale = Vector3(r, 2.2, r)
-	if yolcu.visible: yolcu.adim(dt, 0)
+	if yolcu.visible:
+		if ad == "sahilguvenlik": yolcu.position.y = YUZER_Y + Tekne.dalga(yolcu.position.x, yolcu.position.z) # dalgayla iner kalkar, oyuncunun su_dur yüksekliği
+		yolcu.adim(dt, 0)
 func _tamam(s: Dictionary) -> void:
 	var yol := 0.
 	if i > 0: yol = L[i].p.distance_to(L[i - 1].p)
