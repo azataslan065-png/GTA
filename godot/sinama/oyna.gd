@@ -64,6 +64,8 @@ func dokunma() -> void:
 	b("denetim2: yüzücü dalgayla yüzeyde kalır", gv.yolcu.visible and yk < .02, snappedf(yk, .001)); gv.seri = 0; gv.bitir("")
 	o.yer = Vector3(448, 0, 448); await bas([], 1.); var kd: float = o.ben._kol; await bas(["ileri"], 1.); b("denetim2: dururken kollar iner, yürürken serbest", kd > .8 and o.ben._kol < .1, [snappedf(kd, .01), snappedf(o.ben._kol, .01)])
 	b("denetim2: telefonda kenar yumuşatma açık", ProjectSettings.get_setting("rendering/anti_aliasing/quality/msaa_3d.mobile", 0) >= 1)
+	o.yer = Vector3(300, 0, -5); o.yaw = PI; await bas(["ileri"], 3.); b("çitten geçilmez (yaya)", o.yer.z > -9.2, o.yer); o.yer = Vector3(448, 0, -4); o.yaw = PI; await bas(["ileri"], 3.); b("havaalanı girişinden geçilir", o.yer.z < -12, o.yer)
+	var cs := Tasit.yap("sedan"); o.trafik.add_child(cs); o.trafik.park.append(cs); cs.position = Vector3(300, 0, -2); cs.rotation.y = PI; o.yer = cs.position + Vector3(cs.en / 2 + .6, 0, 0); o._bin(); await bas(["ileri"], 3.); b("çitten geçilmez (araç)", o.arac == cs and cs.position.z > -9.5, cs.position); cs.v = 0; o._bin(); o.trafik.park.erase(cs); cs.queue_free()
 	for e2 in o.H: e2.ol = .01
 	o.can = 100; o.aranma = 0
 func isler() -> void:

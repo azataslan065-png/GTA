@@ -48,9 +48,15 @@ func _model(ad: String, p: Vector3, a: float, menzil := 130.) -> void:
 		var o := MeshInstance3D.new(); o.mesh = e[0]; o.transform = Transform3D(Basis(Vector3.UP, a), p) * e[1]
 		if menzil > 0: o.visibility_range_end = menzil
 		add_child(o)
+const CIT := [[Vector3(50, 0, -9), Vector3(436, 0, -9)], [Vector3(460, 0, -9), Vector3(966, 0, -9)], [Vector3(49, 0, -9), Vector3(49, 0, -198)], [Vector3(49, 0, -198), Vector3(966, 0, -198)]]
+## çit çarpışma kutuları (ana.gd iz ızgarasına girer): 12 cm kalınlık, 2,3 m boy
+static func cit_kutu() -> Array:
+	var L := []
+	for q in CIT: var a: Vector3 = q[0]; var b: Vector3 = q[1]; L.append({x = minf(a.x, b.x) - .06, z = minf(a.z, b.z) - .06, w = absf(b.x - a.x) + .12, d = absf(b.z - a.z) + .12, h = 2.3})
+	return L
 func _cit() -> void: ## havaalanı tel çiti: yol girişi (x 436–460) açık
 	var N := []; var D := []
-	for q in [[Vector3(50, 0, -9), Vector3(436, 0, -9)], [Vector3(460, 0, -9), Vector3(966, 0, -9)], [Vector3(49, 0, -9), Vector3(49, 0, -198)], [Vector3(49, 0, -198), Vector3(966, 0, -198)]]:
+	for q in CIT:
 		var n := int(q[0].distance_to(q[1]) / 3.); var a := atan2(q[1].x - q[0].x, q[1].z - q[0].z) - PI / 2
 		for i in n: var p: Vector3 = q[0].lerp(q[1], (i + .5) / n); N.append([Transform3D(Basis(Vector3.UP, a), p + Vector3.UP * 1.15), Color.WHITE]); D.append([Transform3D(Basis(), q[0].lerp(q[1], float(i) / n) + Vector3.UP * 1.2), Color.WHITE])
 	var g := QuadMesh.new(); g.size = Vector2(3.02, 2.1); var m := ShaderMaterial.new(); m.shader = load("res://golge/cit.gdshader"); var c := CylinderMesh.new(); c.top_radius = .035; c.bottom_radius = .035; c.height = 2.4; c.radial_segments = 6; var mt := StandardMaterial3D.new(); mt.albedo_color = Color(.5, .52, .53); mt.metallic = .4; mt.roughness = .55
