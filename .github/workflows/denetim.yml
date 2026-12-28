@@ -1,0 +1,26 @@
+# Denetçiler (Gemini, Groq): denetim/istek.json değişince çalışır, raporu issue'ya yazar. Yayın yapmaz, köke dokunmaz.
+name: Denetim
+on:
+  push: { branches: ['wip/**'], paths: ['denetim/istek.json'] }
+  workflow_dispatch:
+permissions: { contents: read, issues: write }
+concurrency: { group: denetim, cancel-in-progress: true }
+jobs:
+  denet:
+    strategy: { fail-fast: false, max-parallel: 1, matrix: { is: [goz, gemini, groq] } }
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Anahtar var mi
+        env: { A: "${{ secrets.GEMINI_API_KEY != '' }}", B: "${{ secrets.GROQ_API_KEY != '' }}" }
+        run: echo "ANAHTAR gemini=$A groq=$B"
+      - name: Denetle
+        env:
+          IS: ${{ matrix.is }}
+          KIM: ${{ matrix.is == 'groq' && 'groq' || 'gemini' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: python3 -u denetim/denet.py

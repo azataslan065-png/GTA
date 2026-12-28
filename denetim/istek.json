@@ -1,0 +1,34 @@
+{
+ "ad": "Tur 1 (29.12.2026)",
+ "istek": "- Düğme yalnız parmak ekrandayken basılıdır; bırakınca, menü açılınca ya da uygulama arkaya geçince hiçbir düğme takılı kalmaz.\n- Zıpla bir basışta bir kez zıplatır; suda iskele ya da rıhtım yanındaysa yukarı çıkarır. Çok hızlı koşarken bile bina içine girilmez.\n- Araçta gaz seçili yöne (İLERİ/GERİ) götürür, fren durdurur ve geri götürmez, direksiyon sağa çevrilince araç sağa döner, araçtan inince vites ileriye döner.\n- Yakındaki insana selam, konuş, laf at, vur yapılabilir; huyuna göre cevap verir, kavga eder, kaçar ya da düşer ve sonra normale döner.\n- İşlerde süre geriye sayar, bitince iş kaçar; hedefler sırayla tamamlanır; ödeme bir kez yapılır; araçtan 20 sn uzak kalınca iptal olur.\n- Tekne karaya çıkamaz, dalgayla yükselir; inen oyuncu rıhtıma ya da suya bırakılır.\n- Can bitince oyuncu bayılır, hastanede uyanır ve 150 lira öder.",
+ "dosyalar": [
+  "dugme.gd",
+  "tepki.gd",
+  "gorev.gd",
+  "tekne.gd",
+  "ana.gd#_oyna,_ol,_diril,darbe,_yumruk,sucla,yakin_arac,_uzakta,_yuru,_aractan,_sur,_yaya_carp,_bin,_in,_uc,_yayalar,_yaya_birak"
+ ],
+ "tuzak": [
+  {
+   "ad": "kavga yönü",
+   "dosya": "tepki.gd",
+   "eski": "e.sz += cos(e.a) * e.v * dt",
+   "yeni": "e.sz += sin(e.a) * e.v * dt",
+   "iz": "e.sz += sin(e.a) * e.v * dt"
+  },
+  {
+   "ad": "süre artıyor",
+   "dosya": "gorev.gd",
+   "eski": "sure -= dt",
+   "yeni": "sure += dt",
+   "iz": "sure += dt"
+  },
+  {
+   "ad": "geri vites ileri",
+   "dosya": "ana.gd",
+   "eski": "maxf(-9, a.v - 7 * geri * dt)",
+   "yeni": "minf(9, a.v + 7 * geri * dt)",
+   "iz": "minf(9, a.v + 7 * geri * dt)"
+  }
+ ]
+}
