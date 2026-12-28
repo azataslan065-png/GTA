@@ -38,8 +38,27 @@ func _alan() -> void: # havaalanı
 	k.call(Vector3(20, 6, 12), Vector3(550, 3, -38), Color(.78, .76, .70)); k.call(Vector3(6, 15, 6), Vector3(557, 7.5, -38), Color(.74, .72, .66)); k.call(Vector3(8, .5, 8), Vector3(557, 18.6, -38), Color(.16, .30, .42)); for q in 19: k.call(Vector3(.12, .9, .12), Vector3(105 + q * 45, .45, -100), Color(.9, .7, .1)); k.call(Vector3(.12, .9, .12), Vector3(105 + q * 45, .45, -136), Color(.9, .7, .1))
 	var mm := ShaderMaterial.new(); mm.shader = load("res://golge/esya.gdshader"); mm.set_shader_parameter("tur", 0); mm.set_shader_parameter("pur", .6); _tek(s.commit(), mm, true)
 	var cs := SurfaceTool.new(); var cb := BoxMesh.new(); cb.size = Vector3(7, 2.6, 7); cs.append_from(cb, 0, Transform3D(Basis(), Vector3(557, 17, -38))); cb = BoxMesh.new(); cb.size = Vector3(18, 2, .2); cs.append_from(cb, 0, Transform3D(Basis(), Vector3(549, 3.4, -44.05))); var cm := ShaderMaterial.new(); cm.shader = load("res://golge/esya.gdshader"); cm.set_shader_parameter("tur", 6); _tek(cs.commit(), cm, true)
-	_cit()
+	_cit(); _apron()
 	var l := Label3D.new(); l.text = "YALIKENT HAVAALANI"; l.font = load("res://yazi/barlow-condensed-latin-700-normal.woff2"); l.font_size = 160; l.pixel_size = .012; l.outline_size = 0; l.modulate = Color(.95, .93, .87); l.position = Vector3(470, 7., -27.9); add_child(l)
+## apron eşyaları: bagaj arabaları, kargo kutuları, forklift, dubalar. Çarpışma: apron_kutu()
+const APRON := {araba = [Vector3(444, 0, -63), Vector3(448, 0, -63), Vector3(452, 0, -63), Vector3(642, 0, -64)], kutu = [Vector3(505, 0, -62), Vector3(506.1, 0, -62), Vector3(505.5, .874, -62), Vector3(505, 0, -63.1), Vector3(530, 0, -60)], forklift = [Vector3(509, 0, -61.5)]}
+static func apron_kutu() -> Array:
+	var L := []
+	for p in APRON.araba: L.append({x = p.x - 1.3, z = p.z - .7, w = 2.6, d = 1.4, h = 1.2})
+	for p in APRON.kutu: if p.y == 0: L.append({x = p.x - .5, z = p.z - .5, w = 1., d = 1., h = 1.75})
+	for p in APRON.forklift: L.append({x = p.x - .5, z = p.z - 1.6, w = 1., d = 3.1, h = 2.1})
+	return L
+func _apron() -> void:
+	var s := SurfaceTool.new(); s.begin(Mesh.PRIMITIVE_TRIANGLES); var k := func(b: Vector3, p: Vector3, c: Color): var x := BoxMesh.new(); x.size = b; var d := x.get_mesh_arrays(); var I: PackedInt32Array = d[Mesh.ARRAY_INDEX]; s.set_color(c); for i in I: s.set_normal(d[Mesh.ARRAY_NORMAL][i]); s.add_vertex(d[Mesh.ARRAY_VERTEX][i] + p)
+	var V := [Color(.12, .2, .45), Color(.45, .1, .1), Color(.1, .1, .1), Color(.35, .3, .2), Color(.2, .35, .25)]; var n := 0
+	for p in APRON.araba: # bagaj arabası: kasa, dört teker, çeki demiri, bavullar
+		k.call(Vector3(2.6, .12, 1.4), p + Vector3(0, .42, 0), Color(.30, .32, .34)); k.call(Vector3(2.6, .5, .06), p + Vector3(0, .72, .68), Color(.30, .32, .34)); k.call(Vector3(2.6, .5, .06), p + Vector3(0, .72, -.68), Color(.30, .32, .34)); k.call(Vector3(.9, .05, .05), p + Vector3(1.75, .35, 0), Color(.2, .2, .2))
+		for q in [Vector3(1, .18, .6), Vector3(1, .18, -.6), Vector3(-1, .18, .6), Vector3(-1, .18, -.6)]: k.call(Vector3(.36, .36, .12), p + q, Color(.05, .05, .05))
+		for i in 4: n += 1; k.call(Vector3(.55, .7 if i % 2 else .55, .32), p + Vector3(-.9 + i * .6, .83 + (.07 if i % 2 else 0.), 0), V[n % V.size()])
+	for x in [330., 355., 382., 412., 590., 620.]: for d in [-1, 1]: var c := Vector3(x + d * 3.5, 0, -66); k.call(Vector3(.36, .04, .36), c + Vector3(0, .02, 0), Color(.9, .35, .05)); k.call(Vector3(.22, .5, .22), c + Vector3(0, .29, 0), Color(.95, .4, .05)); k.call(Vector3(.23, .1, .23), c + Vector3(0, .36, 0), Color(.92, .92, .9)) # duba
+	var mm := ShaderMaterial.new(); mm.shader = load("res://golge/esya.gdshader"); mm.set_shader_parameter("tur", 0); mm.set_shader_parameter("pur", .6); _tek(s.commit(), mm, true)
+	for p in APRON.kutu: var b: Node3D = load("res://model/kargokutu.glb").instantiate(); b.position = p; b.rotation.y = randf_range(-.1, .1); add_child(b)
+	for p in APRON.forklift: var f: Node3D = load("res://model/forklift.glb").instantiate(); f.position = p; f.rotation.y = PI * .5; add_child(f)
 func _tek(g: Mesh, m: Material, golge: bool) -> void:
 	var o := MeshInstance3D.new(); o.mesh = g; o.material_override = m; if not golge: o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(o)

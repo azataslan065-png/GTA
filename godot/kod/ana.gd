@@ -6,7 +6,7 @@ var yer := Vector3(904, .145, 420); var hiz := 0.; var bak := 0.; var yaw := PI 
 func _ready() -> void:
 	randomize(); plan = JSON.parse_string(FileAccess.get_file_as_string("res://veri/sehir.json")); _tuslar(); _isik()
 	add_child((load("res://veri/dunya.scn") as PackedScene).instantiate()); ins = Insanlar.new(); add_child(ins)
-	for b in plan.kutu + JSON.parse_string(FileAccess.get_file_as_string("res://esya/ek.json")).engel + Ayrinti.cit_kutu(): for i in range(floori(b.x / 16), floori((b.x + b.w) / 16) + 1): for j in range(floori(b.z / 16), floori((b.z + b.d) / 16) + 1):
+	for b in plan.kutu + JSON.parse_string(FileAccess.get_file_as_string("res://esya/ek.json")).engel + Ayrinti.cit_kutu() + Ayrinti.apron_kutu(): for i in range(floori(b.x / 16), floori((b.x + b.w) / 16) + 1): for j in range(floori(b.z / 16), floori((b.z + b.d) / 16) + 1):
 		var k := Vector2i(i, j)
 		if not iz.has(k): iz[k] = []
 		iz[k].append(b)
