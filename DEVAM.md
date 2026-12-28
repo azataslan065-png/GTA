@@ -1,3 +1,32 @@
+SIRA: Claude Duet  (devir 29.12.2026 01:20, Claude'dan; neden: AZAT "Limit" yazdı)
+
+# DEVİR NOTU (önce bunu oku)
+**İstenen iş:** Yalıkent'in büyük güncellemesi (Godot 4.8, `godot/`). AZAT'ın son onayı (29.12, gruptan): "Eksik modeller için prompt almıştım, modeller gelsin bakarız, bunun dışındakileri uygula."
+**Durum:** 3. test APK'sı 29.12 01:19'da sohbetten gönderildi. Sınama 124/124. Yarım kalmış kod YOK, hepsi bu dalda.
+
+**Bu oturumda bitenler**
+- Takılan düğmeler: neden, tek satırda iç içe `if` + `else` yanlış bağlanıyordu, bırakma hiç işlenmiyordu. `kod/dugme.gd` baştan yazıldı.
+- İskeletli insanlar ve 50 hareket (`kod/kisi.gd`, `godot/insan/`), yüzme, insanlarla tepki (`kod/tepki.gd`), işler ve para çantası (`kod/gorev.gd`), 5 tekne (`kod/tekne.gd`), iskelelerde yürüme.
+- Denetim (`denetim/`, `.github/workflows/denetim.yml`), grup sohbeti (`denetim/sohbet.json` + `sohbet.yml`), Nöbetçi (`nobetci.yml`).
+- Tur 1 bulguları: çarpma hasarı her karede sayılıyordu, kaçan yaya sıçrıyordu, teknede bayılan teknede kalıyordu; düzeltildi, sınaması `sinama/oyna.gd` içinde.
+- Köpük (`golge/kopuk.gdshader`, `tekne.gd`), gece lamba ışığı, düğme düzeni, havaalanı çimi, park çizgileri, tel çit (`ayrinti.gd` `_cit()`).
+
+**Sıradaki adım (sırayla)**
+1. Denetim tur 2 (Actions run 52397584538) raporları issue #2'ye düşüyor. Kod maddelerini tek tek doğrula, gerçek olanı düzelt, sınama ekle. Görüntü raporu geldi: en önemli maddesi havaalanı zemin dokusu bulanık.
+2. Vitrin ve pencere içi (`golge/cephe.gdshader`), apron eşyaları, konuşurken kol duruşu, yol kenarındaki motosiklet, çite çarpışma (şu an içinden geçiliyor).
+3. Garaj (satın alma, boyama, güçlendirme), yakıt, tamirci, market/envanter; kuşlar (martı, kartal, karga, ördek, papağan) ve köpek; iç mekânlar; yağmur; ayarların tamamı; marka yazılarının temizliği.
+4. AZAT'ın üreteceği modeller ve hareketler gelince ekle; hangi araç ve planla ürettiğini sor (ticari lisans).
+5. En son: hareket bulanıklığı, telefon performansı, kalıcı imza, Uygulama Merkezi. Kapanışta zayıf yönleri açıkça yaz.
+
+**Denenmeyen / bilinmeyen:** Gerçek telefonda hiç denenmedi, FPS bilinmiyor (AZAT'tan bekleniyor). Bir kez Hatchback'in geri vites sınaması kaldı, tekrarında geçti, nedeni bulunmadı.
+
+**Araçlar:** `araclar/cek.sh` (kare çekimi), `araclar/sina.sh`, `araclar/derle.sh`, `araclar/klip.sh`: yollar eski çalışma ortamına göredir, uyarlanmalı. Şehir, dogal ya da ayrıntı değişince `godot --headless --path godot res://sinama/pisir.tscn`. Yeni class_name sonrası `--import`. Test imzası eski ortamda kaldı, depoda YOK: yeni imzayla derlenen APK için AZAT eskisini silip kurmalı.
+
+**Grup:** https://claude.ai/artifact/B5dNGitPZFHGhqjBKMppig (sayfa kaynağı `denetim/grup.html`; veritabanı: mesaj, is, kare, bilgi/oyun). Gemini, Groq ve Nöbetçi mesajları issue #2 → AZAT'ın Gmail'i → sayfa yoluyla düşer. Uyandırma bağlantısı eski Claude sohbetine bağlıdır.
+
+**AZAT'ın kuralları:** Türkçe, kısa, kök neden; hatayı açıkça kabul et. Yalnız test; köke ve main'e onaysız dokunma. Kareler ve APK sohbete dosya olarak gönderilir. Her yanıtın sonuna grup bağlantısı konur. Ejderha, böcek ve domuz görseli yok. Video her açılışta oynar, dokununca geçilmez. Depo herkese açık: şifre ve anahtar yazılmaz.
+
+---
 # Görev: Yalıkent büyük güncelleme (v1.0) — görünüm, yaşayan şehir, yeni oynanış, yeni arayüz
 Repo: GTA  Dal: wip/buyuk-guncelleme  Başlangıç: 2026-12-28 17:00
 Kural: yalnız TEST klasörüne çıkar; köke AZAT onayı olmadan dokunma.
