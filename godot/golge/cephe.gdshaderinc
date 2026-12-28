@@ -106,7 +106,7 @@ if(t==t3.y)du_=d.y>0.?vec3(.62):vec3(.22,.15,.10);
 if(t==t3.z){du_*=1.-.55*kut(h.x,bw*rs.x*.6+.3,bw*rs.x*.6+1.4,.05)*kut(h.y,.0,1.1+rs.y,.05);
 du_=mix(du_,vec3(.5,.42,.3),kut(h.x,bw*.6,bw*.6+.8,.03)*kut(h.y,1.4,2.,.03)*step(.6,rs.y));
 }float der_=h.z/4.2;
-ic=mix(.16,.035,der_);
+ic=mix(mix(dk?.54:.38,dk?.18:.12,der_),mix(.16,.035,der_),gece); // gündüz iç mekân görünür
 od=du_;
 
     float lamb=step(dk?.30:mix(.80,.52,gece),dk?h1(vec2(floor(hc.x*.5),to*31.)):rs.x)*gece;
@@ -188,7 +188,8 @@ cc=vec3(.58,.57,.54)*(.75+.25*smoothstep(0.,.6,oy));
 ee=vec3(0.);
 ce=1.;
 cr=cc;
-}}cc=mix(cc,cr,ce);
+}}float fr=pow(1.-clamp(-V.z,0.,1.),3.)*.55+.05; cc+=mix(vec3(.46,.52,.58),vec3(.30,.31,.30),smoothstep(-.1,.25,-V.y))*fr*(1.-.8*gece); // camda gök yansıması (sahte, düz)
+cc=mix(cc,cr,ce);
 ee*=1.-ce;
 rr=mix(.05,.5,ce);
 cm=1.-ce;
