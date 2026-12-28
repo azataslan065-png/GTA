@@ -127,7 +127,7 @@ func _yuru(dt: float, g: Vector2, kos: bool, zipla: bool) -> void:
 		if a.visible: p = _aractan(p, a, .4)
 	p.x = clampf(p.x, 2, 1160); p.z = clampf(p.z, -195 if p.x > 60 and p.x < 955 else 2, 958); var z := zemin(p.x, p.z)
 	if suda:
-		dusey = 0; _hava_k = false; p.y = lerpf(p.y, lerpf(-2.62, -1.78, clampf(hiz / .9, 0, 1)) + Tekne.dalga(p.x, p.z), 1 - exp(-dt * 6)); ben.oyna("yuz_kulac" if hiz > .35 else "su_dur", false, 1.25 if kos else .85, .4)
+		dusey = 0; _hava_k = false; p.y = lerpf(p.y, lerpf(-2.54, -1.55, clampf(hiz / .7, 0, 1)) + Tekne.dalga(p.x, p.z), 1 - exp(-dt * 9)); ben.oyna("yuz_kulac" if hiz > .35 else "su_dur", false, 1.25 if kos else .85, .4)
 	else:
 		z = maxf(z, -2.4); var yerde := p.y <= z + .03
 		if zipla and yerde and not ben.klip in ["yumruk", "yumruk2", "tikla"]: dusey = 4.5; yerde = false; _hava_k = true; ben.oyna("hava", false, 1., .13); ses.cal("adim", -16, .8)
@@ -144,7 +144,7 @@ func _yuru(dt: float, g: Vector2, kos: bool, zipla: bool) -> void:
 		else:
 			p.y = lerpf(yer.y, z, minf(1, dt * 14)) if z > yer.y - .25 else yer.y; dusey = 0
 			if ben.klip in ["yuz_kulac", "su_dur"] or (ben.klip == "hava" and not _hava_k): ben.birak(.35)
-	yer = p; ben.visible = true; ben.position = p; ben.rotation.y = bak; ben.kok.rotation.z = lerpf(ben.kok.rotation.z, clampf(don * hiz * .011, -.2, .2) if not suda else 0., 1 - exp(-dt * 8)); ben.kok.position = ben.kok.position.lerp(Vector3.ZERO, minf(1, dt * 10)); ben.adim(dt, hiz)
+	yer = p; ben.visible = true; ben.position = p; ben.rotation.y = bak; ben.kok.rotation.z = lerpf(ben.kok.rotation.z, clampf(don * hiz * .011, -.2, .2) if not suda else 0., 1 - exp(-dt * 8)); ben.kok.rotation.x = lerpf(ben.kok.rotation.x, -.22 if ben.klip == "yuz_kulac" else 0., 1 - exp(-dt * 5)); ben.kok.position = ben.kok.position.lerp(Vector3.ZERO, minf(1, dt * 10)); ben.adim(dt, hiz)
 func _aractan(p: Vector3, a: Node3D, r: float) -> Vector3:
 	var l: Vector3 = a.to_local(p); var en: float = a.en / 2 + r; var by: float = a.boy / 2 + r; if absf(l.x) > en or absf(l.z) > by or l.y > 1.6: return p
 	if en - absf(l.x) < by - absf(l.z): l.x = signf(l.x) * en
@@ -171,6 +171,7 @@ func _sur(dt: float, gx: float, i: float, b: float, geri: float, ef: bool) -> vo
 	p.x = clampf(p.x, 2, 1015); p.z = clampf(p.z, -195 if p.x > 60 and p.x < 955 else 2, 958); if Dogal.kum(p.z) < .02: p.x = minf(p.x, 974)
 	p.y = lerpf(a.position.y, maxf(zemin(p.x, p.z), -1.6), minf(1, dt * 9)); a.position = p; yer = p; a.gorsel(dt)
 	ben.visible = a.iki
+	ben.kok.rotation.x = 0.
 	if a.iki: ben.global_transform = a.govde.global_transform * Transform3D(Basis(), Tasit.OTUR[a.tip]); ben.kok.rotation.z = 0; ben.oyna("motor", false, 1., .15); ben.adim(dt, 0)
 func _yaya_carp(e: Dictionary, a: Tasit, p: Vector3) -> void:
 	if e.ol > 0 or e.mod == "yer": return

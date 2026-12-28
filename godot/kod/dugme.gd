@@ -40,7 +40,7 @@ func duzen() -> Dictionary:
 		var h: bool = o.ucak.tur > 0; d.gaz = [k.call(104, 250), 64. * u, "Yüksel" if h else "Gaz +", ""]; d.fren = [k.call(104, 100), 64. * u, "Alçal" if h else "Gaz −", ""]; d.kamera = [k.call(262, 90), 40. * u, "Kamera", ""]
 		if o.ucak.yerde: d.bin = [k.call(250, 210), 46. * u, "İn", ""]
 	else:
-		d.kos = [k.call(100, 104), 66. * u, "KOŞ", ""]; d.zipla = [k.call(256, 92), 56. * u, "Zıpla", ""]
+		d.kos = [k.call(100, 104), 66. * u, "KOŞ" if not o.suda else "HIZLI", ""]; d.zipla = [k.call(256, 92), 56. * u, "Zıpla", ""]
 		if o.yakin_arac(): d.bin = [k.call(104, 262), 54. * u, "Bin", ""]
 		if o.tepki.hedef: d.vur = [k.call(232, 218), 46. * u, "Vur", ""]; d.selam = [k.call(384, 120), 46. * u, "Selam", ""]; d.konus = [k.call(364, 230), 46. * u, "Konuş", ""]; d.laf = [k.call(262, 330), 46. * u, "Laf at", ""]
 	if o.gorev.isi() != "": d.isbas = [Vector2(s.x / 2, 96 * u), 40. * u, "İşe başla", "hap"]
