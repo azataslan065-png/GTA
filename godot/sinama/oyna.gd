@@ -62,6 +62,8 @@ func dokunma() -> void:
 	var gv = o.gorev; var gt = o.U.filter(func(q): return q is Tekne)[0]; gv.ad = "sahilguvenlik"; gv.arac = gt; gv.L = [{p = Vector2(1150, 420), ne = "al", y = "Yüzücüyü tekneye al"}]; gv.i = 0; gv.top = 0; gv.ayri = 0.; gv._adim(); var yk := 0.
 	for i in 90: await get_tree().process_frame; yk = maxf(yk, absf(gv.yolcu.position.y - (Gorev.YUZER_Y + Tekne.dalga(gv.yolcu.position.x, gv.yolcu.position.z))))
 	b("denetim2: yüzücü dalgayla yüzeyde kalır", gv.yolcu.visible and yk < .02, snappedf(yk, .001)); gv.seri = 0; gv.bitir("")
+	o.yer = Vector3(448, 0, 448); await bas([], 1.); var kd: float = o.ben._kol; await bas(["ileri"], 1.); b("denetim2: dururken kollar iner, yürürken serbest", kd > .8 and o.ben._kol < .1, [snappedf(kd, .01), snappedf(o.ben._kol, .01)])
+	b("denetim2: telefonda kenar yumuşatma açık", ProjectSettings.get_setting("rendering/anti_aliasing/quality/msaa_3d.mobile", 0) >= 1)
 	for e2 in o.H: e2.ol = .01
 	o.can = 100; o.aranma = 0
 func isler() -> void:

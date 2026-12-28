@@ -3,7 +3,7 @@ class_name Kisi extends Node3D
 static var _kit := {}; static var _olc: Dictionary
 const HIZ := [1.25, 4.6, 7.2] # yürüme, koşu, depar karışım noktaları (m/sn)
 var k := 0; var cins := "e"; var kok: Node3D; var S: Skeleton3D; var ag: MeshInstance3D; var T := AnimationTree.new(); var bas := -1; var boy := 1.
-var _yuva := 0; var klip := ""; var _kal := 0.; var _tek := false; var _yur: AnimationNodeBlendSpace1D; var _K: Array[AnimationNodeAnimation] = []; var _J := AnimationNodeAnimation.new(); var bakis := 0.; var _bk := 0.; var faz := 0.
+var _yuva := 0; var klip := ""; var _kal := 0.; var _tek := false; var _yur: AnimationNodeBlendSpace1D; var _K: Array[AnimationNodeAnimation] = []; var _J := AnimationNodeAnimation.new(); var bakis := 0.; var _bk := 0.; var faz := 0.; var _kol := 0.; const KOL := .17 # dururken kolları gövdeye yaklaştırma açısı (rad)
 static func yap(k_: int) -> Kisi:
 	var a := Kisi.new(); a.k = k_; a.cins = "e" if k_ % 2 == 0 else "k"
 	if _olc.is_empty(): _olc = JSON.parse_string(FileAccess.get_file_as_string("res://insan/olcu.json"))
@@ -52,6 +52,12 @@ func adim(dt: float, v: float) -> void:
 		_kal -= dt
 		if _kal <= 0: birak(.28)
 	T.advance(dt); _bk = lerpf(_bk, bakis, minf(1, dt * 6))
+	var dk := (1. - smoothstep(.05, .75, v)) if klip == "" and not T.get("parameters/os/active") else 0.; _kol = lerpf(_kol, dk, minf(1, dt * 5))
+	if _kol > .01: # dururken kollar gövdeye iner (bekleme klibinde kollar yana açık duruyordu)
+		for e in [["upperarm_l", 1.], ["upperarm_r", -1.]]:
+			var i := S.find_bone(e[0])
+			if i < 0: continue
+			var g := S.get_bone_global_pose(S.get_bone_parent(i)).basis.get_rotation_quaternion(); S.set_bone_pose_rotation(i, g.inverse() * Quaternion(Vector3.FORWARD, KOL * e[1] * _kol) * g * S.get_bone_pose_rotation(i))
 	if absf(_bk) > .01: # başı çevir (dünya dikey ekseni çevresinde)
 		for e in [["neck_01", .4], ["head", .6]]:
 			var i := S.find_bone(e[0]); var g := S.get_bone_global_pose(S.get_bone_parent(i)).basis.get_rotation_quaternion(); S.set_bone_pose_rotation(i, g.inverse() * Quaternion(Vector3.UP, _bk * e[1]) * g * S.get_bone_pose_rotation(i))
