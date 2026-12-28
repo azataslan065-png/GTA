@@ -24,8 +24,6 @@ func _dugme(t: String, f: Callable, ana_ := false) -> void:
 		var s := StyleBoxFlat.new(); s.bg_color = e[1]; s.set_corner_radius_all(8); if e[0] != "focus": s.border_color = EMA; s.set_border_width_all(2)
 		b.add_theme_stylebox_override(e[0], s); if e[0] != "focus": b.add_theme_color_override("font_color" if e[0] == "normal" else "font_%s_color" % e[0], e[2])
 	dug.add_child(b)
-func _input(e: InputEvent) -> void:
-	if asama == 0 and sure > .6 and (e is InputEventScreenTouch or e is InputEventMouseButton or e is InputEventKey or e is InputEventJoypadButton) and e.is_pressed(): _kapak(); get_viewport().set_input_as_handled()
 func _kapak() -> void:
 	if asama: return
 	asama = 1; vid.stop(); var z: ColorRect = kok.get_node("Mavi"); var t := create_tween(); t.tween_property(z, "modulate:a", 0., .45); t.tween_callback(z.queue_free); cub.visible = true; yz.visible = true

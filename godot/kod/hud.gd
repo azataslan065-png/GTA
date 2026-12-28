@@ -1,11 +1,10 @@
 class_name Hud extends CanvasLayer
 ## Arayüz: emaye sokak levhası, gösterge, harita, dokunmatik düğmeler, ana menü ve ayarlar
 const LAC := Color("0e2a47"); const EMA := Color("f3efe4"); const SARI := Color("f2b632"); const KIR := Color("d23b34"); const DEN := Color("1f8a8c")
-var o; var cubuk := Vector2.ZERO; var gaz := 0.; var fren := 0.; var sars := 0.; var _al := {}; var kok := Control.new(); var ciz := Control.new(); var menu := Control.new(); var ileti := ""; var ilt := 0.; var F5: Font; var F7: Font; var parmak := {}; var dokun := false; var fps := true; var har := Harita.new(); var hm := Vector2(-999, -999)
-func al(k: String) -> bool: var v: bool = _al.get(k, false); _al[k] = false; return v
+var o; var dok := Dugme.new(); var sars := 0.; var kok := Control.new(); var ciz := Control.new(); var menu := Control.new(); var ileti := ""; var ilt := 0.; var F5: Font; var F7: Font; var dokun := false; var fps := true; var har := Harita.new(); var hm := Vector2(-999, -999)
 func yaz(t: String) -> void: ileti = t; ilt = 3.5
 func _ready() -> void:
-	F5 = _yazi(500); F7 = _yazi(700); dokun = DisplayServer.is_touchscreen_available(); kok.set_anchors_preset(Control.PRESET_FULL_RECT); kok.mouse_filter = Control.MOUSE_FILTER_IGNORE; add_child(kok); ciz.set_anchors_preset(Control.PRESET_FULL_RECT); ciz.mouse_filter = Control.MOUSE_FILTER_IGNORE; kok.add_child(ciz); ciz.draw.connect(_ciz); har.o = o; har.hud = self; kok.add_child(har); _menu()
+	F5 = _yazi(500); F7 = _yazi(700); dokun = DisplayServer.is_touchscreen_available(); kok.set_anchors_preset(Control.PRESET_FULL_RECT); kok.mouse_filter = Control.MOUSE_FILTER_IGNORE; add_child(kok); ciz.set_anchors_preset(Control.PRESET_FULL_RECT); ciz.mouse_filter = Control.MOUSE_FILTER_IGNORE; kok.add_child(ciz); ciz.draw.connect(_ciz); har.o = o; har.hud = self; dok.o = o; dok.hud = self; kok.add_child(dok); kok.add_child(har); _menu()
 func _yazi(k: int) -> Font:
 	var f: FontFile = load("res://yazi/barlow-condensed-latin-%d-normal.woff2" % k); f.fallbacks = [load("res://yazi/barlow-condensed-latin-ext-%d-normal.woff2" % k)]; return f
 func _process(dt: float) -> void:
@@ -13,34 +12,17 @@ func _process(dt: float) -> void:
 	if o.basla and not menu.visible and Input.is_action_just_pressed("harita"):
 		if har.visible: har.visible = false
 		else: har.ac()
-	if o.basla and Input.is_action_just_pressed("menu"):
+	if o.basla and (Input.is_action_just_pressed("menu") or dok.al("menu")):
 		if har.visible: har.visible = false
 		else: menu.visible = not menu.visible; Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-func _dugme() -> Dictionary:
-	var s := ciz.size; var b := {bin = [s - Vector2(84, 196), 44., "İn" if o.arac or o.ucak else "Bin"], gaz = [s - Vector2(84, 84), 56., "Yüksel" if o.ucak and o.ucak.tur else ("Gaz" if o.arac or o.ucak else "Koş")], fren = [s - Vector2(204, 76), 46., "Alçal" if o.ucak and o.ucak.tur else ("Fren" if o.arac or o.ucak else "Zıpla")]}
-	b.menu = [Vector2(50, 50), 28., "≡"]; return b
 func _input(e: InputEvent) -> void:
 	if not o.basla or menu.visible or har.visible: return
-	if (e is InputEventScreenTouch or e is InputEventMouseButton) and e.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and e.position.distance_to(hm) < 92: har.ac(); get_viewport().set_input_as_handled(); return
-	if e is InputEventScreenTouch:
-		var p: Vector2 = e.position
-		if e.pressed:
-			for k in _dugme(): if p.distance_to(_dugme()[k][0]) < _dugme()[k][1] + 10:
-				parmak[e.index] = k; if k == "bin": _al.bin = true
-				elif k == "menu": menu.visible = true
-				elif k == "gaz": gaz = 1.
-				else: fren = 1.
-				return
-			parmak[e.index] = ["sol", p, p] if p.x < ciz.size.x * .42 else ["bak", p, p]
-		else:
-			var k = parmak.get(e.index); if k is String: if k == "gaz": gaz = 0. 
-			if k is String and k == "fren": fren = 0.
-			if k is Array and k[0] == "sol": cubuk = Vector2.ZERO
-			parmak.erase(e.index)
-	elif e is InputEventScreenDrag:
-		var k = parmak.get(e.index)
-		if k is Array: k[2] = e.position; if k[0] == "sol": var v: Vector2 = (k[2] - k[1]).limit_length(62) / 62; cubuk = Vector2(v.x, -v.y)
-		if k is Array and k[0] == "bak": o.dondur(e.relative * .005)
+	if (e is InputEventScreenTouch or e is InputEventMouseButton) and e.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and e.position.distance_to(hm) < 92: har.ac(); get_viewport().set_input_as_handled()
+func _balon(p3: Vector3, t: String, sol: float) -> void:
+	if t == "" or sol <= 0 or o.kam.is_position_behind(p3): return
+	var m: float = o.kam.position.distance_to(p3); if m > 24: return
+	var p: Vector2 = o.kam.unproject_position(p3); var b := int(clampf(30 - m * .7, 17, 26)); var g := F7.get_string_size(t, 0, -1, b); var r := Rect2(p - Vector2(g.x / 2 + 14, g.y + 26), Vector2(g.x + 28, g.y + 12)); var al := minf(1, sol * 3)
+	var st := StyleBoxFlat.new(); st.bg_color = Color(EMA, .94 * al); st.set_corner_radius_all(9); ciz.draw_style_box(st, r); ciz.draw_colored_polygon([Vector2(p.x - 8, r.end.y - 1), Vector2(p.x + 8, r.end.y - 1), Vector2(p.x, r.end.y + 10)], Color(EMA, .94 * al)); ciz.draw_string(F7, r.position + Vector2(14, 6 + g.y * .78), t, 0, -1, b, Color(LAC, al))
 func _t(p: Vector2, t: String, b: int, r: Color, f: Font = F7, hiza := HORIZONTAL_ALIGNMENT_LEFT, w := -1.) -> void: ciz.draw_string_outline(f, p, t, hiza, w, b, 5, Color(0, 0, 0, .45)); ciz.draw_string(f, p, t, hiza, w, b, r)
 func _levha(p: Vector2, ust: String, alt: String) -> void:
 	var w := maxf(F7.get_string_size(ust, 0, -1, 24).x, 90) + 30; var st := StyleBoxFlat.new(); st.bg_color = LAC; st.set_corner_radius_all(5); st.border_color = EMA; st.set_border_width_all(2); st.set_expand_margin_all(0); ciz.draw_style_box(st, Rect2(p, Vector2(w, 40))); ciz.draw_string(F7, p + Vector2(15, 29), ust, 0, -1, 24, EMA); _t(p + Vector2(4, 60), alt, 17, EMA, F5)
@@ -65,15 +47,16 @@ func _ciz() -> void:
 	if ilt > 0: _t(Vector2(s.x / 2 - 300, s.y * .8), ileti, 26, Color(EMA, minf(1, ilt)), F7, HORIZONTAL_ALIGNMENT_CENTER, 600)
 	if OS.has_feature("deneme"): _t(Vector2(s.x / 2 - 80, 18), "TEST SÜRÜMÜ", 16, SARI, F7, HORIZONTAL_ALIGNMENT_CENTER, 160)
 	if fps: _t(Vector2(96, 30), "%d FPS" % Engine.get_frames_per_second(), 15, EMA, F5)
-	if dokun:
-		var b := _dugme(); for q in b: ciz.draw_circle(b[q][0], b[q][1], Color(LAC, .55)); ciz.draw_arc(b[q][0], b[q][1], 0, TAU, 40, Color(EMA, .7), 2); ciz.draw_string(F7, b[q][0] + Vector2(-50, 8), b[q][2], HORIZONTAL_ALIGNMENT_CENTER, 100, 22, EMA)
-		for q in parmak.values(): if q is Array and q[0] == "sol": ciz.draw_arc(q[1], 62, 0, TAU, 40, Color(EMA, .4), 3); ciz.draw_circle(q[1] + (q[2] - q[1]).limit_length(62), 26, Color(EMA, .55))
+	for e in o.H:
+		if e.st > 0 and e.ol <= 0: _balon(Vector3(e.x, e.y + (1.95 if e.mod != "yer" else .7), e.z), e.soz, e.st)
+	_balon(o.yer + Vector3.UP * 1.95, o.tepki.ben_soz, o.tepki.ben_t)
+	if not dokun and o.tepki.hedef: _t(Vector2(s.x / 2 - 300, s.y - 40), "1 Selam ver    2 Konuş    3 Laf at    E Vur", 22, EMA, F7, HORIZONTAL_ALIGNMENT_CENTER, 600)
 func _menu() -> void:
 	menu.set_anchors_preset(Control.PRESET_FULL_RECT); kok.add_child(menu); var z := TextureRect.new(); var g := GradientTexture2D.new(); g.gradient = Gradient.new(); g.gradient.colors = [Color(LAC, .92), Color(LAC, 0.)]; z.texture = g; z.set_anchors_preset(Control.PRESET_FULL_RECT); z.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; z.mouse_filter = Control.MOUSE_FILTER_IGNORE; z.anchor_right = .62; menu.add_child(z)
 	var k := VBoxContainer.new(); k.position = Vector2(64, 48); k.add_theme_constant_override("separation", 6); menu.add_child(k); k.add_child(_l("YALIKENT", 84, EMA)); var ic := VBoxContainer.new(); ic.add_theme_constant_override("separation", 4)
 	var ay := VBoxContainer.new(); ay.visible = false; ay.position = Vector2(400, 170); ay.add_theme_constant_override("separation", 14); menu.add_child(ay)
 	k.add_child(_b("Devam et", func(): menu.visible = false)); k.add_child(_b("Harita", func(): menu.visible = false; har.ac())); k.add_child(_b("Ayarlar", func(): ay.visible = not ay.visible)); k.add_child(_b("Ana ekran", func(): o._kaydet(); menu.visible = false; o.giris.don() if o.giris else get_tree().quit())); ayp = ay; menu.visible = false
-	ay.add_child(_sec("Görüntü kalitesi", ["Düşük", "Orta", "Yüksek"], 1 if OS.has_feature("mobile") else 2, kalite)); ay.add_child(_sec("Kare hızı göstergesi", ["Kapalı", "Açık"], 1, func(i): fps = i == 1)); ay.add_child(_sec("Kare sınırı", ["30", "60", "Sınırsız"], 1, func(i): Engine.max_fps = [30, 60, 0][i])); ay.add_child(_sec("Ses", ["Kapalı", "Kısık", "Açık"], 2, func(i): AudioServer.set_bus_volume_db(0, [-80., -12., 0.][i]); AudioServer.set_bus_mute(0, i == 0))); kalite(1 if OS.has_feature("mobile") else 2)
+	ay.add_child(_sec("Görüntü kalitesi", ["Düşük", "Orta", "Yüksek"], 1 if OS.has_feature("mobile") else 2, kalite)); ay.add_child(_sec("Kare hızı göstergesi", ["Kapalı", "Açık"], 1, func(i): fps = i == 1)); ay.add_child(_sec("Kare sınırı", ["30", "60", "Sınırsız"], 1, func(i): Engine.max_fps = [30, 60, 0][i])); ay.add_child(_sec("Direksiyon", ["Simit", "Oklar"], 0, func(i): dok.oklu = i == 1)); ay.add_child(_sec("Düğme boyu", ["Küçük", "Normal", "Büyük"], 1, func(i): dok.olcek = [.85, 1., 1.18][i])); ay.add_child(_sec("Ses", ["Kapalı", "Kısık", "Açık"], 2, func(i): AudioServer.set_bus_volume_db(0, [-80., -12., 0.][i]); AudioServer.set_bus_mute(0, i == 0))); kalite(1 if OS.has_feature("mobile") else 2)
 var ayp: Control; var pen: Control
 func ayar_ac() -> void:
 	if pen: ayp.reparent(menu, false); ayp.position = Vector2(400, 170); ayp.visible = false; pen.queue_free(); pen = null; return
