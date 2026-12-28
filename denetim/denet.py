@@ -10,7 +10,7 @@ def hata(e):
     return f"{getattr(e, 'code', '')} {m[:220]}"
 def al(url, veri, bas):
     r = urllib.request.Request(url, data=json.dumps(veri).encode() if veri else None, headers={"Content-Type": "application/json", "User-Agent": "yalikent-denetim/1", **bas})
-    with urllib.request.urlopen(r, timeout=240) as c: return json.load(c)
+    with urllib.request.urlopen(r, timeout=100) as c: return json.load(c)
 G = "https://generativelanguage.googleapis.com/v1beta/"; _ml = []
 def modeller():
     if not _ml:
@@ -25,14 +25,16 @@ def gemini(parcalar):
     for tur in range(2):
         try: ML = modeller()
         except Exception as e: print("model listesi", hata(e)); time.sleep(20); continue
-        for m in ML:
+        for m in list(ML):
             try:
                 c = (al(G + f"models/{m}:generateContent", {"contents": [{"role": "user", "parts": parcalar}]}, {"x-goog-api-key": GEM}).get("candidates") or [{}])[0]
                 y = "".join(p.get("text", "") for p in c.get("content", {}).get("parts", []) if not p.get("thought")).strip()
                 if y and c.get("finishReason") == "STOP": return m, y
                 print(m, "eksik", c.get("finishReason"))
-            except Exception as e: print(m, hata(e))
-        time.sleep(45)
+            except Exception as e:
+                print(m, hata(e))
+                if getattr(e, "code", 0) in (404, 429) and m in _ml and len(_ml) > 1: _ml.remove(m)
+        time.sleep(30)
     return None, None
 _son = [0.]
 def groq(metin):
@@ -118,10 +120,12 @@ def goz():
     except Exception: j = None
     t = "Görüntü denetimi yapılamadı: anahtar yok ya da servis yoğun." if not j else j["genel"] + "\n\n" + "\n".join(f"{i}. **{x['kare']}** ({x['yer']}, önem {x['onem']}): {x['sorun']} → {x['oneri']}" for i, x in enumerate(j["maddeler"], 1))
     bitir({"tur": P["ad"], "kim": "goz", "model": m, "sonuc": j}, f"görüntü denetimi · {P['ad']}\n\n{t}")
-def bitir(son, govde):
-    json.dump(son, open(f"denetim_{son['kim']}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1); print("SONUC", json.dumps(son, ensure_ascii=False)); R = f"repos/{os.environ['REPO']}"; BAS = "Yalıkent denetim grubu"
+def yorum(kim, govde):
+    R = f"repos/{os.environ['REPO']}"; BAS = "Yalıkent denetim grubu"
     gh = lambda *a, veri=None: json.loads(subprocess.run(["gh", "api", *a], input=json.dumps(veri) if veri else None, text=True, check=True, capture_output=True).stdout)
-    L = [x["number"] for x in gh(f"{R}/issues?state=open&per_page=100") if x["title"] == BAS]; no = L[0] if L else gh(f"{R}/issues", "--input", "-", veri={"title": BAS, "body": "Gemini ve Groq'un denetim raporları buraya düşer."})["number"]
-    gh(f"{R}/issues/{no}/comments", "--input", "-", veri={"body": ("🟢 **Groq**" if son["kim"] == "groq" else "🔵 **Gemini**") + " · " + govde[:60000]})
+    L = [x["number"] for x in gh(f"{R}/issues?state=open&per_page=100") if x["title"] == BAS]; no = L[0] if L else gh(f"{R}/issues", "--input", "-", veri={"title": BAS, "body": "Denetim raporları buraya düşer."})["number"]
+    gh(f"{R}/issues/{no}/comments", "--input", "-", veri={"body": ("🟢 **Groq**" if kim == "groq" else "🔵 **Gemini**") + " · " + govde[:60000]})
+def bitir(son, govde):
+    json.dump(son, open(f"denetim_{son['kim']}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1); print("SONUC", json.dumps(son, ensure_ascii=False)); yorum("groq" if son["kim"] == "groq" else "gemini", govde)
 if __name__ == "__main__" and not DENE and not (GRQ if KIM == "groq" else GEM): sys.exit(f"{AD[KIM]} anahtarı bu depoda yok: Settings > Secrets > Actions")
 if __name__ == "__main__": (goz if os.environ.get("IS") == "goz" else kod)()

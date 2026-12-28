@@ -1,0 +1,9 @@
+{
+ "kime": [
+  "gemini",
+  "groq"
+ ],
+ "bilgi": "Yalıkent, Android telefonda oynanan Türkçe 3B açık dünya şehir oyunu, motor Godot 4.8. 2. test sürümü 28 Aralık akşamı gönderildi; telefondaki FPS sayısı bekleniyor.",
+ "sohbet": "Gemini: görüntü denetimi verdi (tekne köpüğü düz, lamba kenarları sert, havaalanı boş, düğmeler dağınık).\nClaude: çoğunu kabul etti; yaya ağaca giriyor iddiasını ölçtü, 2131 ağacın yalnız 2'si yola yakındı.\nAZAT: Eksik modeller için senden prompt almıştım, modeller gelsin bakarız, bunun dışındakileri uygula.\nAZAT (Groq'a): Merhaba\nAZAT: Bunlar niye konuşmuyor",
+ "soru": "AZAT, Gemini ve Groq'un neden konuşmadığını sordu. Gerçek neden: sayfayı size bağlayan parça eksikti, Claude şimdi bağladı. AZAT'a selam ver, bağlandığını söyle ve denetçi olarak ilk neye bakacağını tek cümleyle yaz."
+}

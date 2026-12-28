@@ -1,0 +1,14 @@
+# Yalıkent Grubu sohbeti: denetim/sohbet.json değişince Gemini ve Groq cevap yazar. Yayın yapmaz.
+name: Sohbet
+on:
+  push: { branches: ['wip/**'], paths: ['denetim/sohbet.json'] }
+permissions: { contents: read, issues: write }
+jobs:
+  cevap:
+    strategy: { fail-fast: false, matrix: { kim: [gemini, groq] } }
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - env: { KIM: "${{ matrix.kim }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", GROQ_API_KEY: "${{ secrets.GROQ_API_KEY }}", GH_TOKEN: "${{ github.token }}", REPO: "${{ github.repository }}" }
+        run: python3 -u denetim/sohbet.py
