@@ -12,7 +12,7 @@ export async function sadeAraclar(kok,BOY,resimAl){const b=await(await fetch(kok
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(Q,3));g.setAttribute('aU',new THREE.BufferAttribute(U,2));g.setAttribute('aP',new THREE.BufferAttribute(K,3));const u=g.clone();g.setIndex([...A(Uint16Array,e.i,e.I),...pi]);u.setIndex([...A(Uint16Array,e.z,e.U),...pi]);
   o.push({id:e.ad,yeni:1,boy:e.boy,en:e.en,yuk:e.yuk,renk:BOY,pay:PAY[e.ad],doku:t,p:[{g}],uz:[{g:u}],ry:e.teker[0][1]})}return o}
 // gölgeleyici parçaları: parça 0 gövde, 1 cam, 2 far/stop, 3 teker, 4 plaka
-export const sadeMalzeme=t=>({ad:'sade',u:{aD:{value:t.doku}},vp:'attribute mat4 onM;attribute vec2 aU;attribute vec3 aP;attribute vec3 aS;varying vec2 vU;varying vec3 vL,vBy;varying vec3 vPt;varying vec2 vTk;',
+export const sadeMalzeme=t=>({ad:'sade',u:{aD:{value:t.doku}},vp:'attribute vec2 aU;attribute vec3 aP;attribute vec3 aS;varying vec2 vU;varying vec3 vL,vBy;varying vec3 vPt;varying vec2 vTk;',
  tepe:`vTk=aU;vPt=vec3(aP.x,aS.y,aS.z);vU=aP.x>3.5&&aP.x<4.5?vec2(.5+(mod(aS.y,2.)+aU.x)*.25,.75+(floor(aS.y*.5)+aU.y)*.0625):aU;if(aP.x>2.5&&aP.x<3.5){float c_=cos(aS.x),s_=sin(aS.x);vec2 q_=transformed.yz-aP.yz;transformed.yz=aP.yz+vec2(c_*q_.x-s_*q_.y,s_*q_.x+c_*q_.y);}vL=transformed;vBy=instanceColor;`,
  fp:'uniform sampler2D aD;varying vec2 vU,vTk;varying vec3 vL,vBy,vPt;',
  puruz:`{vec3 d_=texture2D(aD,vU).rgb;float gy_=min(gece*1.4,1.)*vPt.z;float on_=step(0.,vL.z);
