@@ -123,4 +123,5 @@ def bitir(son, govde):
     gh = lambda *a, veri=None: json.loads(subprocess.run(["gh", "api", *a], input=json.dumps(veri) if veri else None, text=True, check=True, capture_output=True).stdout)
     L = [x["number"] for x in gh(f"{R}/issues?state=open&per_page=100") if x["title"] == BAS]; no = L[0] if L else gh(f"{R}/issues", "--input", "-", veri={"title": BAS, "body": "Gemini ve Groq'un denetim raporları buraya düşer."})["number"]
     gh(f"{R}/issues/{no}/comments", "--input", "-", veri={"body": ("🟢 **Groq**" if son["kim"] == "groq" else "🔵 **Gemini**") + " · " + govde[:60000]})
+if __name__ == "__main__" and not DENE and not (GRQ if KIM == "groq" else GEM): sys.exit(f"{AD[KIM]} anahtarı bu depoda yok: Settings > Secrets > Actions")
 if __name__ == "__main__": (goz if os.environ.get("IS") == "goz" else kod)()
