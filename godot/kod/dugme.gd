@@ -28,12 +28,13 @@ func duzen() -> Dictionary:
 	var d := {menu = [Vector2(50, 50), 30., "≡", ""]}
 	if o.arac:
 		var a: Tasit = o.arac; var ped := a.tip == "bisiklet"
-		d.gaz = [k.call(100, 130), 76. * u, "Pedal" if ped else "GAZ", "pedal"]; d.fren = [k.call(264, 108), 66. * u, "FREN", "pedal"]; d.vites = [k.call(100, 292), 50. * u, "İLERİ" if vites > 0 else "GERİ", ""]; d.elfreni = [k.call(238, 252), 42. * u, "El freni", ""]; d.korna = [k.call(396, 88), 40. * u, "Zil" if ped else "Korna", ""]; d.bin = [k.call(222, 366), 42. * u, "İn", ""]; d.kamera = [k.call(100, 400), 36. * u, "Kamera", ""]
+		d.gaz = [k.call(92, 118), 72. * u, "Pedal" if ped else "GAZ", "pedal"]; d.fren = [k.call(246, 104), 62. * u, "FREN", "pedal"]; d.vites = [k.call(92, 262), 44. * u, "İLERİ" if vites > 0 else "GERİ", ""]
+		d.elfreni = [k.call(196, 246), 32. * u, "El fr.", "ince"]; d.korna = [k.call(276, 246), 32. * u, "Zil" if ped else "Korna", "ince"]; d.bin = [k.call(356, 246), 32. * u, "İn", "ince"]; d.kamera = [Vector2(s.x - 52 * u, 268), 30. * u, "Kam.", "ince"]
 		if oklu: d.sol = [Vector2(112 * u, s.y - 124 * u), 74. * u, "◀", ""]; d.sag = [Vector2(290 * u, s.y - 124 * u), 74. * u, "▶", ""]
 		else: d.simit = [Vector2(186 * u, s.y - 178 * u), 136. * u, "", "simit"]
 	elif o.ucak is Tekne:
-		d.gaz = [k.call(100, 130), 76. * u, "GAZ", "pedal"]; d.fren = [k.call(264, 108), 66. * u, "GERİ", "pedal"]; d.kamera = [k.call(100, 292), 40. * u, "Kamera", ""]; d.korna = [k.call(396, 88), 40. * u, "Düdük", ""]
-		if o.ucak.yerde: d.bin = [k.call(232, 262), 46. * u, "İn", ""]
+		d.gaz = [k.call(92, 118), 72. * u, "GAZ", "pedal"]; d.fren = [k.call(246, 104), 62. * u, "GERİ", "pedal"]; d.kamera = [Vector2(s.x - 52 * u, 268), 30. * u, "Kam.", "ince"]; d.korna = [k.call(276, 246), 32. * u, "Düdük", "ince"]
+		if o.ucak.yerde: d.bin = [k.call(196, 246), 32. * u, "İn", "ince"]
 		if oklu: d.sol = [Vector2(112 * u, s.y - 124 * u), 74. * u, "◀", ""]; d.sag = [Vector2(290 * u, s.y - 124 * u), 74. * u, "▶", ""]
 		else: d.simit = [Vector2(186 * u, s.y - 178 * u), 136. * u, "", "simit"]
 	elif o.ucak:
@@ -42,14 +43,17 @@ func duzen() -> Dictionary:
 	else:
 		d.kos = [k.call(100, 104), 66. * u, "KOŞ" if not o.suda else "HIZLI", ""]; d.zipla = [k.call(256, 92), 56. * u, "Zıpla", ""]
 		if o.yakin_arac(): d.bin = [k.call(104, 262), 54. * u, "Bin", ""]
-		if o.tepki.hedef: d.vur = [k.call(232, 218), 46. * u, "Vur", ""]; d.selam = [k.call(384, 120), 46. * u, "Selam", ""]; d.konus = [k.call(364, 230), 46. * u, "Konuş", ""]; d.laf = [k.call(262, 330), 46. * u, "Laf at", ""]
-	if o.gorev.isi() != "": d.isbas = [Vector2(s.x / 2, 96 * u), 40. * u, "İşe başla", "hap"]
+		if o.tepki.hedef:
+			var n := ["selam", "konus", "laf", "vur"]; var y := ["Selam", "Konuş", "Laf at", "Vur"]
+			for i in 4: d[n[i]] = [Vector2(s.x / 2 + (i - 1.5) * 138 * u, s.y - 46 * u), 27. * u, y[i], "kisa"]
+	if o.gorev.isi() != "": d.isbas = [Vector2(20 + 27 * 3.6 * u, 118), 27. * u, "İşe başla", "hap"]
 	elif o.gorev.ad != "": d.birak = [Vector2(352, 122), 24., "×", ""]
 	if o.gorev.secim: d.kalsin = [Vector2(s.x / 2 - 170 * u, s.y * .62), 44. * u, "Bende kalsın", "hap"]; d.teslim = [Vector2(s.x / 2 + 170 * u, s.y * .62), 44. * u, "Polise ver", "hap"]
 	return d
 func _icinde(p: Vector2, q: Array) -> bool:
 	if q[3] == "pedal": return Rect2(q[0] - Vector2(q[1], q[1] * 1.15) - Vector2(10, 10), Vector2(q[1], q[1] * 1.15) * 2 + Vector2(20, 20)).has_point(p)
 	if q[3] == "hap": return absf(p.x - q[0].x) < q[1] * 3.6 and absf(p.y - q[0].y) < q[1] + 10
+	if q[3] == "kisa": return absf(p.x - q[0].x) < q[1] * 2.5 and absf(p.y - q[0].y) < q[1] + 12
 	return p.distance_to(q[0]) < q[1] + (34. if q[3] == "simit" else 12.)
 func _input(e: InputEvent) -> void:
 	if e is InputEventScreenTouch and not e.pressed: par.erase(e.index); return # bırakma her durumda işlenir
@@ -61,7 +65,7 @@ func _input(e: InputEvent) -> void:
 		for k in d:
 			if _icinde(p, d[k]) and p.distance_to(d[k][0]) / d[k][1] < en: en = p.distance_to(d[k][0]) / d[k][1]; sec = k
 		if sec != "":
-			par[e.index] = {k = sec, a = p, p = p, s0 = simit}; tek[sec] = true
+			par[e.index] = {k = sec, a = p, p = p, s0 = simit}; tek[sec] = 6
 			if sec == "vites": vites = -vites
 			if titre and sec != "simit": Input.vibrate_handheld(12)
 		elif p.x < size.x * .42 and not o.arac and not o.ucak is Tekne: par[e.index] = {k = "cubuk", a = p, p = p}
@@ -81,7 +85,9 @@ func _process(dt: float) -> void:
 	gazv = move_toward(gazv, 1. if bas("gaz") else 0., dt * (4. if bas("gaz") else 8.)); frenv = move_toward(frenv, 1. if bas("fren") else 0., dt * 7)
 	if not bas("simit"): simit = move_toward(simit, 0, dt * 4.5)
 	if o.arac == null: vites = 1
-	if Engine.get_process_frames() % 30 == 0: tek.clear()
+	for k in tek.keys(): # alınmayan basış 6 kare sonra düşer
+		tek[k] -= 1
+		if tek[k] <= 0: tek.erase(k)
 	visible = hud.dokun and hud.ciz.visible; queue_redraw()
 func _yz(p: Vector2, t: String, b: int, r: Color) -> void: draw_string(hud.F7, p + Vector2(-80, b * .35), t, HORIZONTAL_ALIGNMENT_CENTER, 160, b, r)
 func _draw() -> void:
@@ -94,6 +100,9 @@ func _draw() -> void:
 			var st := StyleBoxFlat.new(); st.bg_color = zem; st.set_corner_radius_all(int(r * .26)); st.border_color = DEN if k == "gaz" else KIR; st.set_border_width_all(4); var bo := Vector2(r, r * 1.15) * (.95 if b else 1.); draw_style_box(st, Rect2(m - bo, bo * 2))
 			for i in 4: draw_line(m + Vector2(-r * .55, r * (.15 + i * .22)), m + Vector2(r * .55, r * (.15 + i * .22)), Color(yaz, .35), 5)
 			_yz(m - Vector2(0, r * .35), q[2], int(r * .42), yaz)
+		elif q[3] == "kisa":
+			var st := StyleBoxFlat.new(); st.bg_color = zem; st.set_corner_radius_all(int(r)); st.border_color = KIR if k == "vur" else Color(EMA, .7); st.set_border_width_all(2); draw_style_box(st, Rect2(m - Vector2(r * 2.35, r), Vector2(r * 4.7, r * 2))); _yz(m, q[2], int(r * .95), yaz)
+		elif q[3] == "ince": draw_circle(m, r, Color(zem, zem.a * (.75 if not b else 1.))); draw_arc(m, r, 0, TAU, 40, Color(EMA, .45), 2, true); _yz(m, q[2], int(clampf(r * .62, 17, 30)), yaz)
 		elif q[3] == "hap":
 			var st := StyleBoxFlat.new(); st.bg_color = SARI if not b else EMA; st.set_corner_radius_all(int(r)); st.border_color = EMA; st.set_border_width_all(3); draw_style_box(st, Rect2(m - Vector2(r * 3.6, r), Vector2(r * 7.2, r * 2))); draw_string(hud.F7, m + Vector2(-r * 3.6, r * .32), q[2], HORIZONTAL_ALIGNMENT_CENTER, r * 7.2, int(r * .86), LAC)
 		else:

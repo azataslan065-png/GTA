@@ -17,9 +17,9 @@ func _jest(e: Dictionary, ad: String, sn := 2.) -> void:
 	if e.get("kisi"): e.kisi.jest(ad); e.jt = sn
 func _mod(e: Dictionary, m: String, sn: float) -> void: e.mod = m; e.mt = sn
 func kac(e: Dictionary, sn := 9.) -> void:
-	_mod(e, "kac", sn); e.korku = sn; var a: float = e.x; var c: float = e.z; var d0 := uzak(e); e.u += e.yn * 1.5; o._yaya_yer(e)
+	_mod(e, "kac", sn); e.korku = sn; var a: float = e.x; var c: float = e.z; var d0 := uzak(e); var u0: float = e.u; e.u += e.yn * 1.5; o._yaya_yer(e)
 	if uzak(e) < d0: e.yn = -e.yn
-	e.x = a; e.z = c
+	e.u = u0; e.x = a; e.z = c
 func ilerle(dt: float) -> void:
 	ben_t = maxf(0, ben_t - dt); _bek = maxf(0, _bek - dt); hedef = null
 	if o.arac or o.ucak or o.suda or o.olum > 0: return

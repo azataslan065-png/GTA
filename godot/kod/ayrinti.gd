@@ -38,6 +38,7 @@ func _alan() -> void: # havaalanı
 	k.call(Vector3(20, 6, 12), Vector3(550, 3, -38), Color(.78, .76, .70)); k.call(Vector3(6, 15, 6), Vector3(557, 7.5, -38), Color(.74, .72, .66)); k.call(Vector3(8, .5, 8), Vector3(557, 18.6, -38), Color(.16, .30, .42)); for q in 19: k.call(Vector3(.12, .9, .12), Vector3(105 + q * 45, .45, -100), Color(.9, .7, .1)); k.call(Vector3(.12, .9, .12), Vector3(105 + q * 45, .45, -136), Color(.9, .7, .1))
 	var mm := ShaderMaterial.new(); mm.shader = load("res://golge/esya.gdshader"); mm.set_shader_parameter("tur", 0); mm.set_shader_parameter("pur", .6); _tek(s.commit(), mm, true)
 	var cs := SurfaceTool.new(); var cb := BoxMesh.new(); cb.size = Vector3(7, 2.6, 7); cs.append_from(cb, 0, Transform3D(Basis(), Vector3(557, 17, -38))); cb = BoxMesh.new(); cb.size = Vector3(18, 2, .2); cs.append_from(cb, 0, Transform3D(Basis(), Vector3(549, 3.4, -44.05))); var cm := ShaderMaterial.new(); cm.shader = load("res://golge/esya.gdshader"); cm.set_shader_parameter("tur", 6); _tek(cs.commit(), cm, true)
+	_cit()
 	var l := Label3D.new(); l.text = "YALIKENT HAVAALANI"; l.font = load("res://yazi/barlow-condensed-latin-700-normal.woff2"); l.font_size = 160; l.pixel_size = .012; l.outline_size = 0; l.modulate = Color(.95, .93, .87); l.position = Vector3(470, 7., -27.9); add_child(l)
 func _tek(g: Mesh, m: Material, golge: bool) -> void:
 	var o := MeshInstance3D.new(); o.mesh = g; o.material_override = m; if not golge: o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -47,3 +48,12 @@ func _model(ad: String, p: Vector3, a: float, menzil := 130.) -> void:
 		var o := MeshInstance3D.new(); o.mesh = e[0]; o.transform = Transform3D(Basis(Vector3.UP, a), p) * e[1]
 		if menzil > 0: o.visibility_range_end = menzil
 		add_child(o)
+func _cit() -> void: ## havaalanı tel çiti: yol girişi (x 436–460) açık
+	var N := []; var D := []
+	for q in [[Vector3(50, 0, -9), Vector3(436, 0, -9)], [Vector3(460, 0, -9), Vector3(966, 0, -9)], [Vector3(49, 0, -9), Vector3(49, 0, -198)], [Vector3(49, 0, -198), Vector3(966, 0, -198)]]:
+		var n := int(q[0].distance_to(q[1]) / 3.); var a := atan2(q[1].x - q[0].x, q[1].z - q[0].z) - PI / 2
+		for i in n: var p: Vector3 = q[0].lerp(q[1], (i + .5) / n); N.append([Transform3D(Basis(Vector3.UP, a), p + Vector3.UP * 1.15), Color.WHITE]); D.append([Transform3D(Basis(), q[0].lerp(q[1], float(i) / n) + Vector3.UP * 1.2), Color.WHITE])
+	var g := QuadMesh.new(); g.size = Vector2(3.02, 2.1); var m := ShaderMaterial.new(); m.shader = load("res://golge/cit.gdshader"); var c := CylinderMesh.new(); c.top_radius = .035; c.bottom_radius = .035; c.height = 2.4; c.radial_segments = 6; var mt := StandardMaterial3D.new(); mt.albedo_color = Color(.5, .52, .53); mt.metallic = .4; mt.roughness = .55
+	for e in [[g, N, m, 220.], [c, D, mt, 160.]]:
+		for k in range(0, e[1].size(), 60):
+			var L: Array = e[1].slice(k, k + 60); var o: Vector3 = L[L.size() / 2][0].origin; var x := MultiMeshInstance3D.new(); x.multimesh = Dogal.coklu(e[0], L.map(func(t): return [Transform3D(t[0].basis, t[0].origin - o), t[1]])); x.position = o; x.material_override = e[2]; x.visibility_range_end = e[3] + 90; x.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(x)

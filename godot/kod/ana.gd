@@ -2,7 +2,7 @@ extends Node3D
 ## Yalıkent — oyun akışı: yaya, araç, uçak; çarpışma, kamera, saat, polis, kayıt
 const C := 64.
 var plan: Dictionary; var kam := Camera3D.new(); var gunes := DirectionalLight3D.new(); var cevre := Environment.new(); var trafik: Trafik; var ins: Insanlar; var hud: Hud; var gok: PanoramaSkyMaterial
-var yer := Vector3(904, .145, 420); var hiz := 0.; var bak := 0.; var yaw := PI * .5; var pitch := .12; var dusey := 0.; var arac: Tasit; var ucak: Ucak; var can := 100.; var para := 500; var aranma := 0; var suc := 0.; var saat := 10.5; var ben: Kisi; var H: Array = []; var U: Array[Ucak] = []; var serbest := 0.; var iz := {}; var basla := false; var ks := 0.; var hedef = null; var giris = null; var ses: Ses; var tepki: Tepki; var gorev: Gorev; var suda := false; var olum := 0.; var bak_hedef := 0.; var bak_t := 0.; var jest_t := 0.; var havuz: Array[Kisi] = []; var kamera := 0; var _hava_k := false
+var yer := Vector3(904, .145, 420); var hiz := 0.; var bak := 0.; var yaw := PI * .5; var pitch := .12; var dusey := 0.; var arac: Tasit; var ucak: Ucak; var can := 100.; var para := 500; var aranma := 0; var suc := 0.; var saat := 10.5; var ben: Kisi; var H: Array = []; var U: Array[Ucak] = []; var serbest := 0.; var iz := {}; var basla := false; var ks := 0.; var hedef = null; var giris = null; var ses: Ses; var tepki: Tepki; var gorev: Gorev; var suda := false; var olum := 0.; var bak_hedef := 0.; var bak_t := 0.; var jest_t := 0.; var carp_t := 0.; var halka: MeshInstance3D; var kop_v := 0.; var havuz: Array[Kisi] = []; var kamera := 0; var _hava_k := false
 func _ready() -> void:
 	randomize(); plan = JSON.parse_string(FileAccess.get_file_as_string("res://veri/sehir.json")); _tuslar(); _isik()
 	add_child((load("res://veri/dunya.scn") as PackedScene).instantiate()); ins = Insanlar.new(); add_child(ins)
@@ -81,7 +81,7 @@ func _oyna(dt: float) -> void:
 		ben.visible = false
 	elif arac: _sur(dt, clampf(g.x + dk.yon(), -1, 1), maxf(maxf(gz, g.y), dk.gazv if dk.vites > 0 else 0.), maxf(fr, dk.frenv), maxf(-g.y, dk.gazv if dk.vites < 0 else 0.), Input.is_action_pressed("elfreni") or dk.bas("elfreni"))
 	else: _yuru(dt, (g + dk.cubuk()).limit_length(1), gz > .3 or dk.bas("kos"), Input.is_action_just_pressed("zipla") or dk.al("zipla"))
-	tepki.ilerle(dt); gorev.ilerle(dt); jest_t -= dt
+	_kopuk(dt); tepki.ilerle(dt); gorev.ilerle(dt); jest_t -= dt
 	if Input.is_action_just_pressed("isbas") or dk.al("isbas"): gorev.basla()
 	if dk.al("birak"): gorev.seri = 0; gorev.bitir("İş bırakıldı")
 	if dk.al("kalsin") or (gorev.secim and Input.is_action_just_pressed("selam")): gorev.sec(1)
@@ -95,6 +95,9 @@ func _oyna(dt: float) -> void:
 	if Engine.get_process_frames() % 900 == 0: _kaydet()
 func _ol() -> void:
 	if arac: _in()
+	if ucak: # teknede ya da uçakta bayılınca araçtan ayrılır
+		if ucak is Tekne: ucak.v = 0.
+		ucak = null
 	olum = 4.2; ben.visible = true; ben.oyna("dus_geri", false, 1.3, .12); hud.yaz("Bayıldın, hastaneye götürülüyorsun")
 func _diril() -> void:
 	can = 100; aranma = 0; trafik.polis(0); para = maxi(0, para - 150); ben.birak(.01)
@@ -110,6 +113,11 @@ func yakin_arac() -> bool:
 	for u in U:
 		if _uzakta(u) < (5. if u is Tekne else 3.): return true
 	return false
+func _kopuk(dt: float) -> void: ## yüzücünün çevresinde dalgayla oynayan köpük halkası
+	if halka == null:
+		halka = MeshInstance3D.new(); var g := PlaneMesh.new(); g.size = Vector2(3.4, 3.4); g.subdivide_depth = 5; g.subdivide_width = 5; halka.mesh = g; var m := ShaderMaterial.new(); m.shader = load("res://golge/kopuk.gdshader"); halka.material_override = m; halka.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(halka)
+	halka.visible = suda and not ucak and not arac
+	if halka.visible: halka.position = Vector3(yer.x, -1.1, yer.z); halka.rotation.y = bak; kop_v = lerpf(kop_v, clampf(hiz / 1.2, 0, 1), minf(1, dt * 3)); halka.material_override.set_shader_parameter("v", kop_v)
 func _uzakta(u: Ucak) -> float: ## gövdeye yatay uzaklık
 	if not u is Tekne: return u.position.distance_to(yer) - u.boy * .5
 	var l: Vector3 = Vector3(yer.x - u.position.x, 0, yer.z - u.position.z).rotated(Vector3.UP, -u.yon); return Vector2(maxf(0, absf(l.x) - u.en / 2), maxf(0, absf(l.z) - u.boy / 2)).length()
@@ -150,7 +158,7 @@ func _aractan(p: Vector3, a: Node3D, r: float) -> Vector3:
 	if en - absf(l.x) < by - absf(l.z): l.x = signf(l.x) * en
 	else: l.z = signf(l.z) * by
 	var q: Vector3 = a.to_global(l); q.y = p.y
-	if absf(a.v) > 4: can -= absf(a.v) * 1.4; hud.yaz("Araç çarptı")
+	if absf(a.v) > 4 and ks > carp_t: carp_t = ks + .9; darbe(minf(absf(a.v) * 1.8, 60.)); hud.yaz("Araç çarptı")
 	return q
 func _sur(dt: float, gx: float, i: float, b: float, geri: float, ef: bool) -> void:
 	var a := arac; var on := a.v; var hs := clampf(a.hp / 100, .35, 1)

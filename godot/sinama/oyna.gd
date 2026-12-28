@@ -50,6 +50,10 @@ func dokunma() -> void:
 			b("tepki: %s insana %s" % [huy, x], hd and soz != "" and mod.size() > 1, [soz, mod.keys()])
 	o.yer = Vector3(977, .3, 655); o.yaw = PI / 2; await bas(["ileri"], 6.); b("iskelede yürünür", o.yer.x > 985 and absf(o.yer.y - .38) < .05, o.yer); o.yer = Vector3(1000, -2, 657.2); await bas([], 1.); await tut(["zipla"], .1); b("sudan iskeleye çıkılır", o.yer.y > .3, o.yer); o.yer = Vector3(977.5, -2, 600); await bas([], .8); await tut(["zipla"], .1); b("sudan rıhtıma çıkılır", o.yer.y > .1, o.yer)
 	o.yer = Vector3(1070, -2, 300); o.yaw = PI / 2; await bas(["ileri"], 1.5); b("denizde yüzer", o.suda and o.ben.klip == "yuz_kulac", [o.ben.klip, o.yer.y]); await bas([], 2.); b("suda bekler", o.ben.klip == "su_dur"); o.yer = Vector3(448, 0, 448); await bas([], 1.); b("karada yürüyüşe döner", o.ben.klip == "" and not o.suda, o.ben.klip)
+	# Gemini tur 1: araç çarpması bir kez sayılır; teknede bayılan araçtan ayrılır; kaçan ışınlanmaz
+	var ca := Tasit.yap("sedan"); o.trafik.add_child(ca); o.trafik.park.append(ca); o.yer = Vector3(448, 0, 60); o.can = 100; ca.position = o.yer - Vector3(0, 0, ca.boy / 2 + .1); ca.v = 8.; await bas([], .3); b("denetim: çarpma bir kez hasar verir", o.can > 70 and o.can < 100, o.can); o.trafik.park.erase(ca); ca.queue_free()
+	var kh: Dictionary = o.H[0]; kh.ol = 0.; o._yaya_koy(kh); o._yaya_yer(kh); var k0 := Vector2(kh.x, kh.z); o.tepki.kac(kh, 3.); o._yaya_yer(kh); b("denetim: kaçan yerinden sıçramaz", k0.distance_to(Vector2(kh.x, kh.z)) < .05, k0.distance_to(Vector2(kh.x, kh.z))); kh.ol = 99.
+	o.ucak = o.U.filter(func(q): return q is Tekne)[0]; o.can = 0; await bas([], .2); b("denetim: teknede bayılınca iner", o.ucak == null); o.olum = .01; await bas([], .3); b("denetim: hastanede uyanır", o.can > 90 and o.olum <= 0, o.can); o.yer = Vector3(448, 0, 448)
 	for e2 in o.H: e2.ol = .01
 	o.can = 100; o.aranma = 0
 func isler() -> void:

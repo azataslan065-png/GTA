@@ -99,6 +99,6 @@ func _direk() -> void:
 		K[c].append(e)
 	for c in K:
 		var mer := Vector3((c.x + .5) * 128, 0, (c.y + .5) * 128); var o := MultiMeshInstance3D.new(); o.multimesh = coklu(g, K[c].map(func(e): return [Transform3D(e[0].basis, e[0].origin - mer), e[1]])); o.position = mer; o.visibility_range_end = 420; add_child(o)
-		var q := PlaneMesh.new(); q.size = Vector2(17, 17); var f := PlaneMesh.new(); f.size = Vector2(.24, .6)
+		var q := PlaneMesh.new(); q.size = Vector2(40, 40); var f := PlaneMesh.new(); f.size = Vector2(.24, .6)
 		for w in [[q, 0, .06, 330.], [f, 2, 8.46, 420.]]:
 			var hm := ShaderMaterial.new(); hm.shader = load("res://golge/huzme.gdshader"); hm.set_shader_parameter("tur", w[1]); var z := MultiMeshInstance3D.new(); z.multimesh = coklu(w[0], K[c].map(func(e): return [Transform3D(e[0].basis, e[0].origin - mer + e[0].basis * Vector3(0, w[2], 2)), e[1]])); z.material_override = hm; z.position = mer; z.visibility_range_end = w[3]; z.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(z)
