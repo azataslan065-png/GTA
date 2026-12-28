@@ -15,6 +15,7 @@ void fragment(){
 	vec3 V=normalize(dunya-CAMERA_POSITION_WORLD);
 	vec3 Vt=vec3(dot(V,T),V.y,-abs(dot(V,yuzN)));
 	Cep K=cephe(UV,olcu,ozl.x,ozl.y,duvar,Vt,ozl.zw,gece);
-	ALBEDO=max(K.c,vec3(0.));ROUGHNESS=clamp(K.r,.04,1.);METALLIC=0.;SPECULAR=mix(.35,.6,K.cam);AO=K.ao;AO_LIGHT_AFFECT=.4;EMISSION=K.e;
+	bool bz=any(isnan(K.c))||any(isnan(K.e))||isnan(K.r)||any(isnan(K.n));if(bz){K.c=duvar;K.e=vec3(0.);K.r=.9;K.n=vec3(0.,0.,1.);K.cam=0.;K.ao=1.;}
+	ALBEDO=max(K.c,vec3(0.));ROUGHNESS=clamp(K.r,.04,1.);METALLIC=0.;SPECULAR=mix(.35,.6,K.cam);AO=K.ao;AO_LIGHT_AFFECT=.4;EMISSION=clamp(K.e,vec3(0.),vec3(8.));
 	vec3 n=normalize(T*K.n.x+vec3(0.,1.,0.)*K.n.y+yuzN*max(K.n.z,.05));NORMAL=normalize((VIEW_MATRIX*vec4(n,0.)).xyz);
 }

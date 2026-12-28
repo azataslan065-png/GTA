@@ -9,11 +9,6 @@
 12000,
 1024
 ],
-"oyuncakucak": [
-"Oyuncak uçak",
-5000,
-512
-],
 "roketucak": [
 "Roket uçak",
 9000,
@@ -39,40 +34,10 @@
 9000,
 1024
 ],
-"uydu": [
-"Uydu",
-7000,
-512
-],
 "ordek": [
 "Yeşilbaş ördek",
 3000,
 512
-],
-"kus": [
-"Kuş",
-3000,
-512
-],
-"kelebek1": [
-"Uçan kelebek",
-1500,
-512
-],
-"kelebek2": [
-"Kral kelebeği",
-1500,
-512
-],
-"ari": [
-"Bal arısı",
-2500,
-512
-],
-"ejderha": [
-"Kanatlı ejderha",
-16000,
-1024
 ],
 "beyazkartal": [
 "Beyaz kartal",
@@ -93,16 +58,6 @@
 "Uçan kartal",
 42000,
 512
-],
-"anka": [
-"Anka kuşu",
-9000,
-1024
-],
-"kizilanka": [
-"Kızıl anka",
-9000,
-1024
 ],
 "otobus": [
 "Yeşil şehir otobüsü",
@@ -362,11 +317,6 @@
 "kargokutu": [
 "Uzay kargo kutusu",
 1500,
-512
-],
-"tavuk": [
-"Tavuk",
-3000,
 512
 ],
 "cicek": [
