@@ -13,7 +13,10 @@ SIRA: Claude Duet  (devraldı 29.12.2026 01:25; çalışıyor)
 - 8 ve 10 çizgi titremesi, çit moiré: telefonda (mobile işleyici) TAA çalışmıyor, kenar yumuşatma hiç yoktu. `project.godot` `msaa_3d.mobile=1` (2x). FPS'e etkisi telefonda ölçülmeli. Sınama eklendi.
 - Kalan görüntü maddeleri (köpük parçacığı, yüzme halkası, yaprak ışığı, bina yansıması, tabela yazısı, sokak eşyası) aşağıdaki sıradaki adımlara katıldı.
 **Kare çekimi bu ortamda:** `apt-get install mesa-vulkan-drivers`, Godot 4.8 /home/claude/godot. `araclar/cek.sh` lavapipe yolunu kendisi bulur.
-**Sınama:** 130/130.
+**DEVAM 2. adım (bitti):** havaalanı çitine çarpışma (`Ayrinti.cit_kutu()`, ana.gd iz ızgarası); apron eşyaları (`Ayrinti.APRON`, `_apron()`, `apron_kutu()`: bagaj arabası, kargo kutusu, forklift, duba); vitrin/pencere içi gündüz görünür ve camda sahte gök yansıması (`cephe.gdshaderinc` ic ve fr). Konuşurken kol: dururken kol indirme bunu da karşılıyor (jest sırasında kapalı). Yoldaki sürücüsüz motosiklet: oyuncunun bıraktığı araç, hata değil; dokunulmadı.
+**4. test APK'sı (29.12 02:46):** bu ortamda derlendi, YENİ test imzası (CN=Yalikent Test, /home/claude/imza, depoda yok). AZAT eski test uygulamasını silip kurmalı. Derleme düzeni: şablonlar ~/.local/share/godot/export_templates/4.8.stable (yalnız android_*.apk), sahte SDK /home/claude/asdk (build-tools/36.1.0/apksigner -> apt apksigner, platforms/android-36 boş klasör, platform-tools/adb sahte betik), editor_settings android_sdk_path=/home/claude/asdk. Ortam silinince yeniden kurulmalı.
+**Sınama:** 134/134. Nöbetçi rastgele oyun (tohum 7) burada temiz.
+**Sıradaki:** DEVAM 3. adım (garaj, yakıt, tamirci, market; kuşlar ve köpek; iç mekân; yağmur; ayarlar; marka temizliği). Tur 2 görüntüden kalan: tekne sıçrama parçacığı, yüzme dalga halkası, yaprak ışığı, tabela yazı çözünürlüğü, sokak eşyası.
 
 # DEVİR NOTU (önce bunu oku)
 **İstenen iş:** Yalıkent'in büyük güncellemesi (Godot 4.8, `godot/`). AZAT'ın son onayı (29.12, gruptan): "Eksik modeller için prompt almıştım, modeller gelsin bakarız, bunun dışındakileri uygula."
