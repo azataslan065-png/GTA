@@ -31,6 +31,7 @@ Kural: yalnız TEST klasörüne çıkar; köke AZAT onayı olmadan dokunma.
 - [ ] 8. Performans (telefon FPS'i), hareket bulanıklığı, uzman eleştirisi (alt ajan), ikinci tur
 - [ ] 9. Kalıcı imza (YALIKENT_IMZA, GitHub akışı), ortak hesap/yönetici, Uygulama Merkezi
 - [ ] D. Denetim (AZAT 29.12 00:20): Gemini+Groq kör kod denetimi, kare denetimi, tuzak hata. Kuruldu (denetim/, .github/workflows/denetim.yml); rapor "Yalıkent denetim grubu" issue'suna düşer. BEKLEYEN: AZAT GTA deposuna GEMINI_API_KEY ve GROQ_API_KEY ekleyecek; sonra istek.json'daki "ad" değiştirilip push edilir, bulgular tek tek sınanıp düzeltilir
+- [x] N. Nöbetçi (AZAT 29.12 00:33): `.github/workflows/nobetci.yml` + `godot/sinama/nobetci.sh` (oyna.tscn + 3 tohumla `nobet.tscn` rastgele oyun). godot/** her push'ta çalışır, raporu "Yalıkent denetim grubu"na 🛡️ **Nöbetçi** olarak yazar (grup sayfası bu işareti de tanımalı). AZAT'ın bulduğu her hata için önce buraya onu yakalayan sınama eklenir.
 ## Şu an
 2. test APK'sı gönderildi (28.12 21:00). Sınama 120/120. AZAT'tan FPS sayısı bekleniyor. Sıradaki: 6 (garaj, yakıt), 3b (kuşlar), 4b-2 (iç mekân).
 Uyarı: GDScript'te tek satırda `if a: b; if c: d` + `else` yanlış bağlanır; hep alt satıra aç.

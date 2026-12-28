@@ -1,0 +1,26 @@
+# NÖBETÇİ: Godot kodu değişince oyunu gerçekten oynatıp sınar. Yapay zekâ ve anahtar kullanmaz, ücretsizdir. Raporu "Yalıkent denetim grubu" issue'suna yazar. Yayın yapmaz.
+name: Nöbetçi
+on:
+  push: { branches: ['wip/**'], paths: ['godot/**', '.github/workflows/nobetci.yml'] }
+  workflow_dispatch:
+permissions: { contents: read, issues: write }
+concurrency: { group: nobetci, cancel-in-progress: true }
+jobs:
+  nobet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Godot
+        run: |
+          cd "$RUNNER_TEMP"; curl -sSL -o g.zip "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip"; unzip -q g.zip && mv Godot_v4.8-stable_linux.x86_64 godot && chmod +x godot
+          "$RUNNER_TEMP/godot" --headless --import --path "$GITHUB_WORKSPACE/godot" > /dev/null 2>&1 || true
+      - name: Sına
+        run: GODOT="$RUNNER_TEMP/godot" RAPOR="$RUNNER_TEMP/rapor.txt" bash godot/sinama/nobetci.sh
+      - name: Gruba yaz
+        if: always() && !cancelled()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          [ -s "$RUNNER_TEMP/rapor.txt" ] || echo "SONUÇ: Çalışamadım, sınama başlamadan durdu." > "$RUNNER_TEMP/rapor.txt"
+          (echo "🛡️ **Nöbetçi** · kayıt ${GITHUB_SHA::7}"; echo; cat "$RUNNER_TEMP/rapor.txt") > "$RUNNER_TEMP/g.txt"; cat "$RUNNER_TEMP/g.txt" >> "$GITHUB_STEP_SUMMARY"
+          N=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" -q '[.[]|select(.title=="Yalıkent denetim grubu")][0].number'); gh api "repos/$GITHUB_REPOSITORY/issues/$N/comments" -F body=@"$RUNNER_TEMP/g.txt" > /dev/null
