@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://vfroa6hosp06"
-path="res://.godot/imported/otomat_11.webp-2c769b9015fb766d66edaf86e700bd28.ctex"
+path.s3tc="res://.godot/imported/otomat_11.webp-2c769b9015fb766d66edaf86e700bd28.s3tc.ctex"
+path.etc2="res://.godot/imported/otomat_11.webp-2c769b9015fb766d66edaf86e700bd28.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "9c76d3f9a804497eda9cf4d653bd93f2"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/otomat_11.webp"
-dest_files=["res://.godot/imported/otomat_11.webp-2c769b9015fb766d66edaf86e700bd28.ctex"]
+dest_files=["res://.godot/imported/otomat_11.webp-2c769b9015fb766d66edaf86e700bd28.s3tc.ctex", "res://.godot/imported/otomat_11.webp-2c769b9015fb766d66edaf86e700bd28.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +44,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=512
+detect_3d/compress_to=0

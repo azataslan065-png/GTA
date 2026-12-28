@@ -6,7 +6,7 @@ const N := 15
 const KY := 0.145
 var plan: Dictionary
 
-func _ready() -> void:
+func kur() -> void:
 	plan = JSON.parse_string(FileAccess.get_file_as_string("res://veri/sehir.json"))
 	_yol(); _adalar(); _binalar()
 
@@ -43,8 +43,9 @@ func _adalar() -> void:
 
 func _binalar() -> void:
 	var cep := _mal("res://golge/cephe.gdshader"); var cat := _mal("res://golge/cati.gdshader"); var ada := {}
-	for i in plan.bina.size():
-		var b = plan.bina[i]; var k := Vector2i(int(b.x / HUCRE), int(b.z / HUCRE))
+	var L: Array = plan.bina + JSON.parse_string(FileAccess.get_file_as_string("res://esya/ek.json")).uzak
+	for i in L.size():
+		var b = L[i]; var bol := 256. if b.has("uzak") else HUCRE; var k := Vector2i(floori(b.x / bol) + (1000 if b.has("uzak") else 0), floori(b.z / bol))
 		if not ada.has(k): ada[k] = []
 		ada[k].append([i, b])
 	for k in ada:
@@ -52,12 +53,12 @@ func _binalar() -> void:
 		var t := SurfaceTool.new(); t.begin(Mesh.PRIMITIVE_TRIANGLES)
 		for e in ada[k]: _bina(c, t, e[1], e[0])
 		var g := c.commit(); t.commit(g); g.surface_set_material(0, cep); g.surface_set_material(1, cat)
-		var o := MeshInstance3D.new(); o.mesh = g; add_child(o)
+		var o := MeshInstance3D.new(); o.mesh = g; add_child(o); if k.x > 500: o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 func _bina(c: SurfaceTool, t: SurfaceTool, b: Dictionary, i: int) -> void:
 	var r := RandomNumberGenerator.new(); r.seed = i * 31 + 7
 	var H: float = b.h; var W: float = b.w; var D: float = b.d; var tip: float = b.tip; var kir: bool = b.kirma
-	var to := r.randf(); var pr := 0.0 if kir else (.5 if tip == 1 else .9); var duk := tip == 1 or r.randf() < (.45 if tip == 3 else .6)
+	var to := r.randf(); var pr := 0.0 if kir else (.5 if tip == 1 else .9); var duk := not b.has("uzak") and (tip == 1 or r.randf() < (.45 if tip == 3 else .6))
 	var dr := Color(b.d_[0], b.d_[1], b.d_[2]) if b.has("d_") else Color.WHITE
 	var o := Vector3(b.x, 0, b.z)
 	for y in 4:

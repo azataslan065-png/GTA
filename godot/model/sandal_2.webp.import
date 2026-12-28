@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ba1g0yuwp86ch"
-path="res://.godot/imported/sandal_2.webp-d8ef2255664a84993a469216fe58f87d.ctex"
+path.s3tc="res://.godot/imported/sandal_2.webp-d8ef2255664a84993a469216fe58f87d.s3tc.ctex"
+path.etc2="res://.godot/imported/sandal_2.webp-d8ef2255664a84993a469216fe58f87d.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "2d7c71bde00f083426ce7475a6ccb712"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/sandal_2.webp"
-dest_files=["res://.godot/imported/sandal_2.webp-d8ef2255664a84993a469216fe58f87d.ctex"]
+dest_files=["res://.godot/imported/sandal_2.webp-d8ef2255664a84993a469216fe58f87d.s3tc.ctex", "res://.godot/imported/sandal_2.webp-d8ef2255664a84993a469216fe58f87d.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +44,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=512
+detect_3d/compress_to=0

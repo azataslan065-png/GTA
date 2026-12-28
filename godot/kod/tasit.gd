@@ -8,7 +8,7 @@ const TIP := {
 const IKI := ["motosiklet", "uzunyol", "mopet", "bisiklet"]
 const OTUR := {motosiklet = Vector3(0, -.12, -.22), uzunyol = Vector3(0, -.22, -.3), mopet = Vector3(0, -.2, -.14), bisiklet = Vector3(0, -.03, -.28)}
 const BOYA := [Color(.6, .61, .63), Color(.045, .047, .052), Color(.88, .88, .87), Color(.88, .88, .87), Color(.2, .21, .23), Color(.3, .31, .33), Color(.4, .035, .03), Color(.035, .075, .2), Color(.05, .1, .075), Color(.33, .27, .19), Color(.1, .17, .27), Color(.3, .055, .045)]
-static var _bil: Dictionary; static var _mal := {}; static var _gol: ShaderMaterial
+static var _bil: Dictionary; static var _mal := {}; static var _gol: ShaderMaterial; static var _huz: ShaderMaterial
 var tip := ""; var ad := ""; var acc := 0.; var top := 0.; var tutus := 1.; var kutle := 1.; var iki := false; var boy := 4.; var en := 1.8; var yuk := 1.4
 var v := 0.; var kir := 0.; var hp := 100.; var fren := false; var yat := 0.; var egil := 0.; var surucu := false; var govde: Node3D; var teker: Array[Node3D] = []; var r := .3; var siren: Array[MeshInstance3D] = []; var ai := {}
 static func yap(t: String, renk = null) -> Tasit:
@@ -30,6 +30,9 @@ static func yap(t: String, renk = null) -> Tasit:
 	if _gol == null:
 		_gol = ShaderMaterial.new(); _gol.shader = Shader.new(); _gol.shader.code = "shader_type spatial;render_mode unshaded,blend_mix,depth_draw_never,shadows_disabled,fog_disabled;void fragment(){vec2 q=abs(UV*2.-1.);ALBEDO=vec3(0.);ALPHA=(1.-smoothstep(.55,1.,q.x))*(1.-smoothstep(.72,1.,q.y))*.88;}"
 	var y := MeshInstance3D.new(); var p := PlaneMesh.new(); p.size = Vector2(a.en * (.7 if a.iki else 1.22), a.boy * 1.08); y.mesh = p; y.position.y = .018; y.material_override = _gol; y.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; a.add_child(y)
+	if t != "bisiklet":
+		if _huz == null: _huz = ShaderMaterial.new(); _huz.shader = load("res://golge/huzme.gdshader"); _huz.set_shader_parameter("tur", 1)
+		var h := MeshInstance3D.new(); var q := PlaneMesh.new(); q.size = Vector2(7, 17); h.mesh = q; h.rotation.y = PI; h.position = Vector3(0, .05, a.boy / 2 + 8.2); h.material_override = _huz; h.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; h.name = "Huzme"; a.add_child(h)
 	return a
 func _donat(t: String) -> void:
 	if t == "polis" or t == "ambulans":

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bc17vs5t404be"
-path="res://.godot/imported/papagan_2.webp-87448e4c966e0b24c37deba6780ec687.ctex"
+path.s3tc="res://.godot/imported/papagan_2.webp-87448e4c966e0b24c37deba6780ec687.s3tc.ctex"
+path.etc2="res://.godot/imported/papagan_2.webp-87448e4c966e0b24c37deba6780ec687.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "eaba1fe17cc2ed6e449d07e2bdbac46a"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/papagan_2.webp"
-dest_files=["res://.godot/imported/papagan_2.webp-87448e4c966e0b24c37deba6780ec687.ctex"]
+dest_files=["res://.godot/imported/papagan_2.webp-87448e4c966e0b24c37deba6780ec687.s3tc.ctex", "res://.godot/imported/papagan_2.webp-87448e4c966e0b24c37deba6780ec687.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +44,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=512
+detect_3d/compress_to=0

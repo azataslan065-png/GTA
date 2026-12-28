@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://8gncgjfa2o1h"
-path="res://.godot/imported/ot1_yaprak.webp-7002ad3724fde2da31351b39a4daa8f5.ctex"
+path.s3tc="res://.godot/imported/ot1_yaprak.webp-7002ad3724fde2da31351b39a4daa8f5.s3tc.ctex"
+path.etc2="res://.godot/imported/ot1_yaprak.webp-7002ad3724fde2da31351b39a4daa8f5.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b78e8c16be676c17bc3117a93de5153e"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/ot1_yaprak.webp"
-dest_files=["res://.godot/imported/ot1_yaprak.webp-7002ad3724fde2da31351b39a4daa8f5.ctex"]
+dest_files=["res://.godot/imported/ot1_yaprak.webp-7002ad3724fde2da31351b39a4daa8f5.s3tc.ctex", "res://.godot/imported/ot1_yaprak.webp-7002ad3724fde2da31351b39a4daa8f5.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +44,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=512
+detect_3d/compress_to=0

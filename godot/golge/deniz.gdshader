@@ -15,4 +15,4 @@ void fragment(){vec2 p=w.xz;if(p.x<966.)discard;float uz=distance(CAMERA_POSITIO
 	vec3 der=mix(vec3(.006,.045,.052),vec3(.004,.022,.036),smoothstep(2.,14.,d))+vec3(0.,.03,.026)*exp(-d*.12);vec3 r=mix(der,kr_,em);
 	float ky=kum(p.y),xs=p.x-kiyix(p.y),f=xs*.30+t*.85+sin(p.y*.031)*1.4+sin(p.y*.083)*.5,k1=fb(p*.9+vec2(t*.12,0.)),k2=vn(p*5.+t*.3)*.5+vn(p*11.)*.5;float kn=ky*smoothstep(24.,2.,xs)*smoothstep(.72,.98,.5+.5*sin(f)+.15*(k1-.5)),ar=ky*smoothstep(15.,-1.,xs)*smoothstep(0.,.9,.5+.5*sin(f-1.1))*.62,su=smoothstep(.45,0.,d)*.85;
 	float ko=clamp(max(max(kn,ar*smoothstep(.32,.62,k1)),su*smoothstep(.25,.55,k1)),0.,1.);ko*=smoothstep(1.-ko,1.35-ko,k2*.55+k1*.55);
-	ALBEDO=mix(r,vec3(.80),ko*.9);ROUGHNESS=mix(mix(.05,.16,smoothstep(20.,420.,uz)),.75,ko);SPECULAR=.38;NORMAL=normalize((VIEW_MATRIX*vec4(mix(n,vec3(0.,1.,0.),ko*.3),0.)).xyz);}
+	ALBEDO=mix(r,vec3(.56,.60,.61),ko*.82);ROUGHNESS=mix(mix(.05,.16,smoothstep(20.,420.,uz)),.75,ko);SPECULAR=.38;NORMAL=normalize((VIEW_MATRIX*vec4(mix(n,vec3(0.,1.,0.),ko*.3),0.)).xyz);}

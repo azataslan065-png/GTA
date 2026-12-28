@@ -20,7 +20,7 @@ func _ready() -> void:
 	a.rotation.y = -PI / 2; o.yer = a.position + Vector3(1.5, 0, 0); o._bin(); a.position = Vector3(920, 0, 448); a.rotation.y = PI; await bas(["ileri"], 6.); b("binanın içinden geçmez", o.it(a.position, .5).distance_to(a.position) < .3); a.v = 0; o._bin()
 	for u in o.U:
 		o.can = 100; o.yer = u.position + Vector3(2, 0, 0); o._bin(); if o.ucak != u: b(u.ad + " binilir", false); continue
-		u.position = Vector3(1000, o.zemin(1000, 80), 60); u.yon = 0; var y0: float = u.position.y
+		u.position = Vector3(120, 0, -118); u.yon = PI / 2; var y0: float = u.position.y
 		if u.tur == 0: await bas(["gaz"], 9.); await bas(["gaz", "ileri"], 3.)
 		else: await bas(["gaz"], 3.); await bas(["ileri"], 3.)
 		b(u.ad + " havalanır", u.position.y > y0 + 4, u.position.y); var d0: float = u.yon; var q: Vector3 = u.position; await bas(["sag"], 2.); b(u.ad + " sağa döner", sagda(q, u.position + Vector3(sin(u.yon), 0, cos(u.yon)) * 20, d0) > 0); u.position.y = o.zemin(u.position.x, u.position.z); u.yerde = true; u.h = Vector3.ZERO; u.gaz = 0; o._bin()

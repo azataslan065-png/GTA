@@ -1,0 +1,50 @@
+class_name Ayrinti extends Node3D
+## Sokak eşyası, balkon, tabela, kurum yapıları, tepeler ve çevre mahalle (veriler res://esya)
+const AY := {GezBalkon = [0, 170., .8, 0., 0], GezBalkonDemir = [2, 150., .7, .1, 0], GezKlima = [0, 70., .55, 0., 0], GezIsitici = [0, 150., .35, .2, 0], Konteyner = [1, 500., .62, .1, 1], Semsiye = [3, 330., .9, 0., 1], SemsiyeDirek = [0, 150., .4, .4, 0], Sezlong = [0, 170., .8, 0., 0], Baba = [0, 140., .5, .3, 0], IsikDirek = [0, 170., .5, .2, 1], Isik = [5, 230., .3, 0., 0], YapiTas = [0, 0., .86, 0., 1], YapiMetal = [0, 0., .55, .15, 1], YapiCam = [6, 0., .06, 0., 0], KurumTabela = [7, 0., .45, 0., 0], TabelaKasa = [0, 0., .5, .2, 0], GezEsya = [8, 40., .7, .3, 0], GezEsya2 = [8, 40., .7, .3, 0], GezEsya3 = [8, 80., .7, .2, 1], GezEsya4 = [8, 60., .7, .2, 0], GezEsya5 = [8, 60., .7, .2, 0], GezEsya6 = [8, 60., .7, .2, 0], GezEsya7 = [8, 60., .7, .2, 0], GezTente = [3, 170., .9, 0., 1], GezTabela = [4, 190., .45, 0., 0]}
+func kur() -> void:
+	var sh := load("res://golge/esya.gdshader")
+	for e in JSON.parse_string(FileAccess.get_file_as_string("res://esya/liste.json")):
+		var L := Dogal.aglar("res://esya/%s.glb" % e.ad); var g: Mesh = L[0][0]
+		if e.ad == "Tepe": var k := ShaderMaterial.new(); k.shader = load("res://golge/tepe.gdshader"); _tek(g, k, false); continue
+		if not AY.has(e.ad): continue
+		var a: Array = AY[e.ad]; var m := ShaderMaterial.new(); m.shader = sh; m.set_shader_parameter("tur", a[0]); m.set_shader_parameter("pur", a[2]); m.set_shader_parameter("met", a[3])
+		var em := g.surface_get_material(0) as BaseMaterial3D
+		if a[0] == 4: m.set_shader_parameter("t", load("res://doku/tabela.webp"))
+		elif em and em.albedo_texture: m.set_shader_parameter("t", em.albedo_texture)
+		if e.n == 0: _tek(g, m, a[4] == 1); continue
+		var B := FileAccess.get_file_as_bytes("res://esya/%s.bin" % e.ad).to_float32_array()
+		for p in e.p:
+			var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.use_colors = true; mm.use_custom_data = true; mm.mesh = g; mm.instance_count = int(p[3]); mm.buffer = B.slice(int(p[2]) * 20, int(p[2] + p[3]) * 20)
+			var o := MultiMeshInstance3D.new(); o.multimesh = mm; o.material_override = m; o.position = Vector3((p[0] + .5) * 96, 0, (p[1] + .5) * 96); o.visibility_range_end = a[1] + 60; o.visibility_range_end_margin = 10
+			if a[4] == 0: o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			add_child(o)
+	var ek = JSON.parse_string(FileAccess.get_file_as_string("res://esya/ek.json"))
+	for e in ek.pompa: _model("pompa", Vector3(e.x, .2, e.z), e.a)
+	for e in ek.vinc: _model("vinc", Vector3(e.x, .1, e.z), e.a, 0.)
+	for e in ek.bariyer: _model("bariyer", Vector3(e.x, .14, e.z), e.a)
+	for e in ek.forklift: _model("forklift", Vector3(e.x, .14, e.z), e.a)
+	var plan = JSON.parse_string(FileAccess.get_file_as_string("res://veri/sehir.json"))
+	for i in plan.park.size():
+		var p = plan.park[i]
+		for q in 4: var a := q * PI / 2; _model("bank", Vector3(p.x + sin(a) * 6.4, .145, p.z + cos(a) * 6.4), a + PI)
+	for j in range(1, 15, 2): for i in [3, 11]: _model("durak", Vector3(i * 64 + 9.4, .145, j * 64 + 24), -PI / 2)
+	for e in [[KIYI, 700, "yukgemisi", 34., 860., PI], [KIYI, 0, "romorkor", 14., 760., 0.], [KIYI, 0, "sahilguvenlik", 20., 635., .1], [KIYI, 0, "sandal", 16., 675., PI], [KIYI, 0, "yelkenli", 150., 690., 2.3]]: _model(e[2], Vector3(KIYI + e[3], -1.4 if e[2] != "yukgemisi" else -4.2, e[4]), e[5], 0.)
+	_alan(); var z := MeshInstance3D.new(); var pm := PlaneMesh.new(); pm.size = Vector2(7000, 9000); z.mesh = pm; z.position = Vector3(967 - 3500, -.35, 480); var zm := ShaderMaterial.new(); zm.shader = load("res://golge/tepe.gdshader"); z.material_override = zm; z.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(z)
+const KIYI := 976.5
+func _alan() -> void: # havaalanı
+	var o := MeshInstance3D.new(); var g := PlaneMesh.new(); g.size = Vector2(920, 192); o.mesh = g; o.position = Vector3(507, .0, -103.5); var m := ShaderMaterial.new(); m.shader = load("res://golge/pist.gdshader"); m.set_shader_parameter("ar", load("res://doku/asphalt_02_r.webp")); m.set_shader_parameter("cr", load("res://doku/leafy_grass_r.webp")); o.material_override = m; o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(o)
+	var s := SurfaceTool.new(); s.begin(Mesh.PRIMITIVE_TRIANGLES); var k := func(b: Vector3, p: Vector3, c: Color): var x := BoxMesh.new(); x.size = b; var d := x.get_mesh_arrays(); var I: PackedInt32Array = d[Mesh.ARRAY_INDEX]; s.set_color(c); for i in I: s.set_normal(d[Mesh.ARRAY_NORMAL][i]); s.add_vertex(d[Mesh.ARRAY_VERTEX][i] + p)
+	k.call(Vector3(44, 8, .4), Vector3(470, 4, -28.2), Color(.55, .60, .66)); for q in [-1, 1]: k.call(Vector3(.4, 8, 24), Vector3(470 + q * 21.8, 4, -40), Color(.55, .60, .66))
+	k.call(Vector3(45, .6, 25), Vector3(470, 8.3, -40), Color(.16, .30, .42)); for q in 6: k.call(Vector3(.4, 7.6, .5), Vector3(470 - 20 + q * 8, 3.8, -51.8), Color(.8, .8, .78))
+	k.call(Vector3(20, 6, 12), Vector3(550, 3, -38), Color(.78, .76, .70)); k.call(Vector3(6, 15, 6), Vector3(557, 7.5, -38), Color(.74, .72, .66)); k.call(Vector3(8, .5, 8), Vector3(557, 18.6, -38), Color(.16, .30, .42)); for q in 19: k.call(Vector3(.12, .9, .12), Vector3(105 + q * 45, .45, -100), Color(.9, .7, .1)); k.call(Vector3(.12, .9, .12), Vector3(105 + q * 45, .45, -136), Color(.9, .7, .1))
+	var mm := ShaderMaterial.new(); mm.shader = load("res://golge/esya.gdshader"); mm.set_shader_parameter("tur", 0); mm.set_shader_parameter("pur", .6); _tek(s.commit(), mm, true)
+	var cs := SurfaceTool.new(); var cb := BoxMesh.new(); cb.size = Vector3(7, 2.6, 7); cs.append_from(cb, 0, Transform3D(Basis(), Vector3(557, 17, -38))); cb = BoxMesh.new(); cb.size = Vector3(18, 2, .2); cs.append_from(cb, 0, Transform3D(Basis(), Vector3(549, 3.4, -44.05))); var cm := ShaderMaterial.new(); cm.shader = load("res://golge/esya.gdshader"); cm.set_shader_parameter("tur", 6); _tek(cs.commit(), cm, true)
+	var l := Label3D.new(); l.text = "YALIKENT HAVAALANI"; l.font = load("res://yazi/barlow-condensed-latin-700-normal.woff2"); l.font_size = 160; l.pixel_size = .012; l.outline_size = 0; l.modulate = Color(.95, .93, .87); l.position = Vector3(470, 7., -27.9); add_child(l)
+func _tek(g: Mesh, m: Material, golge: bool) -> void:
+	var o := MeshInstance3D.new(); o.mesh = g; o.material_override = m; if not golge: o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(o)
+func _model(ad: String, p: Vector3, a: float, menzil := 130.) -> void:
+	for e in Dogal.aglar("res://model/%s.glb" % ad):
+		var o := MeshInstance3D.new(); o.mesh = e[0]; o.transform = Transform3D(Basis(Vector3.UP, a), p) * e[1]
+		if menzil > 0: o.visibility_range_end = menzil
+		add_child(o)

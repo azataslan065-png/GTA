@@ -45,10 +45,11 @@ func _t(p: Vector2, t: String, b: int, r: Color, f: Font = F7, hiza := HORIZONTA
 func _levha(p: Vector2, ust: String, alt: String) -> void:
 	var w := maxf(F7.get_string_size(ust, 0, -1, 24).x, 90) + 30; var st := StyleBoxFlat.new(); st.bg_color = LAC; st.set_corner_radius_all(5); st.border_color = EMA; st.set_border_width_all(2); st.set_expand_margin_all(0); ciz.draw_style_box(st, Rect2(p, Vector2(w, 40))); ciz.draw_string(F7, p + Vector2(15, 29), ust, 0, -1, 24, EMA); _t(p + Vector2(4, 60), alt, 17, EMA, F5)
 func _ciz() -> void:
-	var s := ciz.size; var y: Vector3 = o.yer; var i := clampi(roundi(y.x / 64), 0, 15); var j := clampi(roundi(y.z / 64), 0, 15); var dx := absf(y.x - i * 64); var dz := absf(y.z - j * 64); var ad: String = o.plan.cadde[i] if dx < dz else o.plan.sokak[j]; if y.x > 975: ad = "Halk Plajı" if y.z < 550 else "Marina"
+	var s := ciz.size; var y: Vector3 = o.yer; var i := clampi(roundi(y.x / 64), 0, 15); var j := clampi(roundi(y.z / 64), 0, 15); var dx := absf(y.x - i * 64); var dz := absf(y.z - j * 64); var ad: String = o.plan.cadde[i] if dx < dz else o.plan.sokak[j]; if y.z < -10: ad = "Havaalanı"
+	if y.x > 975: ad = "Halk Plajı" if y.z < 550 else "Marina"
 	var R := 84.; var m := Vector2(s.x - R - 22, R + 22); hm = m; var wl := maxf(F7.get_string_size(ad, 0, -1, 24).x, 90) + 30; _levha(Vector2(m.x - R - 16 - wl, 24), ad, "%02d:%02d   ·   ₺%s" % [int(o.saat), int(fmod(o.saat, 1) * 60), str(o.para)])
 	ciz.draw_circle(m + Vector2(0, 3), R + 6, Color(0, 0, 0, .3)); ciz.draw_circle(m, R + 5, EMA); var gor := 150. if not o.ucak else 330.; var k := R / gor; var P: PackedVector2Array = []; var UV: PackedVector2Array = []
-	for q in 48: var a := q / 48. * TAU; var v := Vector2(cos(a), sin(a)); P.append(m + v * R); UV.append((Vector2(y.x + 60, y.z + 60) + v * gor) / Vector2(1260, 1080))
+	for q in 48: var a := q / 48. * TAU; var v := Vector2(cos(a), sin(a)); P.append(m + v * R); UV.append((Vector2(y.x + 60, y.z + 220) + v * gor) / Vector2(1260, 1240))
 	ciz.draw_colored_polygon(P, Color.WHITE, UV, har.D)
 	for u in o.plan.kurum: var q: Vector2 = Vector2(u.x - y.x, u.z - y.z) * k; if q.length() < R - 9: var K: Array = Harita.KU[u.ku]; ciz.draw_circle(m + q, 8.5, EMA); ciz.draw_circle(m + q, 7.2, Color(K[1])); ciz.draw_string(F7, m + q + Vector2(-10, 4), K[0], 1, 20, 12, EMA)
 	for u in o.U: if u != o.ucak: var q: Vector2 = (Vector2(u.position.x - y.x, u.position.z - y.z) * k).limit_length(R - 7); ciz.draw_circle(m + q, 5.5, EMA); ciz.draw_circle(m + q, 4, DEN)
@@ -62,6 +63,7 @@ func _ciz() -> void:
 	if o.arac or o.ucak:
 		var v: float = absf(o.arac.v) if o.arac else o.ucak.h.length(); var p := Vector2(s.x - 40, s.y - 40) if not dokun else Vector2(s.x / 2 + 70, s.y - 26); _t(p - Vector2(200, 22), str(int(v * 3.6)), 64, EMA, F7, HORIZONTAL_ALIGNMENT_RIGHT, 140); _t(p - Vector2(54, 22), "km/s", 20, EMA, F5); _t(p - Vector2(300, -2), o.arac.ad if o.arac else "%s · %d m · gaz %%%d" % [o.ucak.ad, int(o.ucak.position.y), int(o.ucak.gaz * 100)], 20, EMA, F5, HORIZONTAL_ALIGNMENT_RIGHT, 300)
 	if ilt > 0: _t(Vector2(s.x / 2 - 300, s.y * .8), ileti, 26, Color(EMA, minf(1, ilt)), F7, HORIZONTAL_ALIGNMENT_CENTER, 600)
+	if OS.has_feature("deneme"): _t(Vector2(s.x / 2 - 80, 18), "TEST SÜRÜMÜ", 16, SARI, F7, HORIZONTAL_ALIGNMENT_CENTER, 160)
 	if fps: _t(Vector2(96, 30), "%d FPS" % Engine.get_frames_per_second(), 15, EMA, F5)
 	if dokun:
 		var b := _dugme(); for q in b: ciz.draw_circle(b[q][0], b[q][1], Color(LAC, .55)); ciz.draw_arc(b[q][0], b[q][1], 0, TAU, 40, Color(EMA, .7), 2); ciz.draw_string(F7, b[q][0] + Vector2(-50, 8), b[q][2], HORIZONTAL_ALIGNMENT_CENTER, 100, 22, EMA)
@@ -70,8 +72,12 @@ func _menu() -> void:
 	menu.set_anchors_preset(Control.PRESET_FULL_RECT); kok.add_child(menu); var z := TextureRect.new(); var g := GradientTexture2D.new(); g.gradient = Gradient.new(); g.gradient.colors = [Color(LAC, .92), Color(LAC, 0.)]; z.texture = g; z.set_anchors_preset(Control.PRESET_FULL_RECT); z.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; z.mouse_filter = Control.MOUSE_FILTER_IGNORE; z.anchor_right = .62; menu.add_child(z)
 	var k := VBoxContainer.new(); k.position = Vector2(64, 48); k.add_theme_constant_override("separation", 6); menu.add_child(k); k.add_child(_l("YALIKENT", 84, EMA)); var ic := VBoxContainer.new(); ic.add_theme_constant_override("separation", 4)
 	var ay := VBoxContainer.new(); ay.visible = false; ay.position = Vector2(400, 170); ay.add_theme_constant_override("separation", 14); menu.add_child(ay)
-	k.add_child(_b("Şehre çık", func(): menu.visible = false; o.basla = true)); k.add_child(_b("Ayarlar", func(): ay.visible = not ay.visible)); k.add_child(_b("Çıkış", func(): o._kaydet(); get_tree().quit()))
-	ay.add_child(_sec("Görüntü kalitesi", ["Düşük", "Orta", "Yüksek"], 1 if OS.has_feature("mobile") else 2, kalite)); ay.add_child(_sec("Kare hızı göstergesi", ["Kapalı", "Açık"], 1, func(i): fps = i == 1)); ay.add_child(_sec("Kare sınırı", ["30", "60", "Sınırsız"], 1, func(i): Engine.max_fps = [30, 60, 0][i])); kalite(1 if OS.has_feature("mobile") else 2)
+	k.add_child(_b("Devam et", func(): menu.visible = false)); k.add_child(_b("Harita", func(): menu.visible = false; har.ac())); k.add_child(_b("Ayarlar", func(): ay.visible = not ay.visible)); k.add_child(_b("Ana ekran", func(): o._kaydet(); menu.visible = false; o.giris.don() if o.giris else get_tree().quit())); ayp = ay; menu.visible = false
+	ay.add_child(_sec("Görüntü kalitesi", ["Düşük", "Orta", "Yüksek"], 1 if OS.has_feature("mobile") else 2, kalite)); ay.add_child(_sec("Kare hızı göstergesi", ["Kapalı", "Açık"], 1, func(i): fps = i == 1)); ay.add_child(_sec("Kare sınırı", ["30", "60", "Sınırsız"], 1, func(i): Engine.max_fps = [30, 60, 0][i])); ay.add_child(_sec("Ses", ["Kapalı", "Kısık", "Açık"], 2, func(i): AudioServer.set_bus_volume_db(0, [-80., -12., 0.][i]); AudioServer.set_bus_mute(0, i == 0))); kalite(1 if OS.has_feature("mobile") else 2)
+var ayp: Control; var pen: Control
+func ayar_ac() -> void:
+	if pen: ayp.reparent(menu, false); ayp.position = Vector2(400, 170); ayp.visible = false; pen.queue_free(); pen = null; return
+	pen = ColorRect.new(); pen.color = Color(LAC, .96); pen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); o.giris.kok.add_child(pen); ayp.reparent(pen, false); ayp.position = Vector2(80, 130); ayp.visible = true; var l := _l("Ayarlar", 48, EMA); l.position = Vector2(80, 40); pen.add_child(l); var b := _b("Kapat", ayar_ac); b.position = Vector2(80, pen.get_viewport_rect().size.y - 90); pen.add_child(b)
 func _l(t: String, b: int, r: Color) -> Label: var l := Label.new(); l.text = t; l.add_theme_font_override("font", F7); l.add_theme_font_size_override("font_size", b); l.add_theme_color_override("font_color", r); return l
 func _b(t: String, f: Callable) -> Button:
 	var b := Button.new(); b.text = t; b.alignment = HORIZONTAL_ALIGNMENT_LEFT; b.custom_minimum_size = Vector2(280, 60); b.add_theme_font_override("font", F7); b.add_theme_font_size_override("font_size", 34); b.pressed.connect(f)

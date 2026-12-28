@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b53blajbj5a08"
-path="res://.godot/imported/pervaneli_10.webp-13f9ee8202fea2cc8fcbe10dd4d0af13.ctex"
+path.s3tc="res://.godot/imported/pervaneli_10.webp-13f9ee8202fea2cc8fcbe10dd4d0af13.s3tc.ctex"
+path.etc2="res://.godot/imported/pervaneli_10.webp-13f9ee8202fea2cc8fcbe10dd4d0af13.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "393db645822e5cb8b28831307d28be7f"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/pervaneli_10.webp"
-dest_files=["res://.godot/imported/pervaneli_10.webp-13f9ee8202fea2cc8fcbe10dd4d0af13.ctex"]
+dest_files=["res://.godot/imported/pervaneli_10.webp-13f9ee8202fea2cc8fcbe10dd4d0af13.s3tc.ctex", "res://.godot/imported/pervaneli_10.webp-13f9ee8202fea2cc8fcbe10dd4d0af13.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +44,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=1024
+detect_3d/compress_to=0

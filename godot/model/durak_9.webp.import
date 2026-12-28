@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dcjxg6ej8x42q"
-path="res://.godot/imported/durak_9.webp-fd2d943ddc9eb53b5df350fb3132e64e.ctex"
+path.s3tc="res://.godot/imported/durak_9.webp-fd2d943ddc9eb53b5df350fb3132e64e.s3tc.ctex"
+path.etc2="res://.godot/imported/durak_9.webp-fd2d943ddc9eb53b5df350fb3132e64e.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6007282304bd52ee58d9235b28240a34"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/durak_9.webp"
-dest_files=["res://.godot/imported/durak_9.webp-fd2d943ddc9eb53b5df350fb3132e64e.ctex"]
+dest_files=["res://.godot/imported/durak_9.webp-fd2d943ddc9eb53b5df350fb3132e64e.s3tc.ctex", "res://.godot/imported/durak_9.webp-fd2d943ddc9eb53b5df350fb3132e64e.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +44,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=512
+detect_3d/compress_to=0

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://kg0imtoejyp3"
-path="res://.godot/imported/kasa_CashRegister_01_glass_metallic-CashRegister_01_glass_roughness.webp-28adc074c0ebb4fbb917bc9685baa540.ctex"
+path.s3tc="res://.godot/imported/kasa_CashRegister_01_glass_metallic-CashRegister_01_glass_roughness.webp-28adc074c0ebb4fbb917bc9685baa540.s3tc.ctex"
+path.etc2="res://.godot/imported/kasa_CashRegister_01_glass_metallic-CashRegister_01_glass_roughness.webp-28adc074c0ebb4fbb917bc9685baa540.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d9ea98acb5819d5252fbc20b9af05912"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/kasa_CashRegister_01_glass_metallic-CashRegister_01_glass_roughness.webp"
-dest_files=["res://.godot/imported/kasa_CashRegister_01_glass_metallic-CashRegister_01_glass_roughness.webp-28adc074c0ebb4fbb917bc9685baa540.ctex"]
+dest_files=["res://.godot/imported/kasa_CashRegister_01_glass_metallic-CashRegister_01_glass_roughness.webp-28adc074c0ebb4fbb917bc9685baa540.s3tc.ctex", "res://.godot/imported/kasa_CashRegister_01_glass_metallic-CashRegister_01_glass_roughness.webp-28adc074c0ebb4fbb917bc9685baa540.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +44,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=512
+detect_3d/compress_to=0

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bgxknlf61u3qa"
-path="res://.godot/imported/yunus_0.webp-594dbaaa28f66460e048df59f8eefd8f.ctex"
+path.s3tc="res://.godot/imported/yunus_0.webp-594dbaaa28f66460e048df59f8eefd8f.s3tc.ctex"
+path.etc2="res://.godot/imported/yunus_0.webp-594dbaaa28f66460e048df59f8eefd8f.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "10d05f4b177a51134f1c6c966e2e800d"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/yunus_0.webp"
-dest_files=["res://.godot/imported/yunus_0.webp-594dbaaa28f66460e048df59f8eefd8f.ctex"]
+dest_files=["res://.godot/imported/yunus_0.webp-594dbaaa28f66460e048df59f8eefd8f.s3tc.ctex", "res://.godot/imported/yunus_0.webp-594dbaaa28f66460e048df59f8eefd8f.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +44,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=512
+detect_3d/compress_to=0

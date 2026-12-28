@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dvep4w87t31lk"
-path="res://.godot/imported/kasaraba_0.webp-d4dc393f87d2824f355dc8465e02fe99.ctex"
+path.s3tc="res://.godot/imported/kasaraba_0.webp-d4dc393f87d2824f355dc8465e02fe99.s3tc.ctex"
+path.etc2="res://.godot/imported/kasaraba_0.webp-d4dc393f87d2824f355dc8465e02fe99.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "c7d47e8152dd0f9225c669cb10cf6004"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/kasaraba_0.webp"
-dest_files=["res://.godot/imported/kasaraba_0.webp-d4dc393f87d2824f355dc8465e02fe99.ctex"]
+dest_files=["res://.godot/imported/kasaraba_0.webp-d4dc393f87d2824f355dc8465e02fe99.s3tc.ctex", "res://.godot/imported/kasaraba_0.webp-d4dc393f87d2824f355dc8465e02fe99.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +44,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=1024
+detect_3d/compress_to=0

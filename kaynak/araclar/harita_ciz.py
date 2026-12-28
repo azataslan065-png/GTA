@@ -1,6 +1,6 @@
 # Oyun haritası: şehir planından çizilir. 2 px/m, sol üst = (-60,-60)
 import json,math,cairocffi as cairo
-P=json.load(open('/home/claude/gta/godot/veri/sehir.json'));K=2;X0=Z0=-60;W,H=1260,1080
+P=json.load(open('/home/claude/gta/godot/veri/sehir.json'));K=2;X0,Z0=-60,-220;W,H=1260,1240
 s=cairo.ImageSurface(cairo.FORMAT_RGB24,W*K,H*K);c=cairo.Context(s);c.scale(K,K);c.translate(-X0,-Z0)
 R=lambda h:[int(h[i:i+2],16)/255 for i in(0,2,4)]
 def d(x,z,w,b,h,r=0):
@@ -13,15 +13,16 @@ def d(x,z,w,b,h,r=0):
     c.fill()
 ss=lambda a,b,x:(lambda t:t*t*(3-2*t))(min(1,max(0,(x-a)/(b-a))))
 kum=lambda z:ss(-50,70,z)*(1-ss(536,554,z));ky=lambda z:976.5+kum(z)*(44+7*math.sin(z*.013+1)+4*math.sin(z*.041))
-d(-60,-60,1300,1100,'dfe3d3')
+d(-60,-220,1300,1260,'dfe3d3')
 for ek,h in((60,'8fc3d6'),(38,'9fcfdd'),(18,'b7dde4'),(0,None)):
     if h is None:continue
-d(970,-60,400,1100,'7fb8cf')
+d(970,-220,400,1260,'7fb8cf')
 for ek,h in((46,'93c6d8'),(24,'a9d5df'),(9,'c6e6e6')):
-    c.move_to(965,-60);[c.line_to(ky(z)+ek*(.35+.65*kum(z)),z) for z in range(-60,1040,4)];c.line_to(965,1040);c.close_path();c.set_source_rgb(*R(h));c.fill()
-c.move_to(967,-60);[c.line_to(ky(z),z) for z in range(-60,1040,3)];c.line_to(967,1040);c.close_path();c.set_source_rgb(*R('f1dfae'));c.fill()
-c.rectangle(967,554,9.5,480);c.set_source_rgb(*R('cfcabb'));c.fill();c.rectangle(967,-60,9.5,90);c.fill();c.rectangle(967,-60,7,620);c.fill()
+    c.move_to(965,-220);[c.line_to(ky(z)+ek*(.35+.65*kum(z)),z) for z in range(-220,1040,4)];c.line_to(965,1040);c.close_path();c.set_source_rgb(*R(h));c.fill()
+c.move_to(967,-220);[c.line_to(ky(z),z) for z in range(-220,1040,3)];c.line_to(967,1040);c.close_path();c.set_source_rgb(*R('f1dfae'));c.fill()
+c.rectangle(967,554,9.5,480);c.set_source_rgb(*R('cfcabb'));c.fill();c.rectangle(967,-220,9.5,250);c.fill();c.rectangle(967,-60,7,620);c.fill()
 for z in(615,655,695,735):d(976,z-1.6,46,3.2,'b08a5b')
+d(47,-199,920,192,'b9d79c');d(250,-72,380,56,'d5d2c8');d(105,-81,800,14,'c2c1bb');d(153,-118,14,52,'c2c1bb');d(843,-118,14,52,'c2c1bb');d(440.5,-20,15,22,'ffffff');d(90,-132,830,28,'8d9096');[d(100+i*40,-118.6,22,1.2,'ffffff') for i in range(20)];d(448,-52,44,24,'5b7690');d(540,-44,20,12,'c9bfad')
 d(-7.5,-7.5,975,975,'ffffff')
 for i in(7,15):d(i*64-7.5,-7.5,15,975,'ffe39a')
 for j in(4,9):d(-7.5,j*64-7.5,975,15,'ffe39a')

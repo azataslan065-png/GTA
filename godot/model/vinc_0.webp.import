@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bpcctqeby750f"
-path="res://.godot/imported/vinc_0.webp-e3ee4e9190a6e69000a72dadc3784b90.ctex"
+path.s3tc="res://.godot/imported/vinc_0.webp-e3ee4e9190a6e69000a72dadc3784b90.s3tc.ctex"
+path.etc2="res://.godot/imported/vinc_0.webp-e3ee4e9190a6e69000a72dadc3784b90.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "cd464b080c0908d064e3cc3a9136bf87"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/vinc_0.webp"
-dest_files=["res://.godot/imported/vinc_0.webp-e3ee4e9190a6e69000a72dadc3784b90.ctex"]
+dest_files=["res://.godot/imported/vinc_0.webp-e3ee4e9190a6e69000a72dadc3784b90.s3tc.ctex", "res://.godot/imported/vinc_0.webp-e3ee4e9190a6e69000a72dadc3784b90.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +44,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=512
+detect_3d/compress_to=0

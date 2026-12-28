@@ -2,14 +2,14 @@ class_name Harita extends Control
 ## Büyük harita: sürükle, yakınlaştır, dokunup hedef koy. Kurumlar, binilebilir araçlar, mahalle ve cadde adları.
 const LAC := Color("0e2a47"); const EMA := Color("f3efe4"); const SARI := Color("f2b632"); const KIR := Color("d23b34"); const DEN := Color("1f8a8c")
 const KU := {hastane = ["H", "c9302c", "Hastane"], karakol = ["P", "1f4fa3", "Polis"], okul = ["O", "c77716", "Okul"], itfaiye = ["İ", "b3261e", "İtfaiye"], benzinlik = ["Y", "0a6f6c", "Benzinlik"], cami = ["C", "3d7a53", "Cami"], market = ["M", "8a3fa0", "Market"], banka = ["₺", "2c6e49", "Banka"], galeri = ["G", "30343b", "Oto galeri"], tamirci = ["T", "a86a12", "Tamirci"], belediye = ["B", "6a4a2c", "Belediye"], helikopter = ["H", "1f8a8c", "Heliport"]}
-const MAH := {"MERKEZ": Vector2(480, 352), "ESKİ YALI": Vector2(128, 736), "KUZEY MAH.": Vector2(190, 160), "BAHÇELİEVLER": Vector2(230, 480), "KORDON": Vector2(864, 256), "TERSANE": Vector2(700, 700), "GÜNEY MAH.": Vector2(480, 864), "LİMAN": Vector2(900, 864), "HALK PLAJI": Vector2(1010, 300), "MARİNA": Vector2(1040, 700)}
+const MAH := {"MERKEZ": Vector2(480, 352), "ESKİ YALI": Vector2(128, 736), "KUZEY MAH.": Vector2(190, 160), "BAHÇELİEVLER": Vector2(230, 480), "KORDON": Vector2(864, 256), "TERSANE": Vector2(700, 700), "GÜNEY MAH.": Vector2(480, 864), "LİMAN": Vector2(900, 864), "HALK PLAJI": Vector2(1010, 300), "MARİNA": Vector2(1040, 700), "HAVAALANI": Vector2(505, -160)}
 var o; var hud; var D: Texture2D; var mer := Vector2(480, 480); var olc := 1.; var bas_ := Vector2.ZERO; var sur := false; var P := {}; var suz := true
 func _ready() -> void: D = load("res://doku/harita.webp"); set_anchors_and_offsets_preset(PRESET_FULL_RECT); mouse_filter = MOUSE_FILTER_STOP; visible = false
 func ac() -> void: visible = true; size = get_viewport_rect().size; mer = Vector2(o.yer.x, o.yer.z); olc = maxf(size.y / 620., .9); Input.mouse_mode = Input.MOUSE_MODE_VISIBLE; queue_redraw()
 func ek(d: Vector2) -> Vector2: return size / 2 + (d - mer) * olc
 func dun(e: Vector2) -> Vector2: return mer + (e - size / 2) / olc
 func _yak(k: float, p: Vector2) -> void: var a := dun(p); olc = clampf(olc * k, .5, 5.); mer += a - dun(p); _sinir()
-func _sinir() -> void: mer = mer.clamp(Vector2(0, 0), Vector2(1100, 960)); queue_redraw()
+func _sinir() -> void: mer = mer.clamp(Vector2(0, -160), Vector2(1100, 960)); queue_redraw()
 func _kapat() -> Rect2: return Rect2(size.x - 84, 20, 64, 64)
 func _gui_input(e: InputEvent) -> void:
 	if e is InputEventMouseButton:
@@ -38,7 +38,7 @@ func _process(_d) -> void: if visible: queue_redraw()
 func _y(p: Vector2, t: String, b: int, r: Color, ko := Color(1, 1, 1, .8), f: Font = null) -> void:
 	f = hud.F7 if f == null else f; var w := f.get_string_size(t, 0, -1, b).x; draw_string_outline(f, p - Vector2(w / 2, -b * .35), t, 0, -1, b, 5, ko); draw_string(f, p - Vector2(w / 2, -b * .35), t, 0, -1, b, r)
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, size), Color("7fb8cf")); draw_rect(Rect2(ek(Vector2(-3000, -3000)), Vector2(3967, 7000) * olc), Color("dfe3d3")); draw_texture_rect(D, Rect2(ek(Vector2(-60, -60)), Vector2(1260, 1080) * olc), false)
+	draw_rect(Rect2(Vector2.ZERO, size), Color("7fb8cf")); draw_rect(Rect2(ek(Vector2(-3000, -3000)), Vector2(3967, 7000) * olc), Color("dfe3d3")); draw_texture_rect(D, Rect2(ek(Vector2(-60, -220)), Vector2(1260, 1240) * olc), false)
 	for i in 16:
 		if olc < 1.25 and i % 3: continue
 		var x := ek(Vector2(i * 64, 0)).x; if x > 20 and x < size.x - 20: draw_set_transform(Vector2(x + 5, clampf(ek(Vector2(0, 32)).y, 330, size.y - 40)), -PI / 2); draw_string(hud.F5, Vector2.ZERO, o.plan.cadde[i], 0, -1, 15, Color("6b6a60")); draw_set_transform(Vector2.ZERO)

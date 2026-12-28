@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cfgua4cbj1ly"
-path="res://.godot/imported/bitki_potted_plant_02_leaves_rough.webp-c484ec0c1ce6c2dbfa98fcbbc4c5fcab.ctex"
+path.s3tc="res://.godot/imported/bitki_potted_plant_02_leaves_rough.webp-c484ec0c1ce6c2dbfa98fcbbc4c5fcab.s3tc.ctex"
+path.etc2="res://.godot/imported/bitki_potted_plant_02_leaves_rough.webp-c484ec0c1ce6c2dbfa98fcbbc4c5fcab.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7822b833acc8495e7721386f9a319b9b"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/bitki_potted_plant_02_leaves_rough.webp"
-dest_files=["res://.godot/imported/bitki_potted_plant_02_leaves_rough.webp-c484ec0c1ce6c2dbfa98fcbbc4c5fcab.ctex"]
+dest_files=["res://.godot/imported/bitki_potted_plant_02_leaves_rough.webp-c484ec0c1ce6c2dbfa98fcbbc4c5fcab.s3tc.ctex", "res://.godot/imported/bitki_potted_plant_02_leaves_rough.webp-c484ec0c1ce6c2dbfa98fcbbc4c5fcab.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +44,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=512
+detect_3d/compress_to=0

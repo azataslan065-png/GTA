@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://clybmvf0rw4e1"
-path="res://.godot/imported/ofiskoltuk_1.webp-6848275a0b3e2285585b784adb37232f.ctex"
+path.s3tc="res://.godot/imported/ofiskoltuk_1.webp-6848275a0b3e2285585b784adb37232f.s3tc.ctex"
+path.etc2="res://.godot/imported/ofiskoltuk_1.webp-6848275a0b3e2285585b784adb37232f.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7690df6b0bf18764a5f5850ea5edc842"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/ofiskoltuk_1.webp"
-dest_files=["res://.godot/imported/ofiskoltuk_1.webp-6848275a0b3e2285585b784adb37232f.ctex"]
+dest_files=["res://.godot/imported/ofiskoltuk_1.webp-6848275a0b3e2285585b784adb37232f.s3tc.ctex", "res://.godot/imported/ofiskoltuk_1.webp-6848275a0b3e2285585b784adb37232f.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +44,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=512
+detect_3d/compress_to=0
