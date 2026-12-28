@@ -47,7 +47,9 @@ def groq(metin):
             y = (c["choices"][0]["message"].get("content") or "").strip()
             if y: return m, y
             print("groq boş", c["choices"][0].get("finish_reason"))
-        except Exception as e: print("groq", hata(e))
+        except Exception as e:
+            print("groq", hata(e))
+            if getattr(e, "code", 0) == 401: return None, "ANAHTAR"
     return None, None
 def sor(metin, kim): return groq(metin) if kim == "groq" else gemini([{"text": metin}])
 def jsn(y): return json.loads(re.search(r"\{.*\}", y or "", re.S).group(0))

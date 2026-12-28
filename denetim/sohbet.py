@@ -19,5 +19,6 @@ SOHBET:
 for _ in range(2):
     mod, y = d.sor(m, KIM)
     if y: break
+if y == "ANAHTAR": y = "Konuşamıyorum: bana verilen anahtar geçersiz. AZAT yeni bir Groq anahtarı eklerse hemen gelirim."
 print("SOHBET", KIM, mod, y)
 d.yorum(KIM, "sohbet\n\n" + (y or "Şu an cevap veremedim, servis yoğun ya da günlük ücretsiz hak doldu."))
