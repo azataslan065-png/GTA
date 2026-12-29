@@ -66,6 +66,12 @@ func dokunma() -> void:
 	b("denetim2: telefonda kenar yumuşatma açık", ProjectSettings.get_setting("rendering/anti_aliasing/quality/msaa_3d.mobile", 0) >= 1)
 	o.yer = Vector3(300, 0, -5); o.yaw = PI; await bas(["ileri"], 3.); b("çitten geçilmez (yaya)", o.yer.z > -9.2, o.yer); o.yer = Vector3(448, 0, -4); o.yaw = PI; await bas(["ileri"], 3.); b("havaalanı girişinden geçilir", o.yer.z < -12, o.yer)
 	o.yer = Vector3(448, 0, -58); o.yaw = PI; await bas(["ileri"], 2.); b("bagaj arabasının içinden geçilmez", o.yer.z > -62.4, o.yer)
+	# süs hayvanları (3b): karga yaklaşınca kaçar, ördek su yüzeyinde kalır, köpek kaldırımda yürür, bina içine girmez
+	var hv = o.hayvan; o.yer = Vector3(448, 0, 448); await bas([], .2); var kg: Dictionary = hv.K.filter(func(q): return q.tur == "karga")[0]; hv.koy(kg); kg.bek = 0.; var kp: Vector3 = kg.n.position; o.yer = kp + Vector3(2.5, 0, 0); o.yer.y = 0; await bas([], 1.); b("hayvan: karga yaklaşınca havalanır", kg.kac > 0 or kg.n.position.distance_to(kp) > 3, [kg.kac, snappedf(kg.n.position.distance_to(kp), .1)])
+	o.yer = Vector3(975.4, .145, 700); var od: Dictionary = hv.K.filter(func(q): return q.tur == "ordek")[0]; od.n.position = Vector3(990, -1.1, 705); var su := 0.; for i in 60: await get_tree().process_frame; su = maxf(su, absf(od.n.position.y - (-1.18 + Tekne.dalga(od.n.position.x, od.n.position.z))))
+	b("hayvan: ördek dalgayla yüzer, karaya çıkmaz", su < .02 and od.n.position.x > 978, [snappedf(su, .001), snappedf(od.n.position.x, .1)])
+	o.yer = Vector3(448, 0, 448); var kk: Dictionary = hv.K.filter(func(q): return q.tur == "kopek")[0]; hv.koy(kk); kk.bek = -1.; var k0p: Vector3 = kk.n.position; var ic := 0.; for i in 120: await get_tree().process_frame; ic = maxf(ic, o.it(Vector3(kk.n.position.x, 0, kk.n.position.z), .2).distance_to(Vector3(kk.n.position.x, 0, kk.n.position.z)))
+	b("hayvan: köpek kaldırımda yürür, binaya girmez", kk.n.position.distance_to(k0p) > 1.5 and ic < .01, [snappedf(kk.n.position.distance_to(k0p), .1), snappedf(ic, .01)])
 	var cs := Tasit.yap("sedan"); o.trafik.add_child(cs); o.trafik.park.append(cs); cs.position = Vector3(300, 0, -2); cs.rotation.y = PI; o.yer = cs.position + Vector3(cs.en / 2 + .6, 0, 0); o._bin(); await bas(["ileri"], 3.); b("çitten geçilmez (araç)", o.arac == cs and cs.position.z > -9.5, cs.position); cs.v = 0; o._bin(); o.trafik.park.erase(cs); cs.queue_free()
 	for e2 in o.H: e2.ol = .01
 	o.can = 100; o.aranma = 0
