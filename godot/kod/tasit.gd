@@ -10,12 +10,12 @@ const OTUR := {motosiklet = Vector3(0, -.12, -.22), uzunyol = Vector3(0, -.22, -
 const BOYA := [Color(.6, .61, .63), Color(.045, .047, .052), Color(.88, .88, .87), Color(.88, .88, .87), Color(.2, .21, .23), Color(.3, .31, .33), Color(.4, .035, .03), Color(.035, .075, .2), Color(.05, .1, .075), Color(.33, .27, .19), Color(.1, .17, .27), Color(.3, .055, .045)]
 static var _bil: Dictionary; static var _mal := {}; static var _gol: ShaderMaterial; static var _huz: ShaderMaterial
 var tip := ""; var ad := ""; var acc := 0.; var top := 0.; var tutus := 1.; var kutle := 1.; var iki := false; var boy := 4.; var en := 1.8; var yuk := 1.4
-var v := 0.; var kir := 0.; var hp := 100.; var yakit := 100.; var fren := false; var yat := 0.; var egil := 0.; var surucu := false; var govde: Node3D; var teker: Array[Node3D] = []; var r := .3; var siren: Array[MeshInstance3D] = []; var ai := {}
+var v := 0.; var kir := 0.; var hp := 100.; var yakit := 100.; var guc := 0; var tut := 0; var benim := false; var renk_ := Color.WHITE; var fren := false; var yat := 0.; var egil := 0.; var surucu := false; var govde: Node3D; var teker: Array[Node3D] = []; var r := .3; var siren: Array[MeshInstance3D] = []; var ai := {}
 ## gövdeyi yeniden boyar (tamircide)
 func boya(c: Color) -> void:
 	for m in govde.find_children("*", "MeshInstance3D", true, false):
 		var e = m.get_instance_shader_parameter("boya")
-		if e is Color: c.a = e.a; m.set_instance_shader_parameter("boya", c)
+		if e is Color: c.a = e.a; m.set_instance_shader_parameter("boya", c); renk_ = c
 static func yap(t: String, renk = null) -> Tasit:
 	var a := Tasit.new(); a.tip = t; var T: Array = TIP[t]; a.ad = T[0]; a.acc = T[1]; a.top = T[2]; a.tutus = T[3]; a.kutle = T[4]; a.iki = t in IKI
 	if _bil.is_empty(): _bil = JSON.parse_string(FileAccess.get_file_as_string("res://veri/arac.json"))
@@ -23,7 +23,7 @@ static func yap(t: String, renk = null) -> Tasit:
 	if _bil.has(g):
 		var b = _bil[g]; a.boy = b.boy; a.en = b.en; a.yuk = b.yuk; a.r = b.teker[0][1]
 		if not _mal.has(g): var m := ShaderMaterial.new(); m.shader = load("res://golge/arac.gdshader"); m.set_shader_parameter("d", load("res://doku/arac_%s.webp" % g)); _mal[g] = m
-		var s: Node3D = load("res://model/arac_%s.glb" % g).instantiate(); a.govde.add_child(s); var c: Color = T[8] if T.size() > 8 else (renk if renk != null else BOYA.pick_random()); c.a = (T[7] if T.size() > 7 else 0) / 4.
+		var s: Node3D = load("res://model/arac_%s.glb" % g).instantiate(); a.govde.add_child(s); var c: Color = T[8] if T.size() > 8 else (renk if renk != null else BOYA.pick_random()); c.a = (T[7] if T.size() > 7 else 0) / 4.; a.renk_ = c
 		for m in s.find_children("*", "MeshInstance3D", true, false):
 			m.material_override = _mal[g]; m.set_instance_shader_parameter("boya", c)
 			if m.name.begins_with("teker"): m.owner = null; m.get_parent().remove_child(m); a.add_child(m); a.teker.append(m)
