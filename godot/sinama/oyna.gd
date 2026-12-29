@@ -78,6 +78,13 @@ func dokunma() -> void:
 	if pk: pk.position = Vector3(972, 0, 617); await bas([], 4.); b("polis denize girmez, teknedekinin canı gitmez", pk.position.x <= 974.01 and o.can > 95 and o.ucak == pt, [snappedf(pk.position.x, .1), snappedf(o.can, .1)])
 	else: b("polis denize girmez (polis aracı çıkmadı)", false)
 	o.aranma = 0; o.trafik.polis(0); pt.v = 0; pt.yerde = true; o._bin(); pt.position = Vector3(979.2, pt.su, 672); o.can = 100
+	# Nöbetçi'nin bulduğu: rıhtım dibinde yüzerken kamera rıhtımın içine giriyordu
+	var kot := 9.; var kyer := Vector3.ZERO
+	for kx in [976.8, 977.1, 977.4]:
+		for kp_ in [.0, .25, .5]:
+			o.yer = Vector3(kx, -1.5, 640.4); o.yaw = PI / 2; o.pitch = kp_; o.serbest = 0.; await bas([], .6); var kcm: Vector3 = o.kam.global_position; var fz: float = kcm.y - o.zemin(kcm.x, kcm.z)
+			if fz < kot: kot = fz; kyer = kcm
+	b("kamera rıhtım dibinde yerin altına girmez", kot > -.15 or kyer.y >= -.2, [kyer, snappedf(kot, .01)]); o.yer = Vector3(448, 0, 448)
 	# yakıt ve tamirci (3. adım)
 	var ya := Tasit.yap("sedan"); o.trafik.add_child(ya); o.trafik.park.append(ya); ya.position = Vector3(445.2, 0, 60); ya.rotation.y = 0; o.yer = ya.position + Vector3(ya.en / 2 + .6, 0, 0); o._bin(); ya.yakit = .4; await bas(["ileri"], 3.); var bit: bool = ya.yakit <= 0; ya.v = 0.; await bas(["ileri"], 2.); b("yakıt biter, bitince araç gitmez", bit and absf(ya.v) < .5, [snappedf(ya.yakit, .01), snappedf(ya.v, .1)])
 	var pp: Vector2 = o.servis.P[0]; var yy := Vector3(pp.x + 3.2, 0, pp.y); yy = o.it(yy, 1.2); ya.position = yy; ya.v = 0; ya.yakit = 20.; o.para = 1000; o.aranma = 0; await bas([], 4.5); b("benzinlikte depo dolar, ücret alınır", ya.yakit >= 99.5 and o.para == 880, [snappedf(ya.yakit, .1), o.para, yy])
@@ -85,7 +92,7 @@ func dokunma() -> void:
 	ya.position = ty; ya.v = 0; ya.hp = 50.; o.para = 1000; o.aranma = 2; o.trafik.polis(2); await bas([], .5); b("tamirci onarır, boyayıp aranmayı siler", ya.hp == 100. and o.aranma == 0 and o.para == 550, [ya.hp, o.aranma, o.para, ty])
 	ya.v = 0; o._bin(); o.trafik.park.erase(ya); ya.queue_free(); o.para = 500
 	# yağmur (3. adım): açılınca yağar ve yol ıslanır, kapanınca diner ve yol kurur
-	var yg = o.yagmur; var sa0: float = o.saat; o.saat = 14.; yg.ayar = "acik"; yg.siddet = .9; yg.islak = .9; await bas([], .3); b("yağmur: yağar, yol ıslak, gök kapanır", yg.P.emitting and yg.islak > .8 and o._g == "kapali", [yg.P.emitting, o._g])
+	var yg = o.yagmur; var sa0: float = o.saat; o.saat = 14.; yg.ayar = "acik"; yg.siddet = .9; yg.islak = .9; await bas([], .3); o._hava(); b("yağmur: yağar, yol ıslak, gök kapanır", yg.P.emitting and yg.islak > .8 and o._g == "kapali", [yg.P.emitting, o._g])
 	yg.ayar = "kapali"; yg.siddet = 0.; await bas([], .3); var ik: float = yg.islak; yg.islak = 0.; await bas([], .2); b("yağmur: diner, yol yavaş kurur", not yg.P.emitting and ik > .8 and yg.islak < .01, [yg.P.emitting, snappedf(ik, .01)]); yg.ayar = "oto"; o.saat = sa0; o._hava()
 	# galeri ve garaj (3. adım): araç alınır, boyanır, güçlendirilir, kayda girer
 	var gr = o.garaj; o.yer = Vector3(gr.yer.x, 0, gr.yer.y + 6); o.yer = o.it(o.yer, .5); o.para = 10000; await bas([], .2); var gy: bool = gr.yakin() and o.hud.dok.duzen().has("galeri"); await tut(["galeri"], .1); var pa: bool = gr.panel != null
@@ -110,6 +117,16 @@ func dokunma() -> void:
 	var hu = o.hud; var ay0: Dictionary = hu.AYAR.duplicate(); hu._secildi(func(i): o.yagmur.ayar = ["oto", "acik", "kapali"][i], 2, "hava"); hu._secildi(func(i): o.kam_hiz = [.6, 1., 1.5][i], 2, "kamera"); hu.AYAR = {}; hu._ayar_oku()
 	b("ayarlar: seçilir, kaydedilir, geri okunur", o.yagmur.ayar == "kapali" and o.kam_hiz == 1.5 and int(hu.AYAR.get("hava", -1)) == 2 and int(hu.AYAR.get("kamera", -1)) == 2, hu.AYAR)
 	hu.AYAR = ay0; hu._ayar_yaz("hava", int(ay0.get("hava", 0))); hu._ayar_yaz("kamera", int(ay0.get("kamera", 1))); o.yagmur.ayar = "oto"; o.kam_hiz = 1.
+	# iç mekân: markete girilir, kasada panel açılır, raflar ve duvar geçilmez, kapıdan çıkılır
+	var im = o.icm; var mq: Vector2 = o.market.Y[0]; o.yer = o.it(Vector3(mq.x, 0, mq.y + 8), .5); var dis: Vector3 = o.yer; await bas([], .2); await tut(["market"], .1); var girdi: bool = im.ic == "market" and o.yer.distance_to(Icmekan.O) < 6
+	o.yer = Vector3(im.kasa.x, .145, im.kasa.y - 1.3); o.para = 100; await bas([], .2); await tut(["market"], .1); var kpn: bool = o.market.panel != null; o.market.kapat()
+	o.yer = Icmekan.O + Vector3(-2.8, .145, 2.); o.yaw = PI / 2; await bas(["ileri"], 2.); var rf: bool = o.yer.x < Icmekan.O.x - 2.8 + .1 or o.yer.x > Icmekan.O.x - 1.4 + .4
+	o.yer = Icmekan.O + Vector3(-5, .145, 0); o.yaw = -PI / 2; await bas(["ileri"], 3.); var dv: bool = o.yer.x > Icmekan.O.x - Icmekan.G
+	b("iç mekân: girilir, kasada panel açılır, raf ve duvar geçilmez", girdi and kpn and dv and o.zemin(o.yer.x, o.yer.z) == .145, [girdi, kpn, rf, dv, o.yer])
+	o.yer = Icmekan.O + Vector3(0, .145, Icmekan.D - 1.5); o.yaw = 0.; await bas(["ileri"], 2.); var cikti: bool = im.ic == "" and o.yer.distance_to(dis) < 6.; var cy: Vector3 = o.yer; var ci: String = im.ic
+	if im.ic != "": im.cik()
+	b("iç mekân: kapıdan çıkılır, dışarıda kalınan yere dönülür", cikti, [ci, cy])
+	o.para = 500
 	var cs := Tasit.yap("sedan"); o.trafik.add_child(cs); o.trafik.park.append(cs); cs.position = Vector3(300, 0, -2); cs.rotation.y = PI; o.yer = cs.position + Vector3(cs.en / 2 + .6, 0, 0); o._bin(); await bas(["ileri"], 3.); b("çitten geçilmez (araç)", o.arac == cs and cs.position.z > -9.5, cs.position); cs.v = 0; o._bin(); o.trafik.park.erase(cs); cs.queue_free()
 	for e2 in o.H: e2.ol = .01
 	o.can = 100; o.aranma = 0

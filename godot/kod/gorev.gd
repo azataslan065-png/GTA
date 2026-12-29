@@ -91,7 +91,7 @@ func _tamam(s: Dictionary) -> void:
 func _canta(dt: float) -> void: ## yaya olayı: sahipsiz para çantası
 	if secim: return
 	if canta == null:
-		if o.arac or o.ucak or o.suda or o.yer.x > 960 or o.yer.z < 0: return
+		if o.arac or o.ucak or o.suda or o.yer.x > 960 or o.yer.z < 0 or o.icm.ic != "": return
 		canta_t -= dt
 		if canta_t <= 0:
 			var e := {ci = clampi(int(o.yer.x / 64) + [-1, 1].pick_random(), 0, 14), cj = clampi(int(o.yer.z / 64) + randi_range(-1, 1), 0, 14), u = randf() * 176, yn = 1}; o._yaya_yer(e); canta = load("res://model/paracanta.glb").instantiate(); add_child(canta); canta.position = Vector3(e.x, .16, e.z); canta.rotation.y = randf() * TAU; o.hud.yaz("Yakında sahipsiz bir çanta var, haritada ₺ işareti")

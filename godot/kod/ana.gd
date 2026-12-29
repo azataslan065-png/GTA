@@ -2,7 +2,7 @@ extends Node3D
 ## Yalıkent — oyun akışı: yaya, araç, uçak; çarpışma, kamera, saat, polis, kayıt
 const C := 64.
 var plan: Dictionary; var kam := Camera3D.new(); var gunes := DirectionalLight3D.new(); var cevre := Environment.new(); var trafik: Trafik; var ins: Insanlar; var hud: Hud; var gok: PanoramaSkyMaterial
-var yer := Vector3(904, .145, 420); var hiz := 0.; var bak := 0.; var yaw := PI * .5; var pitch := .12; var dusey := 0.; var arac: Tasit; var ucak: Ucak; var can := 100.; var para := 500; var aranma := 0; var suc := 0.; var saat := 10.5; var ben: Kisi; var H: Array = []; var U: Array[Ucak] = []; var serbest := 0.; var iz := {}; var basla := false; var ks := 0.; var hedef = null; var giris = null; var ses: Ses; var tepki: Tepki; var gorev: Gorev; var suda := false; var olum := 0.; var bak_hedef := 0.; var bak_t := 0.; var jest_t := 0.; var carp_t := 0.; var halka: MeshInstance3D; var kop_v := 0.; var havuz: Array[Kisi] = []; var kamera := 0; var _hava_k := false; var hayvan: Hayvanlar; var servis: Servis; var yagmur: Yagmur; var garaj: Garaj; var market: Market
+var yer := Vector3(904, .145, 420); var hiz := 0.; var bak := 0.; var yaw := PI * .5; var pitch := .12; var dusey := 0.; var arac: Tasit; var ucak: Ucak; var can := 100.; var para := 500; var aranma := 0; var suc := 0.; var saat := 10.5; var ben: Kisi; var H: Array = []; var U: Array[Ucak] = []; var serbest := 0.; var iz := {}; var basla := false; var ks := 0.; var hedef = null; var giris = null; var ses: Ses; var tepki: Tepki; var gorev: Gorev; var suda := false; var olum := 0.; var bak_hedef := 0.; var bak_t := 0.; var jest_t := 0.; var carp_t := 0.; var halka: MeshInstance3D; var kop_v := 0.; var havuz: Array[Kisi] = []; var kamera := 0; var _hava_k := false; var hayvan: Hayvanlar; var servis: Servis; var yagmur: Yagmur; var garaj: Garaj; var market: Market; var icm: Icmekan
 func _ready() -> void:
 	randomize(); plan = JSON.parse_string(FileAccess.get_file_as_string("res://veri/sehir.json")); _tuslar(); _isik()
 	add_child((load("res://veri/dunya.scn") as PackedScene).instantiate()); ins = Insanlar.new(); add_child(ins)
@@ -18,10 +18,17 @@ func _ready() -> void:
 	for e in [["pervaneli", 330, -48, PI], ["ciftkanat", 355, -48, PI], ["roketucak", 382, -48, PI], ["yolcuucagi", 412, -48, PI], ["helikopter", 422, 229, 0.], ["uzaygemisi", 590, -52, PI], ["uzayavcisi", 620, -52, PI]]: var u := Ucak.yap(e[0]); add_child(u); u.position = Vector3(e[1], Dogal.yer(e[1], e[2]) + .02, e[2]); u.yon = e[3]; u.rotation.y = u.yon; U.append(u)
 	for e in [["sandal", 979.2, 672, PI], ["sahilguvenlik", 981.5, 640, 0.], ["romorkor", 984, 762, 0.], ["yelkenli", 1070, 700, .6], ["yukgemisi", 1010.5, 860, PI]]: var u := Tekne.yap_(e[0]); add_child(u); u.position = Vector3(e[1], u.su, e[2]); u.yon = e[3]; U.append(u)
 	for e in [["ambulans", 612, 249.8, PI / 2], ["taksi", 484, 441.8, PI / 2], ["otobus", 548, 505.8, PI / 2], ["tanker", 676, 121.8, PI / 2], ["mopet", 868, 313.6, PI / 2], ["bisiklet", 903.6, 392, 0.]]: var a := Tasit.yap(e[0]); add_child(a); a.position = Vector3(e[1], 0, e[2]); a.rotation.y = e[3]; trafik.park.append(a); _far(a, false)
-	gorev = Gorev.new(); gorev.o = self; add_child(gorev); hayvan = Hayvanlar.new(); hayvan.o = self; add_child(hayvan); servis = Servis.new(); servis.o = self; add_child(servis); yagmur = Yagmur.new(); yagmur.o = self; add_child(yagmur); garaj = Garaj.new(); garaj.o = self; add_child(garaj); market = Market.new(); market.o = self; add_child(market)
+	gorev = Gorev.new(); gorev.o = self; add_child(gorev); hayvan = Hayvanlar.new(); hayvan.o = self; add_child(hayvan); servis = Servis.new(); servis.o = self; add_child(servis); yagmur = Yagmur.new(); yagmur.o = self; add_child(yagmur); garaj = Garaj.new(); garaj.o = self; add_child(garaj); market = Market.new(); market.o = self; add_child(market); icm = Icmekan.new(); icm.o = self; add_child(icm)
 	kam.near = .12; kam.far = 6000; kam.fov = 60; add_child(kam); kam.current = true; hud = Hud.new(); hud.o = self; add_child(hud); ses = Ses.new(); ses.o = self; add_child(ses); _yukle(); _hava()
 	var a := OS.get_cmdline_user_args()
 	if a.size() and a[0].begins_with("["): _cek(a[0])
+## çarpışma kutusu ekler (16 m ızgara)
+func iz_ekle(b: Dictionary) -> void:
+	for i in range(floori(b.x / 16), floori((b.x + b.w) / 16) + 1):
+		for j in range(floori(b.z / 16), floori((b.z + b.d) / 16) + 1):
+			var k := Vector2i(i, j)
+			if not iz.has(k): iz[k] = []
+			iz[k].append(b)
 func _tuslar() -> void:
 	for e in {ileri = KEY_W, geri = KEY_S, sol = KEY_A, sag = KEY_D, gaz = KEY_SHIFT, fren = KEY_SPACE, bin = KEY_F, kamera = KEY_V, menu = KEY_ESCAPE, saat = KEY_T, harita = KEY_M, selam = KEY_1, konus = KEY_2, laf = KEY_3, vur = KEY_E, korna = KEY_H, elfreni = KEY_ALT, isbas = KEY_G, galeri = KEY_K}.keys():
 		var k = {ileri = KEY_W, geri = KEY_S, sol = KEY_A, sag = KEY_D, gaz = KEY_SHIFT, fren = KEY_SPACE, bin = KEY_F, kamera = KEY_V, menu = KEY_ESCAPE, saat = KEY_T, harita = KEY_M, selam = KEY_1, konus = KEY_2, laf = KEY_3, vur = KEY_E, korna = KEY_H, elfreni = KEY_ALT, isbas = KEY_G, galeri = KEY_K}[e]; InputMap.add_action(e, .2); var q := InputEventKey.new(); q.physical_keycode = k; InputMap.action_add_event(e, q)
@@ -37,7 +44,9 @@ func _hava() -> void:
 	var f := saat; var g := "gece" if f < 5 or f > 20.3 else ("aksam" if f < 7 or f > 18.2 else "gun"); var gy := g if yagmur == null or yagmur.siddet < .35 or g == "gece" else "kapali"; if gy != _g: _g = gy; gok.panorama = load("res://gok/%s.hdr" % gy)
 	var e := sin(clampf((f - 5.6) / 13.6, 0, 1) * PI); var el := maxf(e * 56, 12); var az := deg_to_rad(110 - (f - 5.6) / 13.6 * 200.); gunes.rotation = Vector3(-deg_to_rad(el), az, 0); var gc: bool = g == "gece"; gunes.light_color = Color(.55, .66, 1.) if gc else Color(1, lerpf(.62, .96, clampf(e * 2, 0, 1)), lerpf(.36, .88, clampf(e * 2, 0, 1))); gunes.light_energy = .12 if gc else lerpf(.5, 2.9, clampf(e * 1.6, 0, 1))
 	cevre.sky_rotation = Vector3(0, az - 0.6, 0); cevre.tonemap_exposure = {gun = 1.18, aksam = .58, gece = 1.35}[g]; cevre.fog_density = {gun = .00045, aksam = .0006, gece = .0009}[g] + (yagmur.siddet * .0022 if yagmur else 0.); if yagmur: gunes.light_energy *= 1. - .72 * yagmur.siddet; RenderingServer.global_shader_parameter_set("gece", {gun = 0., aksam = .7, gece = 1.}[g])
-func zemin(x: float, z: float) -> float: return .38 if yer.y > -.6 and Dogal.iskele(x, z) else Dogal.yer(x, z)
+func zemin(x: float, z: float) -> float:
+	if icm and icm.ic != "": return .145
+	return .38 if yer.y > -.6 and Dogal.iskele(x, z) else Dogal.yer(x, z)
 func it(p: Vector3, r: float) -> Vector3:
 	for i in range(floori((p.x - r) / 16), floori((p.x + r) / 16) + 1): for j in range(floori((p.z - r) / 16), floori((p.z + r) / 16) + 1):
 		for b in iz.get(Vector2i(i, j), []):
@@ -68,7 +77,8 @@ func _process(dt: float) -> void:
 	for u in U:
 		if u is Tekne and u != ucak and u.position.distance_to(yer) < 400: u.v = move_toward(u.v, 0, dt * 2); u.duzelt(dt)
 	if basla: _oyna(dt)
-	_yayalar(dt); hayvan.ilerle(dt); yagmur.ilerle(dt); trafik.ilerle(dt); _kamera(dt); saat = fmod(saat + dt / 120. * gun_hiz * (60. if Input.is_action_pressed("saat") else 1.), 24.); if Engine.get_process_frames() % 20 == 0: _hava()
+	if icm.ic == "": _yayalar(dt); hayvan.ilerle(dt); trafik.ilerle(dt) # içerideyken şehir bekler
+	yagmur.ilerle(dt); icm.ilerle(dt); _kamera(dt); saat = fmod(saat + dt / 120. * gun_hiz * (60. if Input.is_action_pressed("saat") else 1.), 24.); if Engine.get_process_frames() % 20 == 0: _hava()
 func _oyna(dt: float) -> void:
 	var dk: Dugme = hud.dok; var g := Vector2(Input.get_axis("sol", "sag"), Input.get_axis("geri", "ileri")); var gz := Input.get_action_strength("gaz"); var fr := Input.get_action_strength("fren")
 	if olum > 0:
@@ -136,7 +146,8 @@ func _yuru(dt: float, g: Vector2, kos: bool, zipla: bool) -> void:
 	var don := angle_difference(on, bak) / maxf(dt, .001); var p := yer + Vector3(sin(bak), 0, cos(bak)) * hiz * dt; p = it(p, .42)
 	for a in trafik.A + trafik.park:
 		if a.visible: p = _aractan(p, a, .4)
-	p.x = clampf(p.x, 2, 1160); p.z = clampf(p.z, -195 if p.x > 60 and p.x < 955 else 2, 958); var z := zemin(p.x, p.z)
+	if icm.ic == "": p.x = clampf(p.x, 2, 1160); p.z = clampf(p.z, -195 if p.x > 60 and p.x < 955 else 2, 958)
+	var z := zemin(p.x, p.z)
 	if suda:
 		dusey = 0; _hava_k = false; p.y = lerpf(p.y, lerpf(-2.54, -1.55, clampf(hiz / .7, 0, 1)) + Tekne.dalga(p.x, p.z), 1 - exp(-dt * 9)); ben.oyna("yuz_kulac" if hiz > .35 else "su_dur", false, 1.25 if kos else .85, .4)
 	else:
@@ -272,7 +283,8 @@ func _kamera(dt: float) -> void:
 	if kamera == 2 and (arac or ucak):
 		var b: Node3D = arac if arac else ucak; var ki: Vector3 = b.to_global(Vector3(0, b.yuk * .82 if arac else 1.9, b.boy * (.16 if arac else .5) + (.3 if arac and arac.iki else 0.))); kam.position = ki; var ys := (yaw - (arac.rotation.y if arac else ucak.yon)) if serbest > 0 else 0.; kam.look_at(ki + b.global_basis.z.rotated(Vector3.UP, ys) * 6 + Vector3(randf() - .5, randf() - .5, 0) * hud.sars * .2); hud.sars = maxf(0, hud.sars - dt * 2); kam.fov = 66; return
 	var hp_ := o - y * maxf(k, .6)
-	if suda and not ucak: hp_.y = maxf(hp_.y, -.5 + Tekne.dalga(hp_.x, hp_.z)); o.y = maxf(o.y, -.9)
+	if suda and not ucak: hp_.y = maxf(maxf(hp_.y, -.5 + Tekne.dalga(hp_.x, hp_.z)), zemin(hp_.x, hp_.z) + .3); o.y = maxf(o.y, -.9) # rıhtım duvarının dibinde yüzerken kamera duvarın içine girmesin
+	if icm.ic != "": hp_ = Vector3(clampf(hp_.x, Icmekan.O.x - Icmekan.G + .3, Icmekan.O.x + Icmekan.G - .3), clampf(hp_.y, .6, Icmekan.Y - .25), clampf(hp_.z, Icmekan.O.z - Icmekan.D + .3, Icmekan.O.z + Icmekan.D - .3)) # kamera odanın içinde kalır
 	kam.position = kam.position.lerp(hp_, 1 - exp(-dt * 16)) if kam.position.distance_to(hp_) < 25 else hp_; hud.sars = maxf(0, hud.sars - dt * 2); kam.look_at(o + y * 6 + Vector3(randf() - .5, randf() - .5, 0) * hud.sars * .25); kam.fov = lerpf(kam.fov, 60 + (clampf(absf(arac.v) / 45, 0, 1) * 14 if arac else 0.), dt * 3)
 func _kaydet() -> void:
 	var f := FileAccess.open("user://kayit.json", FileAccess.WRITE); if f: f.store_string(JSON.stringify({para = para, saat = saat, x = yer.x, z = yer.z, arac = garaj.kayit() if garaj else {}, canta = market.canta if market else {}}))

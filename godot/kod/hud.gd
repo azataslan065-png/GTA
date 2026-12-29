@@ -29,6 +29,7 @@ func _levha(p: Vector2, ust: String, alt: String) -> void:
 func _ciz() -> void:
 	var s := ciz.size; var y: Vector3 = o.yer; var i := clampi(roundi(y.x / 64), 0, 15); var j := clampi(roundi(y.z / 64), 0, 15); var dx := absf(y.x - i * 64); var dz := absf(y.z - j * 64); var ad: String = o.plan.cadde[i] if dx < dz else o.plan.sokak[j]; if y.z < -10: ad = "Havaalanı"
 	if y.x > 975: ad = "Halk Plajı" if y.z < 550 else "Marina"
+	if o.icm.ic != "": ad = "Market"
 	var R := 84.; var m := Vector2(s.x - R - 22, R + 22); hm = m; var wl := maxf(F7.get_string_size(ad, 0, -1, 24).x, 90) + 30; _levha(Vector2(m.x - R - 16 - wl, 24), ad, "%02d:%02d   ·   ₺%s" % [int(o.saat), int(fmod(o.saat, 1) * 60), str(o.para)])
 	ciz.draw_circle(m + Vector2(0, 3), R + 6, Color(0, 0, 0, .3)); ciz.draw_circle(m, R + 5, EMA); var gor := 150. if not o.ucak else 330.; var k := R / gor; var P: PackedVector2Array = []; var UV: PackedVector2Array = []
 	for q in 48: var a := q / 48. * TAU; var v := Vector2(cos(a), sin(a)); P.append(m + v * R); UV.append((Vector2(y.x + 60, y.z + 220) + v * gor) / Vector2(1260, 1240))

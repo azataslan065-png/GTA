@@ -17,6 +17,9 @@ func denetle() -> void:
 	if o.can > 100.01 or o.para < 0: yaz("can ya da para gecersiz", [o.can, o.para])
 	if o.olum > 6.: yaz("bayilma bitmiyor", o.olum)
 	if o.arac and (not is_finite(o.arac.v) or absf(o.arac.v) > 90.): yaz("arac hizi sacma", o.arac.v)
+	if o.icm.ic != "" and (o.arac or o.ucak or p.distance_to(Icmekan.O) > 12.): yaz("ic mekan durumu tutarsiz", [o.icm.ic, p])
+	if o.arac and o.arac.yakit < -0.01: yaz("yakit eksiye dustu", o.arac.yakit)
+	if o.icm.ic != "": gez["market içi"] = true
 	gez["araçta" if o.arac else ("uçakta/teknede" if o.ucak else ("suda" if o.suda else "yaya"))] = true
 func _ready() -> void:
 	R.seed = int(OS.get_environment("TOHUM")) if OS.has_environment("TOHUM") else 7; seed(R.seed)
@@ -32,11 +35,18 @@ func _ready() -> void:
 			if o.ucak: yaz("ucandan inilemiyor", uu.ad); o.ucak = null
 		elif R.randf() < .1 and (o.arac or o.ucak): Input.action_press("bin"); await get_tree().process_frame; Input.action_release("bin"); await get_tree().process_frame
 		elif R.randf() < .1: Input.action_press("kamera"); await get_tree().process_frame; Input.action_release("kamera")
+		elif R.randf() < .06 and not o.arac and not o.ucak and o.olum <= 0:   # dükkân: markete girip gez, galeri ya da benzinliğe uğra
+			var sec := R.randi() % 3
+			if sec == 0: var mp: Vector2 = o.market.Y[R.randi() % o.market.Y.size()]; o.yer = o.it(Vector3(mp.x, 0, mp.y + 8), .5); await get_tree().process_frame; Input.action_press("galeri"); await get_tree().process_frame; Input.action_release("galeri"); if o.icm.ic == "": yaz("markete girilemiyor", mp)
+			elif sec == 1: o.yer = o.it(Vector3(o.garaj.yer.x, 0, o.garaj.yer.y + 6), .5); await get_tree().process_frame; if not o.garaj.yakin(): yaz("galeri yakin degil", o.yer)
+			else: var pp: Vector2 = o.servis.P[R.randi() % o.servis.P.size()]; o.yer = o.it(Vector3(pp.x + 3, 0, pp.y), .8)
 		o.yaw += R.randf_range(-1.5, 1.5) if not o.arac else 0.
 		var B := []; for t in T: if R.randf() < (.6 if t in ["ileri", "gaz"] else .18): B.append(t); Input.action_press(t)
 		if o.ucak and bay == 0.: kalk = o.ucak.position
+		var bas0: Vector3 = o.yer
 		for i in R.randi_range(20, 240): await get_tree().process_frame; denetle(); bay = bay + 1. / 60 if o.ucak else 0.; yol += minf(5., o.yer.distance_to(son)); son = o.yer
 		for t in B: Input.action_release(t)
+		if o.arac and o.yer.distance_to(bas0) < 1.5: Input.action_press("bin"); await get_tree().process_frame; Input.action_release("bin"); await get_tree().process_frame   # duvara dayanıp kalan araçtan in, gezmeye devam
 	if gez.size() < 3 or not gez.has("araçta"): yaz("arac, ucan ya da yaya denenemedi", gez.keys())
 	if yol < sn * .5: yaz("yeterince oynanmadi", yol)   # boşa "temiz" demesin
 	for x in hata.keys(): if hata[x] < 6 and x.begins_with("kamera yerin"): hata.erase(x)   # tek karelik geçiş sayılmaz

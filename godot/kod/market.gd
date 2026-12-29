@@ -8,10 +8,13 @@ func _ready() -> void:
 	for u in o.plan.kurum: if u.ku == "market": Y.append(Vector2(u.x, u.z))
 func yakin() -> bool:
 	if o.arac or o.ucak or o.suda: return false
+	if o.icm.ic == "market": return o.icm.kasa.distance_to(Vector2(o.yer.x, o.yer.z)) < 2.2
 	return Y.any(func(p): return p.distance_to(Vector2(o.yer.x, o.yer.z)) < 16.)
 func ilerle(_dt: float) -> void:
 	if panel and not yakin(): kapat()
-	if not panel and yakin() and (Input.is_action_just_pressed("galeri") or o.hud.dok.al("market")): ac()
+	if not panel and yakin() and (Input.is_action_just_pressed("galeri") or o.hud.dok.al("market")):
+		if o.icm.ic == "market": ac()
+		else: o.icm.gir()
 	if canta.ilkyardim > 0 and o.can < 25 and o.can > 0 and o.olum <= 0: canta.ilkyardim -= 1; o.can = 100.; o.hud.yaz("İlk yardım çantası kullanıldı (%d kaldı)" % canta.ilkyardim)
 	if canta.bidon > 0 and o.arac and o.arac.tip != "bisiklet" and o.arac.yakit <= 0: canta.bidon -= 1; o.arac.yakit = 30.; o.hud.yaz("Bidondaki benzin depoya döküldü (%d kaldı)" % canta.bidon)
 func al(k: String) -> String:

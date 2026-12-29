@@ -22,6 +22,6 @@ func ilerle(dt: float) -> void:
 	siddet = move_toward(siddet, hedef, dt / 12.) # bulut yavaş gelir, yavaş gider
 	islak = move_toward(islak, siddet, dt / (20. if siddet > islak else 90.)) # çabuk ıslanır, geç kurur
 	RenderingServer.global_shader_parameter_set("islak", islak)
-	P.emitting = siddet > .03; P.amount_ratio = clampf(siddet, 0, 1)
+	P.emitting = siddet > .03 and o.icm.ic == ""; P.amount_ratio = clampf(siddet, 0, 1)
 	var k: Camera3D = get_viewport().get_camera_3d()
 	if k: P.global_position = k.global_position + Vector3(0, 10, 0) + (-k.global_basis.z * Vector3(1, 0, 1)) * 8.
