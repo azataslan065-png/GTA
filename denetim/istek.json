@@ -1,34 +1,36 @@
 {
- "ad": "Tur 2 (29.12.2026)",
- "istek": "- Düğme yalnız parmak ekrandayken basılıdır; bırakınca, menü açılınca ya da uygulama arkaya geçince hiçbir düğme takılı kalmaz.\n- Zıpla bir basışta bir kez zıplatır; suda iskele ya da rıhtım yanındaysa yukarı çıkarır. Çok hızlı koşarken bile bina içine girilmez.\n- Araçta gaz seçili yöne (İLERİ/GERİ) götürür, fren durdurur ve geri götürmez, direksiyon sağa çevrilince araç sağa döner, araçtan inince vites ileriye döner.\n- Yakındaki insana selam, konuş, laf at, vur yapılabilir; huyuna göre cevap verir, kavga eder, kaçar ya da düşer ve sonra normale döner.\n- İşlerde süre geriye sayar, bitince iş kaçar; hedefler sırayla tamamlanır; ödeme bir kez yapılır; araçtan 20 sn uzak kalınca iptal olur.\n- Tekne karaya çıkamaz, dalgayla yükselir; inen oyuncu rıhtıma ya da suya bırakılır.\n- Can bitince oyuncu bayılır, hastanede uyanır ve 150 lira öder.\nBilinen ve doğru olanlar (hata yazma): deniz yüzeyi y=-1.15; tekne yavaşlayınca yerde=true olur ve İn düğmesi çıkar; selam/konuş/laf at/vur tepki.gd içindeki yap() ile çalışır; taksi işi bilerek süresizdir; e.ol, e.b, e.r yaya oluşurken ana.gd'de atanır; dt en çok 0.05.",
+ "ad": "Tur 3 (29.12.2026)",
+ "istek": "- Araçta yakıt kullandıkça azalır; bitince gaz ve geri çalışmaz, fren çalışır. Benzinlik pompasının yanında durunca depo dolar ve yakıt parası bir kez alınır.\n- Tamirciye girip durunca araç onarılır; aranıyorsan araç boyanır ve aranma sıfırlanır; para yetmezse bir şey olmaz.\n- Galeride araç satın alınır, araç boyanır, motor ve tutuş en çok 3 kez güçlendirilir; para yetmezse olmaz; kendi aracın kayda girer ve açılışta geri gelir.\n- Markette yiyecek can verir; ilk yardım çantası ve benzin bidonu çantada durur; can 25'in altına düşünce ilk yardım, yakıt bitince bidon kendiliğinden bir kez kullanılır.\n- Markete girilir; içerideyken şehirdeki yaya, trafik ve hayvanlar bekler; kasada alışveriş paneli açılır; kapıdan yürüyerek çıkılır ve dışarıda kalınan yere dönülür.\n- Yağmur ayara göre yağar (değişken, hep, hiç); yol yağmurla ıslanır, dinince yavaşça kurur; içeride yağmur görünmez.\n- Süs hayvanları: karga yaklaşınca kaçar, ördek dalgayla yüzer ve karaya çıkmaz, köpek kaldırımda yürür.\nBilinen ve doğru olanlar (hata yazma): Ana sahnede o.yer oyuncunun konumu, o.arac bindiği araç, o.ucak bindiği uçak ya da teknedir; o.iz_ekle çarpışma kutusu ekler; bisiklette yakıt yoktur; market içi oda şehrin dışında (x=-1500) bilerek kurulu; dt en çok 0.05; deniz yüzeyi y=-1.15.",
  "dosyalar": [
-  "dugme.gd",
-  "tepki.gd",
-  "gorev.gd",
-  "tekne.gd",
-  "ana.gd#_oyna,_ol,_diril,darbe,_yumruk,sucla,yakin_arac,_uzakta,_yuru,_aractan,_sur,_yaya_carp,_bin,_in,_uc,_yayalar,_yaya_birak"
+  "servis.gd",
+  "garaj.gd",
+  "market.gd",
+  "icmekan.gd",
+  "yagmur.gd",
+  "hayvan.gd",
+  "ana.gd#_ready,_process,_oyna,_sur,zemin,_kamera,_kaydet,_yukle,iz_ekle,dondur"
  ],
  "tuzak": [
   {
-   "ad": "çift ödeme",
-   "dosya": "gorev.gd",
-   "eski": "o.para += para;",
-   "yeni": "o.para += para + pay;",
-   "iz": "o.para += para + pay;"
+   "ad": "yakıt artar",
+   "dosya": "servis.gd",
+   "eski": "a.yakit = maxf(0, a.yakit - absf(a.v) * dt * TUKET",
+   "yeni": "a.yakit = maxf(0, a.yakit + absf(a.v) * dt * TUKET",
+   "iz": "a.yakit + absf(a.v) * dt * TUKET"
   },
   {
-   "ad": "fren hızlandırır",
-   "dosya": "ana.gd",
-   "eski": "a.v = move_toward(a.v, 0, 24 * b * dt)",
-   "yeni": "a.v = move_toward(a.v, a.top, 24 * b * dt)",
-   "iz": "a.v = move_toward(a.v, a.top, 24 * b * dt)"
+   "ad": "market para verir",
+   "dosya": "market.gd",
+   "eski": "o.para -= m[2]",
+   "yeni": "o.para += m[2]",
+   "iz": "o.para += m[2]"
   },
   {
-   "ad": "direksiyon ortalanmaz",
-   "dosya": "dugme.gd",
-   "eski": "simit = move_toward(simit, 0, dt * 4.5)",
-   "yeni": "simit = move_toward(simit, 1, dt * 4.5)",
-   "iz": "simit = move_toward(simit, 1, dt * 4.5)"
+   "ad": "motor zayıflatır",
+   "dosya": "garaj.gd",
+   "eski": "for i in m: a.guc += 1; a.acc *= 1.12",
+   "yeni": "for i in m: a.guc += 1; a.acc *= .88",
+   "iz": "a.acc *= .88"
   }
  ]
 }
