@@ -62,7 +62,11 @@ func _menu() -> void:
 	var k := VBoxContainer.new(); k.position = Vector2(64, 48); k.add_theme_constant_override("separation", 6); menu.add_child(k); k.add_child(_l("YALIKENT", 84, EMA)); var ic := VBoxContainer.new(); ic.add_theme_constant_override("separation", 4)
 	var ay := VBoxContainer.new(); ay.visible = false; ay.position = Vector2(400, 170); ay.add_theme_constant_override("separation", 14); menu.add_child(ay)
 	k.add_child(_b("Devam et", func(): menu.visible = false)); k.add_child(_b("Harita", func(): menu.visible = false; har.ac())); k.add_child(_b("Ayarlar", func(): ay.visible = not ay.visible)); k.add_child(_b("Ana ekran", func(): o._kaydet(); menu.visible = false; o.giris.don() if o.giris else get_tree().quit())); ayp = ay; menu.visible = false
-	ay.add_child(_sec("Görüntü kalitesi", ["Düşük", "Orta", "Yüksek"], 1 if OS.has_feature("mobile") else 2, kalite)); ay.add_child(_sec("Kare hızı göstergesi", ["Kapalı", "Açık"], 1, func(i): fps = i == 1)); ay.add_child(_sec("Kare sınırı", ["30", "60", "Sınırsız"], 1, func(i): Engine.max_fps = [30, 60, 0][i])); ay.add_child(_sec("Direksiyon", ["Simit", "Oklar"], 0, func(i): dok.oklu = i == 1)); ay.add_child(_sec("Düğme boyu", ["Küçük", "Normal", "Büyük"], 1, func(i): dok.olcek = [.85, 1., 1.18][i])); ay.add_child(_sec("Ses", ["Kapalı", "Kısık", "Açık"], 2, func(i): AudioServer.set_bus_volume_db(0, [-80., -12., 0.][i]); AudioServer.set_bus_mute(0, i == 0))); kalite(1 if OS.has_feature("mobile") else 2)
+	_ayar_oku(); var sc := ScrollContainer.new(); sc.custom_minimum_size = Vector2(840, maxf(300, get_viewport().get_visible_rect().size.y - 200)); sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED; ay.add_child(sc); var iy := VBoxContainer.new(); iy.add_theme_constant_override("separation", 14); sc.add_child(iy)
+	iy.add_child(_sec("Görüntü kalitesi", ["Düşük", "Orta", "Yüksek"], 1 if OS.has_feature("mobile") else 2, kalite, "kalite")); iy.add_child(_sec("Kenar yumuşatma", ["Kapalı", "Açık"], 1, func(i): get_viewport().msaa_3d = Viewport.MSAA_2X if i == 1 else Viewport.MSAA_DISABLED, "msaa")); iy.add_child(_sec("Kare hızı göstergesi", ["Kapalı", "Açık"], 1, func(i): fps = i == 1, "fps")); iy.add_child(_sec("Kare sınırı", ["30", "60", "Sınırsız"], 1, func(i): Engine.max_fps = [30, 60, 0][i], "sinir"))
+	iy.add_child(_sec("Direksiyon", ["Simit", "Oklar"], 0, func(i): dok.oklu = i == 1, "direksiyon")); iy.add_child(_sec("Düğme boyu", ["Küçük", "Normal", "Büyük"], 1, func(i): dok.olcek = [.85, 1., 1.18][i], "dugme")); iy.add_child(_sec("Kamera hızı", ["Yavaş", "Normal", "Hızlı"], 1, func(i): o.kam_hiz = [.6, 1., 1.5][i], "kamera"))
+	iy.add_child(_sec("Hava", ["Değişken", "Yağmurlu", "Hep açık"], 0, func(i): o.yagmur.ayar = ["oto", "acik", "kapali"][i], "hava")); iy.add_child(_sec("Gün süresi", ["24 dk", "48 dk", "96 dk"], 1, func(i): o.gun_hiz = [2., 1., .5][i], "gun"))
+	iy.add_child(_sec("Ses", ["Kapalı", "Kısık", "Açık"], 2, func(i): AudioServer.set_bus_volume_db(0, [-80., -12., 0.][i]); AudioServer.set_bus_mute(0, i == 0), "ses"))
 var ayp: Control; var pen: Control
 func ayar_ac() -> void:
 	if pen: ayp.reparent(menu, false); ayp.position = Vector2(400, 170); ayp.visible = false; pen.queue_free(); pen = null; return
@@ -72,9 +76,22 @@ func _b(t: String, f: Callable) -> Button:
 	var b := Button.new(); b.text = t; b.alignment = HORIZONTAL_ALIGNMENT_LEFT; b.custom_minimum_size = Vector2(280, 60); b.add_theme_font_override("font", F7); b.add_theme_font_size_override("font_size", 34); b.pressed.connect(f)
 	for e in [["normal", Color(1, 1, 1, 0), EMA], ["hover", Color(EMA, .12), EMA], ["pressed", EMA, LAC], ["focus", Color(EMA, .08), EMA]]: var s := StyleBoxFlat.new(); s.bg_color = e[1]; s.content_margin_left = 14; s.set_corner_radius_all(5); b.add_theme_stylebox_override(e[0], s); b.add_theme_color_override("font_color" if e[0] == "normal" else "font_%s_color" % e[0], e[2])
 	return b
-func _sec(t: String, S: Array, ilk: int, f: Callable) -> Control:
+## ayarlar kalıcıdır: user://ayar.json
+var AYAR := {}
+func _ayar_oku() -> void:
+	if not FileAccess.file_exists("user://ayar.json"): return
+	var a = JSON.parse_string(FileAccess.get_file_as_string("user://ayar.json"))
+	if a is Dictionary: AYAR = a
+func _ayar_yaz(k: String, i: int) -> void:
+	AYAR[k] = i; var f := FileAccess.open("user://ayar.json", FileAccess.WRITE); if f: f.store_string(JSON.stringify(AYAR))
+func _secildi(f: Callable, i: int, k: String) -> void:
+	f.call(i)
+	if k != "": _ayar_yaz(k, i)
+func _sec(t: String, S: Array, ilk: int, f: Callable, k := "") -> Control:
+	if k != "": ilk = clampi(int(AYAR.get(k, ilk)), 0, S.size() - 1)
+	f.call(ilk)
 	var v := VBoxContainer.new(); v.add_child(_l(t, 22, EMA)); var h := HBoxContainer.new(); v.add_child(h); var g := ButtonGroup.new()
-	for i in S.size(): var b := _b(S[i], func(): f.call(i)); b.toggle_mode = true; b.button_group = g; b.button_pressed = i == ilk; b.custom_minimum_size = Vector2(130, 52); b.alignment = HORIZONTAL_ALIGNMENT_CENTER; b.add_theme_font_size_override("font_size", 26); var s := StyleBoxFlat.new(); s.bg_color = Color(EMA, .14); s.set_corner_radius_all(5); b.add_theme_stylebox_override("normal", s); h.add_child(b)
+	for i in S.size(): var b := _b(S[i], _secildi.bind(f, i, k)); b.toggle_mode = true; b.button_group = g; b.button_pressed = i == ilk; b.custom_minimum_size = Vector2(130, 52); b.alignment = HORIZONTAL_ALIGNMENT_CENTER; b.add_theme_font_size_override("font_size", 26); var s := StyleBoxFlat.new(); s.bg_color = Color(EMA, .14); s.set_corner_radius_all(5); b.add_theme_stylebox_override("normal", s); h.add_child(b)
 	return v
 func kalite(i: int) -> void:
 	var c: Environment = o.cevre; var v := get_viewport(); v.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2 if i == 2 else Viewport.SCALING_3D_MODE_BILINEAR; v.scaling_3d_scale = [.55, .7, 1.][i]; v.use_taa = i == 1; c.ssr_enabled = i == 2; c.ssao_enabled = i > 0; c.ssil_enabled = i == 2 and not OS.has_feature("mobile"); o.gunes.directional_shadow_max_distance = [90, 160, 240][i]; RenderingServer.directional_shadow_atlas_set_size([1024, 2048, 4096][i], true)

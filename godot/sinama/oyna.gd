@@ -106,6 +106,10 @@ func dokunma() -> void:
 	b("kayıt: para, çanta ve kendi araç geri gelir", o.para == 4321 and mk.canta.ilkyardim == 2 and gb != null and gb.tip == "suv" and gb.guc == 2 and gb.tut == 1, [o.para, mk.canta, gb.tip if gb else null])
 	if gb: o.trafik.park.erase(gb); gb.queue_free(); o.garaj.benim = null
 	mk.canta = {ilkyardim = 0, bidon = 0}; o.para = 500; o.can = 100; o._kaydet()
+	# ayarlar kalıcı: seçilen değer uygulanır ve dosyaya yazılır
+	var hu = o.hud; var ay0: Dictionary = hu.AYAR.duplicate(); hu._secildi(func(i): o.yagmur.ayar = ["oto", "acik", "kapali"][i], 2, "hava"); hu._secildi(func(i): o.kam_hiz = [.6, 1., 1.5][i], 2, "kamera"); hu.AYAR = {}; hu._ayar_oku()
+	b("ayarlar: seçilir, kaydedilir, geri okunur", o.yagmur.ayar == "kapali" and o.kam_hiz == 1.5 and int(hu.AYAR.get("hava", -1)) == 2 and int(hu.AYAR.get("kamera", -1)) == 2, hu.AYAR)
+	hu.AYAR = ay0; hu._ayar_yaz("hava", int(ay0.get("hava", 0))); hu._ayar_yaz("kamera", int(ay0.get("kamera", 1))); o.yagmur.ayar = "oto"; o.kam_hiz = 1.
 	var cs := Tasit.yap("sedan"); o.trafik.add_child(cs); o.trafik.park.append(cs); cs.position = Vector3(300, 0, -2); cs.rotation.y = PI; o.yer = cs.position + Vector3(cs.en / 2 + .6, 0, 0); o._bin(); await bas(["ileri"], 3.); b("çitten geçilmez (araç)", o.arac == cs and cs.position.z > -9.5, cs.position); cs.v = 0; o._bin(); o.trafik.park.erase(cs); cs.queue_free()
 	for e2 in o.H: e2.ol = .01
 	o.can = 100; o.aranma = 0

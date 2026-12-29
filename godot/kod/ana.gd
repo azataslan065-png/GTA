@@ -61,13 +61,14 @@ func _yaya_yer(e: Dictionary) -> void:
 func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED: dondur(e.relative * .0025)
 	if e is InputEventMouseButton and e.pressed and basla and not OS.has_feature("mobile"): Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-func dondur(v: Vector2) -> void: yaw -= v.x; pitch = clampf(pitch + v.y, -.5, 1.1); serbest = 1.4
+var kam_hiz := 1.; var gun_hiz := 1.
+func dondur(v: Vector2) -> void: v *= kam_hiz; yaw -= v.x; pitch = clampf(pitch + v.y, -.5, 1.1); serbest = 1.4
 func _process(dt: float) -> void:
 	dt = minf(dt, .05); ks += dt; Ucak.zaman += dt; RenderingServer.global_shader_parameter_set("zaman", Ucak.zaman)
 	for u in U:
 		if u is Tekne and u != ucak and u.position.distance_to(yer) < 400: u.v = move_toward(u.v, 0, dt * 2); u.duzelt(dt)
 	if basla: _oyna(dt)
-	_yayalar(dt); hayvan.ilerle(dt); yagmur.ilerle(dt); trafik.ilerle(dt); _kamera(dt); saat = fmod(saat + dt / 120. * (60. if Input.is_action_pressed("saat") else 1.), 24.); if Engine.get_process_frames() % 20 == 0: _hava()
+	_yayalar(dt); hayvan.ilerle(dt); yagmur.ilerle(dt); trafik.ilerle(dt); _kamera(dt); saat = fmod(saat + dt / 120. * gun_hiz * (60. if Input.is_action_pressed("saat") else 1.), 24.); if Engine.get_process_frames() % 20 == 0: _hava()
 func _oyna(dt: float) -> void:
 	var dk: Dugme = hud.dok; var g := Vector2(Input.get_axis("sol", "sag"), Input.get_axis("geri", "ileri")); var gz := Input.get_action_strength("gaz"); var fr := Input.get_action_strength("fren")
 	if olum > 0:
