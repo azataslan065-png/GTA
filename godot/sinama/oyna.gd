@@ -72,6 +72,12 @@ func dokunma() -> void:
 	b("hayvan: ördek dalgayla yüzer, karaya çıkmaz", su < .02 and od.n.position.x > 978, [snappedf(su, .001), snappedf(od.n.position.x, .1)])
 	o.yer = Vector3(448, 0, 448); var kk: Dictionary = hv.K.filter(func(q): return q.tur == "kopek")[0]; hv.koy(kk); kk.bek = -1.; var k0p: Vector3 = kk.n.position; var ic := 0.; for i in 120: await get_tree().process_frame; ic = maxf(ic, o.it(Vector3(kk.n.position.x, 0, kk.n.position.z), .2).distance_to(Vector3(kk.n.position.x, 0, kk.n.position.z)))
 	b("hayvan: köpek kaldırımda yürür, binaya girmez", kk.n.position.distance_to(k0p) > 1.5 and ic < .01, [snappedf(kk.n.position.distance_to(k0p), .1), snappedf(ic, .01)])
+	# yakıt ve tamirci (3. adım)
+	var ya := Tasit.yap("sedan"); o.trafik.add_child(ya); o.trafik.park.append(ya); ya.position = Vector3(445.2, 0, 60); ya.rotation.y = 0; o.yer = ya.position + Vector3(ya.en / 2 + .6, 0, 0); o._bin(); ya.yakit = .4; await bas(["ileri"], 3.); var bit: bool = ya.yakit <= 0; ya.v = 0.; await bas(["ileri"], 2.); b("yakıt biter, bitince araç gitmez", bit and absf(ya.v) < .5, [snappedf(ya.yakit, .01), snappedf(ya.v, .1)])
+	var pp: Vector2 = o.servis.P[0]; var yy := Vector3(pp.x + 3.2, 0, pp.y); yy = o.it(yy, 1.2); ya.position = yy; ya.v = 0; ya.yakit = 20.; o.para = 1000; o.aranma = 0; await bas([], 4.5); b("benzinlikte depo dolar, ücret alınır", ya.yakit >= 99.5 and o.para == 880, [snappedf(ya.yakit, .1), o.para, yy])
+	var tp: Vector2 = o.servis.T[0]; var ty := Vector3.ZERO; for k in 24: ty = Vector3(tp.x + cos(k * .26) * 9, 0, tp.y + sin(k * .26) * 9); if o.it(ty, 1.2).distance_to(ty) < .01: break
+	ya.position = ty; ya.v = 0; ya.hp = 50.; o.para = 1000; o.aranma = 2; o.trafik.polis(2); await bas([], .5); b("tamirci onarır, boyayıp aranmayı siler", ya.hp == 100. and o.aranma == 0 and o.para == 550, [ya.hp, o.aranma, o.para, ty])
+	ya.v = 0; o._bin(); o.trafik.park.erase(ya); ya.queue_free(); o.para = 500
 	var cs := Tasit.yap("sedan"); o.trafik.add_child(cs); o.trafik.park.append(cs); cs.position = Vector3(300, 0, -2); cs.rotation.y = PI; o.yer = cs.position + Vector3(cs.en / 2 + .6, 0, 0); o._bin(); await bas(["ileri"], 3.); b("çitten geçilmez (araç)", o.arac == cs and cs.position.z > -9.5, cs.position); cs.v = 0; o._bin(); o.trafik.park.erase(cs); cs.queue_free()
 	for e2 in o.H: e2.ol = .01
 	o.can = 100; o.aranma = 0

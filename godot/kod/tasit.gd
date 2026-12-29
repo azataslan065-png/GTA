@@ -10,7 +10,12 @@ const OTUR := {motosiklet = Vector3(0, -.12, -.22), uzunyol = Vector3(0, -.22, -
 const BOYA := [Color(.6, .61, .63), Color(.045, .047, .052), Color(.88, .88, .87), Color(.88, .88, .87), Color(.2, .21, .23), Color(.3, .31, .33), Color(.4, .035, .03), Color(.035, .075, .2), Color(.05, .1, .075), Color(.33, .27, .19), Color(.1, .17, .27), Color(.3, .055, .045)]
 static var _bil: Dictionary; static var _mal := {}; static var _gol: ShaderMaterial; static var _huz: ShaderMaterial
 var tip := ""; var ad := ""; var acc := 0.; var top := 0.; var tutus := 1.; var kutle := 1.; var iki := false; var boy := 4.; var en := 1.8; var yuk := 1.4
-var v := 0.; var kir := 0.; var hp := 100.; var fren := false; var yat := 0.; var egil := 0.; var surucu := false; var govde: Node3D; var teker: Array[Node3D] = []; var r := .3; var siren: Array[MeshInstance3D] = []; var ai := {}
+var v := 0.; var kir := 0.; var hp := 100.; var yakit := 100.; var fren := false; var yat := 0.; var egil := 0.; var surucu := false; var govde: Node3D; var teker: Array[Node3D] = []; var r := .3; var siren: Array[MeshInstance3D] = []; var ai := {}
+## gövdeyi yeniden boyar (tamircide)
+func boya(c: Color) -> void:
+	for m in govde.find_children("*", "MeshInstance3D", true, false):
+		var e = m.get_instance_shader_parameter("boya")
+		if e is Color: c.a = e.a; m.set_instance_shader_parameter("boya", c)
 static func yap(t: String, renk = null) -> Tasit:
 	var a := Tasit.new(); a.tip = t; var T: Array = TIP[t]; a.ad = T[0]; a.acc = T[1]; a.top = T[2]; a.tutus = T[3]; a.kutle = T[4]; a.iki = t in IKI
 	if _bil.is_empty(): _bil = JSON.parse_string(FileAccess.get_file_as_string("res://veri/arac.json"))
