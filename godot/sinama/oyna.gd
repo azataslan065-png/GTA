@@ -72,6 +72,12 @@ func dokunma() -> void:
 	b("hayvan: ördek dalgayla yüzer, karaya çıkmaz", su < .02 and od.n.position.x > 978, [snappedf(su, .001), snappedf(od.n.position.x, .1)])
 	o.yer = Vector3(448, 0, 448); var kk: Dictionary = hv.K.filter(func(q): return q.tur == "kopek")[0]; hv.koy(kk); kk.bek = -1.; var k0p: Vector3 = kk.n.position; var ic := 0.; for i in 120: await get_tree().process_frame; ic = maxf(ic, o.it(Vector3(kk.n.position.x, 0, kk.n.position.z), .2).distance_to(Vector3(kk.n.position.x, 0, kk.n.position.z)))
 	b("hayvan: köpek kaldırımda yürür, binaya girmez", kk.n.position.distance_to(k0p) > 1.5 and ic < .01, [snappedf(kk.n.position.distance_to(k0p), .1), snappedf(ic, .01)])
+	# polis denize girmez, teknedeki oyuncunun canını götürmez (ara sıra kalan "tekne iner" sınamasının nedeni)
+	var pt: Tekne = o.U.filter(func(q): return q is Tekne)[0]; o.can = 100; o.yer = pt.position + Vector3(-pt.en / 2 - 2, 0, 0).rotated(Vector3.UP, pt.yon); o._bin(); pt.position = Vector3(990, pt.su, 617); o.aranma = 3; o.trafik.polis(3); var pk: Tasit = null
+	for x in o.trafik.A: if x.ai.get("kovala", false): pk = x; break
+	if pk: pk.position = Vector3(972, 0, 617); await bas([], 4.); b("polis denize girmez, teknedekinin canı gitmez", pk.position.x <= 974.01 and o.can > 95 and o.ucak == pt, [snappedf(pk.position.x, .1), snappedf(o.can, .1)])
+	else: b("polis denize girmez (polis aracı çıkmadı)", false)
+	o.aranma = 0; o.trafik.polis(0); pt.v = 0; pt.yerde = true; o._bin(); pt.position = Vector3(979.2, pt.su, 672); o.can = 100
 	# yakıt ve tamirci (3. adım)
 	var ya := Tasit.yap("sedan"); o.trafik.add_child(ya); o.trafik.park.append(ya); ya.position = Vector3(445.2, 0, 60); ya.rotation.y = 0; o.yer = ya.position + Vector3(ya.en / 2 + .6, 0, 0); o._bin(); ya.yakit = .4; await bas(["ileri"], 3.); var bit: bool = ya.yakit <= 0; ya.v = 0.; await bas(["ileri"], 2.); b("yakıt biter, bitince araç gitmez", bit and absf(ya.v) < .5, [snappedf(ya.yakit, .01), snappedf(ya.v, .1)])
 	var pp: Vector2 = o.servis.P[0]; var yy := Vector3(pp.x + 3.2, 0, pp.y); yy = o.it(yy, 1.2); ya.position = yy; ya.v = 0; ya.yakit = 20.; o.para = 1000; o.aranma = 0; await bas([], 4.5); b("benzinlikte depo dolar, ücret alınır", ya.yakit >= 99.5 and o.para == 880, [snappedf(ya.yakit, .1), o.para, yy])

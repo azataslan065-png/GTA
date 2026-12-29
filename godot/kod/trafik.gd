@@ -57,7 +57,8 @@ func _kovala(a: Tasit, dt: float) -> void:
 	var ya := atan2(h.x - X.x, h.y - X.y); var f := angle_difference(a.rotation.y, ya); a.kir = clampf(f, -.5, .5); a.rotation.y += clampf(f, -2.2 * dt, 2.2 * dt); a.v = move_toward(a.v, clampf(m * 1.4, 0, 30) * (1. if absf(f) < .6 else .45), 12 * dt)
 	var n := a.position + Vector3(sin(a.rotation.y), 0, cos(a.rotation.y)) * a.v * dt; var t: Vector3 = oyun.it(n, 1.1)
 	if t.distance_to(n) > .02: a.v *= .6
-	a.position = t; if m < 6: oyun.can -= (6. if oyun.arac else 14.) * dt
+	t.x = clampf(t.x, 2, 1015); t.z = clampf(t.z, -195 if t.x > 60 and t.x < 955 else 2, 958); if Dogal.kum(t.z) < .02: t.x = minf(t.x, 974) # polis de karada kalır, denize girmez
+	a.position = t; if m < 6 and not oyun.ucak and not oyun.suda: oyun.can -= (6. if oyun.arac else 14.) * dt # teknedeki ya da yüzen oyuncuya yetişemez
 	if m > 260: a.ai.on = false; a.ai.kovala = false; a.visible = false
 func polis(seviye: int) -> void:
 	var n := 0
