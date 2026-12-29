@@ -96,6 +96,16 @@ func dokunma() -> void:
 		var gk: Dictionary = gr.kayit(); b("garaj: kendi aracın kayda girer", gk.get("tip") == "sedan" and gk.get("guc") == 1 and absf(gk.renk[1] - .5) < .01, gk)
 		ba.v = 0; o._bin(); await bas([], .1); o.trafik.park.erase(ba); ba.queue_free(); gr.benim = null
 	o.para = 500
+	# market ve çanta (3. adım), kayıt geri yükleme
+	var mk = o.market; var mp: Vector2 = mk.Y[0]; o.yer = o.it(Vector3(mp.x, 0, mp.y + 8), .5); o.para = 1000; o.can = 50; mk.canta = {ilkyardim = 0, bidon = 0}; await bas([], .2); var my: bool = mk.yakin() and o.hud.dok.duzen().has("market")
+	mk.al("sandvic"); mk.al("ilkyardim"); mk.al("bidon"); b("market: düğme çıkar, yiyecek can verir, çantaya girer", my and o.can >= 90 and o.can < 91 and mk.canta.ilkyardim == 1 and mk.canta.bidon == 1 and o.para == 730, [my, o.can, mk.canta, o.para])
+	o.can = 10; await bas([], .2); b("çanta: can azalınca ilk yardım kendiliğinden", o.can >= 99.9 and mk.canta.ilkyardim == 0, [o.can, mk.canta])
+	var mb := Tasit.yap("sedan"); o.trafik.add_child(mb); o.trafik.park.append(mb); mb.position = Vector3(445.2, 0, 60); o.yer = mb.position + Vector3(mb.en / 2 + .6, 0, 0); o._bin(); mb.yakit = 0.; await bas([], .2); b("çanta: yakıt bitince bidon kendiliğinden", mb.yakit == 30. and mk.canta.bidon == 0, [mb.yakit, mk.canta])
+	mb.v = 0; o._bin(); o.trafik.park.erase(mb); mb.queue_free()
+	mk.canta = {ilkyardim = 2, bidon = 1}; o.para = 4321; o.garaj.koy("suv", Color(.2, .3, .4), 2, 1); o._kaydet(); o.garaj.benim.queue_free(); o.trafik.park.erase(o.garaj.benim); o.garaj.benim = null; mk.canta = {ilkyardim = 0, bidon = 0}; o.para = 0; o._yukle(); var gb = o.garaj.benim
+	b("kayıt: para, çanta ve kendi araç geri gelir", o.para == 4321 and mk.canta.ilkyardim == 2 and gb != null and gb.tip == "suv" and gb.guc == 2 and gb.tut == 1, [o.para, mk.canta, gb.tip if gb else null])
+	if gb: o.trafik.park.erase(gb); gb.queue_free(); o.garaj.benim = null
+	mk.canta = {ilkyardim = 0, bidon = 0}; o.para = 500; o.can = 100; o._kaydet()
 	var cs := Tasit.yap("sedan"); o.trafik.add_child(cs); o.trafik.park.append(cs); cs.position = Vector3(300, 0, -2); cs.rotation.y = PI; o.yer = cs.position + Vector3(cs.en / 2 + .6, 0, 0); o._bin(); await bas(["ileri"], 3.); b("çitten geçilmez (araç)", o.arac == cs and cs.position.z > -9.5, cs.position); cs.v = 0; o._bin(); o.trafik.park.erase(cs); cs.queue_free()
 	for e2 in o.H: e2.ol = .01
 	o.can = 100; o.aranma = 0

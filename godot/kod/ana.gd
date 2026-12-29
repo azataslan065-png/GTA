@@ -2,7 +2,7 @@ extends Node3D
 ## Yalıkent — oyun akışı: yaya, araç, uçak; çarpışma, kamera, saat, polis, kayıt
 const C := 64.
 var plan: Dictionary; var kam := Camera3D.new(); var gunes := DirectionalLight3D.new(); var cevre := Environment.new(); var trafik: Trafik; var ins: Insanlar; var hud: Hud; var gok: PanoramaSkyMaterial
-var yer := Vector3(904, .145, 420); var hiz := 0.; var bak := 0.; var yaw := PI * .5; var pitch := .12; var dusey := 0.; var arac: Tasit; var ucak: Ucak; var can := 100.; var para := 500; var aranma := 0; var suc := 0.; var saat := 10.5; var ben: Kisi; var H: Array = []; var U: Array[Ucak] = []; var serbest := 0.; var iz := {}; var basla := false; var ks := 0.; var hedef = null; var giris = null; var ses: Ses; var tepki: Tepki; var gorev: Gorev; var suda := false; var olum := 0.; var bak_hedef := 0.; var bak_t := 0.; var jest_t := 0.; var carp_t := 0.; var halka: MeshInstance3D; var kop_v := 0.; var havuz: Array[Kisi] = []; var kamera := 0; var _hava_k := false; var hayvan: Hayvanlar; var servis: Servis; var yagmur: Yagmur; var garaj: Garaj
+var yer := Vector3(904, .145, 420); var hiz := 0.; var bak := 0.; var yaw := PI * .5; var pitch := .12; var dusey := 0.; var arac: Tasit; var ucak: Ucak; var can := 100.; var para := 500; var aranma := 0; var suc := 0.; var saat := 10.5; var ben: Kisi; var H: Array = []; var U: Array[Ucak] = []; var serbest := 0.; var iz := {}; var basla := false; var ks := 0.; var hedef = null; var giris = null; var ses: Ses; var tepki: Tepki; var gorev: Gorev; var suda := false; var olum := 0.; var bak_hedef := 0.; var bak_t := 0.; var jest_t := 0.; var carp_t := 0.; var halka: MeshInstance3D; var kop_v := 0.; var havuz: Array[Kisi] = []; var kamera := 0; var _hava_k := false; var hayvan: Hayvanlar; var servis: Servis; var yagmur: Yagmur; var garaj: Garaj; var market: Market
 func _ready() -> void:
 	randomize(); plan = JSON.parse_string(FileAccess.get_file_as_string("res://veri/sehir.json")); _tuslar(); _isik()
 	add_child((load("res://veri/dunya.scn") as PackedScene).instantiate()); ins = Insanlar.new(); add_child(ins)
@@ -18,7 +18,7 @@ func _ready() -> void:
 	for e in [["pervaneli", 330, -48, PI], ["ciftkanat", 355, -48, PI], ["roketucak", 382, -48, PI], ["yolcuucagi", 412, -48, PI], ["helikopter", 422, 229, 0.], ["uzaygemisi", 590, -52, PI], ["uzayavcisi", 620, -52, PI]]: var u := Ucak.yap(e[0]); add_child(u); u.position = Vector3(e[1], Dogal.yer(e[1], e[2]) + .02, e[2]); u.yon = e[3]; u.rotation.y = u.yon; U.append(u)
 	for e in [["sandal", 979.2, 672, PI], ["sahilguvenlik", 981.5, 640, 0.], ["romorkor", 984, 762, 0.], ["yelkenli", 1070, 700, .6], ["yukgemisi", 1010.5, 860, PI]]: var u := Tekne.yap_(e[0]); add_child(u); u.position = Vector3(e[1], u.su, e[2]); u.yon = e[3]; U.append(u)
 	for e in [["ambulans", 612, 249.8, PI / 2], ["taksi", 484, 441.8, PI / 2], ["otobus", 548, 505.8, PI / 2], ["tanker", 676, 121.8, PI / 2], ["mopet", 868, 313.6, PI / 2], ["bisiklet", 903.6, 392, 0.]]: var a := Tasit.yap(e[0]); add_child(a); a.position = Vector3(e[1], 0, e[2]); a.rotation.y = e[3]; trafik.park.append(a); _far(a, false)
-	gorev = Gorev.new(); gorev.o = self; add_child(gorev); hayvan = Hayvanlar.new(); hayvan.o = self; add_child(hayvan); servis = Servis.new(); servis.o = self; add_child(servis); yagmur = Yagmur.new(); yagmur.o = self; add_child(yagmur); garaj = Garaj.new(); garaj.o = self; add_child(garaj)
+	gorev = Gorev.new(); gorev.o = self; add_child(gorev); hayvan = Hayvanlar.new(); hayvan.o = self; add_child(hayvan); servis = Servis.new(); servis.o = self; add_child(servis); yagmur = Yagmur.new(); yagmur.o = self; add_child(yagmur); garaj = Garaj.new(); garaj.o = self; add_child(garaj); market = Market.new(); market.o = self; add_child(market)
 	kam.near = .12; kam.far = 6000; kam.fov = 60; add_child(kam); kam.current = true; hud = Hud.new(); hud.o = self; add_child(hud); ses = Ses.new(); ses.o = self; add_child(ses); _yukle(); _hava()
 	var a := OS.get_cmdline_user_args()
 	if a.size() and a[0].begins_with("["): _cek(a[0])
@@ -81,7 +81,7 @@ func _oyna(dt: float) -> void:
 		ben.visible = false
 	elif arac: _sur(dt, clampf(g.x + dk.yon(), -1, 1), maxf(maxf(gz, g.y), dk.gazv if dk.vites > 0 else 0.), maxf(fr, dk.frenv), maxf(-g.y, dk.gazv if dk.vites < 0 else 0.), Input.is_action_pressed("elfreni") or dk.bas("elfreni"))
 	else: _yuru(dt, (g + dk.cubuk()).limit_length(1), gz > .3 or dk.bas("kos"), Input.is_action_just_pressed("zipla") or dk.al("zipla"))
-	_kopuk(dt); tepki.ilerle(dt); gorev.ilerle(dt); servis.ilerle(dt); garaj.ilerle(dt); jest_t -= dt
+	_kopuk(dt); tepki.ilerle(dt); gorev.ilerle(dt); servis.ilerle(dt); garaj.ilerle(dt); market.ilerle(dt); jest_t -= dt
 	if Input.is_action_just_pressed("isbas") or dk.al("isbas"): gorev.basla()
 	if dk.al("birak"): gorev.seri = 0; gorev.bitir("İş bırakıldı")
 	if dk.al("kalsin") or (gorev.secim and Input.is_action_just_pressed("selam")): gorev.sec(1)
@@ -274,9 +274,15 @@ func _kamera(dt: float) -> void:
 	if suda and not ucak: hp_.y = maxf(hp_.y, -.5 + Tekne.dalga(hp_.x, hp_.z)); o.y = maxf(o.y, -.9)
 	kam.position = kam.position.lerp(hp_, 1 - exp(-dt * 16)) if kam.position.distance_to(hp_) < 25 else hp_; hud.sars = maxf(0, hud.sars - dt * 2); kam.look_at(o + y * 6 + Vector3(randf() - .5, randf() - .5, 0) * hud.sars * .25); kam.fov = lerpf(kam.fov, 60 + (clampf(absf(arac.v) / 45, 0, 1) * 14 if arac else 0.), dt * 3)
 func _kaydet() -> void:
-	var f := FileAccess.open("user://kayit.json", FileAccess.WRITE); if f: f.store_string(JSON.stringify({para = para, saat = saat, x = yer.x, z = yer.z, arac = garaj.kayit() if garaj else {}}))
+	var f := FileAccess.open("user://kayit.json", FileAccess.WRITE); if f: f.store_string(JSON.stringify({para = para, saat = saat, x = yer.x, z = yer.z, arac = garaj.kayit() if garaj else {}, canta = market.canta if market else {}}))
 func _yukle() -> void:
-	if FileAccess.file_exists("user://kayit.json"): var k = JSON.parse_string(FileAccess.get_file_as_string("user://kayit.json")); if k: para = int(k.para); saat = k.saat; if k.get("arac") is Dictionary: garaj.yukle(k.arac)
+	if not FileAccess.file_exists("user://kayit.json"): return
+	var k = JSON.parse_string(FileAccess.get_file_as_string("user://kayit.json"))
+	if not k is Dictionary: return
+	para = int(k.para); saat = k.saat
+	if k.get("arac") is Dictionary: garaj.yukle(k.arac)
+	if k.get("canta") is Dictionary:
+		for c in market.canta: market.canta[c] = int(k.canta.get(c, 0))
 var _cekim := false
 func _cek(l: String) -> void:
 	for o in JSON.parse_string(l):

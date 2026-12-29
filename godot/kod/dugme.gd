@@ -47,6 +47,7 @@ func duzen() -> Dictionary:
 			var n := ["selam", "konus", "laf", "vur"]; var y := ["Selam", "Konuş", "Laf at", "Vur"]
 			for i in 4: d[n[i]] = [Vector2(s.x / 2 + (i - 1.5) * 138 * u, s.y - 46 * u), 27. * u, y[i], "kisa"]
 	if o.garaj.yakin() and not o.garaj.panel: d.galeri = [Vector2(20 + 27 * 3.6 * u, 182), 27. * u, "Galeri", "hap"]
+	if o.market.yakin() and not o.market.panel: d.market = [Vector2(20 + 27 * 3.6 * u, 182), 27. * u, "Market", "hap"]
 	if o.gorev.isi() != "": d.isbas = [Vector2(20 + 27 * 3.6 * u, 118), 27. * u, "İşe başla", "hap"]
 	elif o.gorev.ad != "": d.birak = [Vector2(352, 122), 24., "×", ""]
 	if o.gorev.secim: d.kalsin = [Vector2(s.x / 2 - 170 * u, s.y * .62), 44. * u, "Bende kalsın", "hap"]; d.teslim = [Vector2(s.x / 2 + 170 * u, s.y * .62), 44. * u, "Polise ver", "hap"]
