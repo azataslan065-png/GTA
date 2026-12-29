@@ -2,7 +2,7 @@ extends Node3D
 ## Yalıkent — oyun akışı: yaya, araç, uçak; çarpışma, kamera, saat, polis, kayıt
 const C := 64.
 var plan: Dictionary; var kam := Camera3D.new(); var gunes := DirectionalLight3D.new(); var cevre := Environment.new(); var trafik: Trafik; var ins: Insanlar; var hud: Hud; var gok: PanoramaSkyMaterial
-var yer := Vector3(904, .145, 420); var hiz := 0.; var bak := 0.; var yaw := PI * .5; var pitch := .12; var dusey := 0.; var arac: Tasit; var ucak: Ucak; var can := 100.; var para := 500; var aranma := 0; var suc := 0.; var saat := 10.5; var ben: Kisi; var H: Array = []; var U: Array[Ucak] = []; var serbest := 0.; var iz := {}; var basla := false; var ks := 0.; var hedef = null; var giris = null; var ses: Ses; var tepki: Tepki; var gorev: Gorev; var suda := false; var olum := 0.; var bak_hedef := 0.; var bak_t := 0.; var jest_t := 0.; var carp_t := 0.; var halka: MeshInstance3D; var kop_v := 0.; var havuz: Array[Kisi] = []; var kamera := 0; var _hava_k := false; var hayvan: Hayvanlar; var servis: Servis
+var yer := Vector3(904, .145, 420); var hiz := 0.; var bak := 0.; var yaw := PI * .5; var pitch := .12; var dusey := 0.; var arac: Tasit; var ucak: Ucak; var can := 100.; var para := 500; var aranma := 0; var suc := 0.; var saat := 10.5; var ben: Kisi; var H: Array = []; var U: Array[Ucak] = []; var serbest := 0.; var iz := {}; var basla := false; var ks := 0.; var hedef = null; var giris = null; var ses: Ses; var tepki: Tepki; var gorev: Gorev; var suda := false; var olum := 0.; var bak_hedef := 0.; var bak_t := 0.; var jest_t := 0.; var carp_t := 0.; var halka: MeshInstance3D; var kop_v := 0.; var havuz: Array[Kisi] = []; var kamera := 0; var _hava_k := false; var hayvan: Hayvanlar; var servis: Servis; var yagmur: Yagmur
 func _ready() -> void:
 	randomize(); plan = JSON.parse_string(FileAccess.get_file_as_string("res://veri/sehir.json")); _tuslar(); _isik()
 	add_child((load("res://veri/dunya.scn") as PackedScene).instantiate()); ins = Insanlar.new(); add_child(ins)
@@ -18,7 +18,7 @@ func _ready() -> void:
 	for e in [["pervaneli", 330, -48, PI], ["ciftkanat", 355, -48, PI], ["roketucak", 382, -48, PI], ["yolcuucagi", 412, -48, PI], ["helikopter", 422, 229, 0.], ["uzaygemisi", 590, -52, PI], ["uzayavcisi", 620, -52, PI]]: var u := Ucak.yap(e[0]); add_child(u); u.position = Vector3(e[1], Dogal.yer(e[1], e[2]) + .02, e[2]); u.yon = e[3]; u.rotation.y = u.yon; U.append(u)
 	for e in [["sandal", 979.2, 672, PI], ["sahilguvenlik", 981.5, 640, 0.], ["romorkor", 984, 762, 0.], ["yelkenli", 1070, 700, .6], ["yukgemisi", 1010.5, 860, PI]]: var u := Tekne.yap_(e[0]); add_child(u); u.position = Vector3(e[1], u.su, e[2]); u.yon = e[3]; U.append(u)
 	for e in [["ambulans", 612, 249.8, PI / 2], ["taksi", 484, 441.8, PI / 2], ["otobus", 548, 505.8, PI / 2], ["tanker", 676, 121.8, PI / 2], ["mopet", 868, 313.6, PI / 2], ["bisiklet", 903.6, 392, 0.]]: var a := Tasit.yap(e[0]); add_child(a); a.position = Vector3(e[1], 0, e[2]); a.rotation.y = e[3]; trafik.park.append(a); _far(a, false)
-	gorev = Gorev.new(); gorev.o = self; add_child(gorev); hayvan = Hayvanlar.new(); hayvan.o = self; add_child(hayvan); servis = Servis.new(); servis.o = self; add_child(servis)
+	gorev = Gorev.new(); gorev.o = self; add_child(gorev); hayvan = Hayvanlar.new(); hayvan.o = self; add_child(hayvan); servis = Servis.new(); servis.o = self; add_child(servis); yagmur = Yagmur.new(); yagmur.o = self; add_child(yagmur)
 	kam.near = .12; kam.far = 6000; kam.fov = 60; add_child(kam); kam.current = true; hud = Hud.new(); hud.o = self; add_child(hud); ses = Ses.new(); ses.o = self; add_child(ses); _yukle(); _hava()
 	var a := OS.get_cmdline_user_args()
 	if a.size() and a[0].begins_with("["): _cek(a[0])
@@ -34,9 +34,9 @@ func _isik() -> void:
 	var w := WorldEnvironment.new(); w.environment = c; add_child(w); gunes.shadow_enabled = true; gunes.directional_shadow_max_distance = 240; gunes.directional_shadow_split_1 = .06; gunes.directional_shadow_split_2 = .18; gunes.directional_shadow_split_3 = .45; gunes.directional_shadow_blend_splits = true; gunes.light_angular_distance = .5; gunes.shadow_bias = .04; gunes.shadow_normal_bias = 1.2; add_child(gunes)
 var _g := ""
 func _hava() -> void:
-	var f := saat; var g := "gece" if f < 5 or f > 20.3 else ("aksam" if f < 7 or f > 18.2 else "gun"); if g != _g: _g = g; gok.panorama = load("res://gok/%s.hdr" % g)
+	var f := saat; var g := "gece" if f < 5 or f > 20.3 else ("aksam" if f < 7 or f > 18.2 else "gun"); var gy := g if yagmur == null or yagmur.siddet < .35 or g == "gece" else "kapali"; if gy != _g: _g = gy; gok.panorama = load("res://gok/%s.hdr" % gy)
 	var e := sin(clampf((f - 5.6) / 13.6, 0, 1) * PI); var el := maxf(e * 56, 12); var az := deg_to_rad(110 - (f - 5.6) / 13.6 * 200.); gunes.rotation = Vector3(-deg_to_rad(el), az, 0); var gc: bool = g == "gece"; gunes.light_color = Color(.55, .66, 1.) if gc else Color(1, lerpf(.62, .96, clampf(e * 2, 0, 1)), lerpf(.36, .88, clampf(e * 2, 0, 1))); gunes.light_energy = .12 if gc else lerpf(.5, 2.9, clampf(e * 1.6, 0, 1))
-	cevre.sky_rotation = Vector3(0, az - 0.6, 0); cevre.tonemap_exposure = {gun = 1.18, aksam = .58, gece = 1.35}[g]; cevre.fog_density = {gun = .00045, aksam = .0006, gece = .0009}[g]; RenderingServer.global_shader_parameter_set("gece", {gun = 0., aksam = .7, gece = 1.}[g])
+	cevre.sky_rotation = Vector3(0, az - 0.6, 0); cevre.tonemap_exposure = {gun = 1.18, aksam = .58, gece = 1.35}[g]; cevre.fog_density = {gun = .00045, aksam = .0006, gece = .0009}[g] + (yagmur.siddet * .0022 if yagmur else 0.); if yagmur: gunes.light_energy *= 1. - .72 * yagmur.siddet; RenderingServer.global_shader_parameter_set("gece", {gun = 0., aksam = .7, gece = 1.}[g])
 func zemin(x: float, z: float) -> float: return .38 if yer.y > -.6 and Dogal.iskele(x, z) else Dogal.yer(x, z)
 func it(p: Vector3, r: float) -> Vector3:
 	for i in range(floori((p.x - r) / 16), floori((p.x + r) / 16) + 1): for j in range(floori((p.z - r) / 16), floori((p.z + r) / 16) + 1):
@@ -67,7 +67,7 @@ func _process(dt: float) -> void:
 	for u in U:
 		if u is Tekne and u != ucak and u.position.distance_to(yer) < 400: u.v = move_toward(u.v, 0, dt * 2); u.duzelt(dt)
 	if basla: _oyna(dt)
-	_yayalar(dt); hayvan.ilerle(dt); trafik.ilerle(dt); _kamera(dt); saat = fmod(saat + dt / 120. * (60. if Input.is_action_pressed("saat") else 1.), 24.); if Engine.get_process_frames() % 20 == 0: _hava()
+	_yayalar(dt); hayvan.ilerle(dt); yagmur.ilerle(dt); trafik.ilerle(dt); _kamera(dt); saat = fmod(saat + dt / 120. * (60. if Input.is_action_pressed("saat") else 1.), 24.); if Engine.get_process_frames() % 20 == 0: _hava()
 func _oyna(dt: float) -> void:
 	var dk: Dugme = hud.dok; var g := Vector2(Input.get_axis("sol", "sag"), Input.get_axis("geri", "ileri")); var gz := Input.get_action_strength("gaz"); var fr := Input.get_action_strength("fren")
 	if olum > 0:

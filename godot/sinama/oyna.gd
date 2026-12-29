@@ -78,6 +78,9 @@ func dokunma() -> void:
 	var tp: Vector2 = o.servis.T[0]; var ty := Vector3.ZERO; for k in 24: ty = Vector3(tp.x + cos(k * .26) * 9, 0, tp.y + sin(k * .26) * 9); if o.it(ty, 1.2).distance_to(ty) < .01: break
 	ya.position = ty; ya.v = 0; ya.hp = 50.; o.para = 1000; o.aranma = 2; o.trafik.polis(2); await bas([], .5); b("tamirci onarır, boyayıp aranmayı siler", ya.hp == 100. and o.aranma == 0 and o.para == 550, [ya.hp, o.aranma, o.para, ty])
 	ya.v = 0; o._bin(); o.trafik.park.erase(ya); ya.queue_free(); o.para = 500
+	# yağmur (3. adım): açılınca yağar ve yol ıslanır, kapanınca diner ve yol kurur
+	var yg = o.yagmur; var sa0: float = o.saat; o.saat = 14.; yg.ayar = "acik"; yg.siddet = .9; yg.islak = .9; await bas([], .3); b("yağmur: yağar, yol ıslak, gök kapanır", yg.P.emitting and yg.islak > .8 and o._g == "kapali", [yg.P.emitting, o._g])
+	yg.ayar = "kapali"; yg.siddet = 0.; await bas([], .3); var ik: float = yg.islak; yg.islak = 0.; await bas([], .2); b("yağmur: diner, yol yavaş kurur", not yg.P.emitting and ik > .8 and yg.islak < .01, [yg.P.emitting, snappedf(ik, .01)]); yg.ayar = "oto"; o.saat = sa0; o._hava()
 	var cs := Tasit.yap("sedan"); o.trafik.add_child(cs); o.trafik.park.append(cs); cs.position = Vector3(300, 0, -2); cs.rotation.y = PI; o.yer = cs.position + Vector3(cs.en / 2 + .6, 0, 0); o._bin(); await bas(["ileri"], 3.); b("çitten geçilmez (araç)", o.arac == cs and cs.position.z > -9.5, cs.position); cs.v = 0; o._bin(); o.trafik.park.erase(cs); cs.queue_free()
 	for e2 in o.H: e2.ol = .01
 	o.can = 100; o.aranma = 0
