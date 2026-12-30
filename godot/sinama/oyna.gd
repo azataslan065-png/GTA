@@ -68,6 +68,15 @@ func dokunma() -> void:
 	o.yer = Vector3(448, 0, -58); o.yaw = PI; await bas(["ileri"], 2.); b("bagaj arabasının içinden geçilmez", o.yer.z > -62.4, o.yer)
 	# süs hayvanları (3b): karga yaklaşınca kaçar, ördek su yüzeyinde kalır, köpek kaldırımda yürür, bina içine girmez
 	var hv = o.hayvan; o.yer = Vector3(448, 0, 448); await bas([], .2); var kg: Dictionary = hv.K.filter(func(q): return q.tur == "karga")[0]; hv.koy(kg); kg.bek = 0.; var kp: Vector3 = kg.n.position; o.yer = kp + Vector3(2.5, 0, 0); o.yer.y = 0; await bas([], 1.); b("hayvan: karga yaklaşınca havalanır", kg.kac > 0 or kg.n.position.distance_to(kp) > 3, [kg.kac, snappedf(kg.n.position.distance_to(kp), .1)])
+	# yeni hayvanlar (4. adım): martı süzülür, rıhtım martısı yaklaşınca uçar, köpek havlar, kedi kaçar
+	var mt: Array = hv.K.filter(func(q): return q.tur == "marti"); var mtv: bool = mt.size() > 0 and mt.all(func(q): return q.ap != null and q.ap.is_playing() and q.n.position.y > 5)
+	b("hayvan: martılar denizin üstünde kendi hareketiyle süzülür", mtv, mt.size())
+	var rm: Dictionary = hv.K.filter(func(q): return q.tur == "rmarti")[0]; o.yer = Vector3(960, .145, 700); await bas([], .1); hv.koy(rm); rm.bek = 0.; var rp: Vector3 = rm.n.position; o.yer = rp + Vector3(-2.5, 0, 0); o.yer.y = .145; await bas([], 1.)
+	b("hayvan: rıhtım martısı yaklaşınca kanat çırpıp uçar", rm.kac > 0 and rm.ap.current_animation in ["flap"] and rm.n.position.y > 1, [snappedf(rm.kac, .1), rm.ap.current_animation])
+	o.yer = Vector3(448, 0, 448); await bas([], .1); var kb: Dictionary = hv.K.filter(func(q): return q.tur == "kopek")[0]; hv.koy(kb); kb.bek = 5.; await bas([], .1); o.yer = kb.n.position + Vector3(1.5, 0, 0); o.yer.y = 0; await bas([], .3)
+	b("hayvan: köpek yakından geçince havlar", kb.ap.current_animation == "bark", kb.ap.current_animation)
+	o.yer = Vector3(448, 0, 448); await bas([], .1); var kd_: Dictionary = hv.K.filter(func(q): return q.tur == "kedi")[0]; hv.koy(kd_); kd_.bek = 9.; var kc0: Vector3 = kd_.n.position; o.yer = kc0 + Vector3(1.2, 0, 0); o.yer.y = 0; await bas([], .8)
+	b("hayvan: kedi çok yaklaşınca koşarak kaçar", kd_.ap.current_animation == "run" and kd_.n.position.distance_to(kc0) > 1.5, [kd_.ap.current_animation, snappedf(kd_.n.position.distance_to(kc0), .1)])
 	o.yer = Vector3(975.4, .145, 700); var od: Dictionary = hv.K.filter(func(q): return q.tur == "ordek")[0]; od.n.position = Vector3(990, -1.1, 705); var su := 0.; for i in 60: await get_tree().process_frame; su = maxf(su, absf(od.n.position.y - (-1.18 + Tekne.dalga(od.n.position.x, od.n.position.z))))
 	b("hayvan: ördek dalgayla yüzer, karaya çıkmaz", su < .02 and od.n.position.x > 978, [snappedf(su, .001), snappedf(od.n.position.x, .1)])
 	o.yer = Vector3(448, 0, 448); var kk: Dictionary = hv.K.filter(func(q): return q.tur == "kopek")[0]; hv.koy(kk); kk.bek = -1.; var k0p: Vector3 = kk.n.position; var ic := 0.; for i in 120: await get_tree().process_frame; ic = maxf(ic, o.it(Vector3(kk.n.position.x, 0, kk.n.position.z), .2).distance_to(Vector3(kk.n.position.x, 0, kk.n.position.z)))
