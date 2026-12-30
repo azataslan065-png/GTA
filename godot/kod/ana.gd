@@ -17,7 +17,7 @@ func _ready() -> void:
 	for e in [["kirmizispor", 911, 402], ["motosiklet", 911, 409], ["gumusspor", 953, 440], ["uzunyol", 911, 413], ["sedan", 953, 400]]: var a := Tasit.yap(e[0]); add_child(a); a.position = Vector3(e[1], 0 if e[1] > 900 and e[1] < 904 else 0, e[2]); trafik.park.append(a); a.position.x = 902.4 if e[1] == 911 else 953.6; _far(a, false)
 	for e in [["pervaneli", 330, -48, PI], ["ciftkanat", 355, -48, PI], ["roketucak", 382, -48, PI], ["yolcuucagi", 412, -48, PI], ["helikopter", 422, 229, 0.], ["uzaygemisi", 590, -52, PI], ["uzayavcisi", 620, -52, PI]]: var u := Ucak.yap(e[0]); add_child(u); u.position = Vector3(e[1], Dogal.yer(e[1], e[2]) + .02, e[2]); u.yon = e[3]; u.rotation.y = u.yon; U.append(u)
 	for e in [["sandal", 979.2, 672, PI], ["sahilguvenlik", 981.5, 640, 0.], ["romorkor", 984, 762, 0.], ["yelkenli", 1070, 700, .6], ["yukgemisi", 1010.5, 860, PI]]: var u := Tekne.yap_(e[0]); add_child(u); u.position = Vector3(e[1], u.su, e[2]); u.yon = e[3]; U.append(u)
-	for e in [["ambulans", 612, 249.8, PI / 2], ["taksi", 484, 441.8, PI / 2], ["otobus", 548, 505.8, PI / 2], ["tanker", 676, 121.8, PI / 2], ["mopet", 868, 313.6, PI / 2], ["bisiklet", 903.6, 392, 0.]]: var a := Tasit.yap(e[0]); add_child(a); a.position = Vector3(e[1], 0, e[2]); a.rotation.y = e[3]; trafik.park.append(a); _far(a, false)
+	for e in [["modern_ambulans", 612, 249.8, PI / 2], ["taksi", 484, 441.8, PI / 2], ["sehir_otobusu", 548, 505.8, PI / 2], ["tanker", 676, 121.8, PI / 2], ["tir", 740, 121.8, PI / 2], ["dolmus", 356, 377.8, PI / 2], ["ustu_acik", 953.6, 420, 0.], ["itfaiye", 428, 697.8, PI / 2], ["polis_motoru", 298, 505.8, PI / 2], ["polis_motoru", 746, 697.8, PI / 2], ["cekici", 110, 569.8, PI / 2], ["kurye_motoru", 490, 185.8, PI / 2], ["cop_kamyonu", 528, 505.8, PI / 2], ["mopet", 868, 313.6, PI / 2], ["bisiklet", 903.6, 392, 0.]]: var a := Tasit.yap(e[0]); add_child(a); a.position = Vector3(e[1], 0, e[2]); a.rotation.y = e[3]; trafik.park.append(a); _far(a, false)
 	gorev = Gorev.new(); gorev.o = self; add_child(gorev); hayvan = Hayvanlar.new(); hayvan.o = self; add_child(hayvan); servis = Servis.new(); servis.o = self; add_child(servis); yagmur = Yagmur.new(); yagmur.o = self; add_child(yagmur); garaj = Garaj.new(); garaj.o = self; add_child(garaj); market = Market.new(); market.o = self; add_child(market); icm = Icmekan.new(); icm.o = self; add_child(icm)
 	kam.near = .12; kam.far = 6000; kam.fov = 60; add_child(kam); kam.current = true; hud = Hud.new(); hud.o = self; add_child(hud); ses = Ses.new(); ses.o = self; add_child(ses); _yukle(); _hava()
 	var a := OS.get_cmdline_user_args()
@@ -193,9 +193,10 @@ func _sur(dt: float, gx: float, i: float, b: float, geri: float, ef: bool) -> vo
 	for e in H: _yaya_carp(e, a, p)
 	p.x = clampf(p.x, 2, 1015); p.z = clampf(p.z, -195 if p.x > 60 and p.x < 955 else 2, 958); if Dogal.kum(p.z) < .02: p.x = minf(p.x, 974)
 	p.y = lerpf(a.position.y, maxf(zemin(p.x, p.z), -1.6), minf(1, dt * 9)); a.position = p; yer = p; a.gorsel(dt); servis.tuket(a, dt)
-	ben.visible = a.iki
+	ben.visible = a.iki or a.tip in Tasit.ACIK
 	ben.kok.rotation.x = 0.
 	if a.iki: ben.global_transform = a.govde.global_transform * Transform3D(Basis(), Tasit.OTUR[a.tip]); ben.kok.rotation.z = 0; ben.oyna("motor", false, 1., .15); ben.adim(dt, 0)
+	elif ben.visible: ben.global_transform = a.govde.global_transform * Transform3D(Basis(), Tasit.OTUR[a.tip]); ben.kok.rotation.z = 0; ben.oyna("sur", false, 1., .15); ben.adim(dt, 0)
 func _yaya_carp(e: Dictionary, a: Tasit, p: Vector3) -> void:
 	if e.ol > 0 or e.mod == "yer": return
 	var m := Vector2(e.x - p.x, e.z - p.z).length(); if m > a.boy / 2 + 2.5 or absf(a.v) < 3: return

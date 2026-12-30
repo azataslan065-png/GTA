@@ -144,10 +144,23 @@ func isler() -> void:
 		if not u is Tekne: continue
 		o.can = 100; o.hud.dokun = true; o.yer = u.position + Vector3(-u.en / 2 - 2, 0, 0).rotated(Vector3.UP, u.yon); o._bin(); var z0: Vector3 = u.position; u.position.x += 60; z0 = u.position; await tut(["gaz"], 9.); var yl: float = z0.distance_to(u.position); var r0: float = u.yon; await bas(["sag", "ileri"], 3.); b("tekne: %s yürür, sağa döner" % u.ad, o.ucak == u and yl > 7 and angle_difference(r0, u.yon) < -.02, [snappedf(yl, .1), snappedf(u.v, .1), snappedf(angle_difference(r0, u.yon), .01)])
 		u.yon = -PI / 2; await bas(["ileri"], 25.); b("tekne: %s karaya çıkmaz" % u.ad, u.position.x > 976, u.position); u.v = 0; u.yerde = true; o._bin(); b("tekne: %s iner" % u.ad, o.ucak == null, o.yer); u.position = Vector3(1300 + o.U.find(u) * 60, u.su, -300)
-	for g in ["taksi", "ambulans", "otobus", "tanker", "mopet", "bisiklet"]:
-		var a := Tasit.yap(g); o.trafik.add_child(a); o.trafik.park.append(a); a.position = Vector3(445.2, 0, 60); o.yer = a.position + Vector3(a.en / 2 + .6, 0, 0); o._bin(); await bas([], .1); await tut(["isbas"], .1); var bs: bool = o.gorev.ad == g; var p0: int = o.para; var n := 0
-		while o.gorev.ad != "" and n < 14: var h: Vector2 = o.gorev.L[o.gorev.i].p; a.position = Vector3(h.x, 0, h.y); a.v = 0; n += 1; await bas([], 1.4)
-		b("iş: %s biter ve öder" % a.ad, bs and o.para > p0, [n, o.para - p0]); a.v = 0; o._bin(); o.trafik.park.erase(a); a.queue_free()
+	# yeni araçlar (4. adım): kurulur, tekerleri ayrı, yere basar, döner
+	var yk4 := []
+	for g in Tasit.YENI:
+		var a := Tasit.yap(g); o.add_child(a); var alt := 9.; for t in a.teker: alt = minf(alt, t.position.y - a.r)
+		var t0: Basis = a.teker[0].transform.basis if a.teker.size() else Basis(); a.v = 6; a.gorsel(.1); var dn4: bool = a.teker.size() > 0 and not a.teker[0].transform.basis.is_equal_approx(t0)
+		if a.teker.size() < 2 or absf(alt) > .06 or not dn4 or a.boy < 1.5: yk4.append([g, a.teker.size(), snappedf(alt, .01), dn4])
+		a.queue_free()
+	b("araç: 10 yeni araç kurulur, tekerleri yere basar ve döner", yk4.is_empty(), yk4)
+	for g in ["taksi", "ambulans", "otobus", "tanker", "mopet", "bisiklet", "modern_ambulans", "sehir_otobusu", "dolmus", "kurye_motoru", "itfaiye", "cop_kamyonu", "cekici", "tir"]:
+		var a := Tasit.yap(g); o.trafik.add_child(a); o.trafik.park.append(a); a.position = Vector3(445.2, 0, 60); o.yer = a.position + Vector3(a.en / 2 + .6, 0, 0); o._bin(); await bas([], .1); await tut(["isbas"], .1); var bs: bool = o.gorev.ad == Gorev.KAR.get(g, g); var p0: int = o.para; var n := 0; var yg4: bool = o.gorev.yangin != null; var ck := false
+		while o.gorev.ad != "" and n < 14:
+			var h: Vector2 = o.gorev.L[o.gorev.i].p; a.position = Vector3(h.x, 0, h.y); a.v = 0; n += 1; await bas([], 4.6 if g == "itfaiye" else 2.2)
+			if o.gorev.bozuk and o.gorev.bozuk.ai.get("cekili", false): ck = o.gorev.bozuk.global_position.distance_to(a.global_position) < a.boy
+		var ek := true
+		if g == "itfaiye": ek = yg4 and o.gorev.yangin == null
+		if g == "cekici": ek = ck and o.gorev.bozuk == null
+		b("iş: %s biter ve öder" % a.ad, bs and o.para > p0 and ek, [n, o.para - p0, ek]); a.v = 0; o._bin(); o.trafik.park.erase(a); a.queue_free()
 	o.yer = Vector3(448, 0.145, 448); o.gorev.canta_t = .1; await bas([], .4); var ct = o.gorev.canta; b("çanta belirir", ct != null)
 	if ct: o.yer = ct.position; await bas([], .3); var pp: int = o.para; await tut(["teslim"], .1); b("çanta teslim edilir", o.para > pp and o.gorev.canta == null)
 	o.can = 100; o.aranma = 0

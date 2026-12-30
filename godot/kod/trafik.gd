@@ -7,7 +7,7 @@ static func isik(i: int, j: int, z: bool) -> int:
 	return 0 if p < 10 else (1 if p < 12 else 2)
 static func serit(d: Vector2i) -> Vector2: return Vector2(-d.y, d.x) * SR
 func kur(n: int, o) -> void:
-	oyun = o; var T := ["hatchback", "hatchback", "sedan", "sedan", "kompakt", "station", "minivan", "suv", "pikap", "taksi", "taksi", "otobus", "arazi", "tanker", "kasaraba", "ambulans"]
+	oyun = o; var T := ["hatchback", "hatchback", "sedan", "sedan", "kompakt", "station", "minivan", "suv", "pikap", "taksi", "taksi", "sehir_otobusu", "arazi", "tanker", "kasaraba", "modern_ambulans", "dolmus", "cop_kamyonu"]
 	for i in n: var a := Tasit.yap(T[i % T.size()]); add_child(a); A.append(a); dog(a, i % 3 == 0)
 	for i in 4: var a := Tasit.yap("polis"); add_child(a); a.visible = false; a.ai = {polis = true, on = false}; A.append(a)
 func dog(a: Tasit, yakin := false) -> void:
