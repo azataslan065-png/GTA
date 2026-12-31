@@ -1,4 +1,4 @@
-SIRA: Claude Duet  (31.12.2026 15:35; 4. adım bitti, 5. adım AZAT'ın FPS cevabını bekliyor)
+SIRA: Claude Duet  (31.12.2026 16:40; 7. test APK'sı gönderildi, 5. adım AZAT'ın FPS cevabını bekliyor)
 
 # CLAUDE DUET, 4. ADIM (30-31.12.2026, bitti)
 **İstenen:** AZAT'ın Model Üretme'de Claude'a yaptırdığı modeller (lisans cevabı bu; kaynaklar MakeHuman CC0, CMU, Quaternius CC0) oyuna. Depo azataslan065-png/model-uretme, dal oyun-modelleri, klasör yalikent/ (56 model, 20 hareket). Her ilerlemede oyun içi fotoğraf ve video: sohbete dosya olarak, Proje Panosu'na (kayit/yalikent-<ts>, ilerleme/yalikent; /mnt/project-files/ilerleme-sayfasi/TALIMAT.md) ve Yalıkent Grubu'na (mesaj/cN). İş bitince "İş bitti" başlıklı rapor. FPS sorusu açık.
@@ -15,6 +15,9 @@ SIRA: Claude Duet  (31.12.2026 15:35; 4. adım bitti, 5. adım AZAT'ın FPS ceva
 **6. test APK'sı (31.12 15:30):** 368 MB, 5. ile aynı test imzası, üstüne kurulur. Sohbete dosya olarak gönderildi (/mnt/project-files/yalikent/adim4/Yalikent-Godot-Test-6.apk).
 **Kare/video:** `araclar/cek.sh` (JSON'u python ile üret: .4 gibi sayılar JSON'da geçersiz) ; video için ana.tscn'i `--write-movie /tmp/v.avi --fixed-fps 30` ile, cek JSON'uyla çalıştır (kod alanı "\n\t" ile çok satırlı). Oyuncu hareketi için kodda `o.basla = true` ve `Input.action_press("gaz")`.
 **Eksik kalan (MODELLER.md'ye göre):** hastane bankosu ve nezarethane yerleşmedi (hastane ve karakol iç mekânı yok); sedye taşıma hareketi aktarıldı ama sedye modeli olmadığı için bağlanmadı. 28.12 listesinin tamamı depoda yok; bilinen parçaların hepsi geldi, martı dahil.
+**6. APK hatası (31.12, AZAT bildirdi):** telefonda "Şehir yüklenemedi". Kök neden: export_presets.cfg exclude_filter eskimişti; apron kargo kutusu (model/kargokutu.glb) APK dışındaydı, a0303fb'de yeniden pişirilen dunya.scn ona bağlandığı için yüklenmedi. Aynı listede kullanılan 10 model daha vardı (market içi raf, buzdolabı, kasa, otomat, bitki; paracanta, ordek, papagan, ucankartal, beyazkartal); hepsi listeden çıkarıldı. Yeni sınama "apk: oyunun yüklediği hiçbir dosya APK dışında bırakılmamış" (dunya/ana/giris bağımlılıkları + koddaki res:// yolları + _model/_ekle + Tasit/Ucak/Tekne türleri, exclude_filter'a karşı). Yeni araç `araclar/apk_dene.sh <apk>`: APK'yı açıp içindeki dosyalarla şehri yükler; her APK'dan sonra koşulmalı (6. APK'da kalır, 7.'de geçer).
+**Açılış (AZAT, 31.12):** video bitene kadar ekranda başka bir şey yok; yükleme yazısı ve çubuğu kaldırıldı, video bitince kapak ve düğmeler gelir (yalnız yükleme başarısız olursa hata yazısı çıkar). Not: bu ortamda llvmpipe Forward+ ile giriş akışı "Illegal instruction" ile çöküyor; telefonun kullandığı mobil çizimle (`--rendering-method mobile`) akış uçtan uca çalışıyor.
+**7. test APK'sı (31.12 16:40):** 379 MB, aynı test imzası. Sınama 213/213, Nöbetçi 3 tohumda temiz, apk_dene temiz.
 **Sıradaki:** 5. adım AZAT'ın telefondaki FPS sayısını bekliyor. Köke ve main'e geçiş AZAT'ın onayıyla.
 
 

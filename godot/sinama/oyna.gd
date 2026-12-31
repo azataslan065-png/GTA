@@ -182,6 +182,33 @@ func isler() -> void:
 	o.yer = ot4.n.position + Vector3(0, 0, 4); await bas([], 3.); var ok4: bool = ot4.ap.current_animation == "bankta_otur" and ot4.ap.current_animation_position < 4.3
 	o.yer = Vector3(448, 0, 448); await bas([], .2); var uz4: bool = not ot4.ap.active
 	b("insan: 14 yeni insan yerinde, yürüyen yürür, bankta oturan kalkmaz, uzakta durur", tr4.size() == 14 and yu4 > .8 and ca4 and ok4 and uz4, [tr4.size(), snappedf(yu4, .1), ca4, ok4, uz4])
+	# APK'ya girmeyen dosyaya bağlı sahne kalmasın (6. APK'da dunya.scn, dışarıda bırakılan kargokutu.glb yüzünden yüklenemedi)
+	var cf4 := ConfigFile.new(); cf4.load("res://export_presets.cfg"); var dis4: PackedStringArray = []
+	for f4 in str(cf4.get_value("preset.0", "exclude_filter", "")).split(","):
+		if f4.strip_edges() != "":
+			dis4.append(f4.strip_edges())
+	var bak4 := ["res://veri/dunya.scn", "res://ana.tscn", "res://giris.tscn"]; var gor4 := {}; var eks4 := []
+	var rx4 := RegEx.create_from_string("\"(res://[^\"%]+\\.(glb|tscn|scn|res|webp|png|jpg|ogv|wav|ogg|tres))\""); var da4 := DirAccess.open("res://kod")
+	for g4 in da4.get_files():
+		if g4.ends_with(".gd"):
+			for m4 in rx4.search_all(FileAccess.get_file_as_string("res://kod/" + g4)):
+				bak4.append(m4.get_string(1))
+			for m4 in RegEx.create_from_string("_model\\(\"([a-z0-9_/]+)\"").search_all(FileAccess.get_file_as_string("res://kod/" + g4)):
+				bak4.append("res://model/%s.glb" % m4.get_string(1))
+			for m4 in RegEx.create_from_string("_ekle\\(\"[a-z]+\", \"([a-z0-9_/]+)\"").search_all(FileAccess.get_file_as_string("res://kod/" + g4)):
+				bak4.append("res://%s.glb" % m4.get_string(1))
+	for t4 in Tasit.TIP.keys() + Ucak.TIP.keys() + Tekne.DTIP.keys():
+		bak4.append("res://model/%s.glb" % t4)
+	while bak4.size():
+		var y4: String = bak4.pop_back()
+		if gor4.has(y4): continue
+		gor4[y4] = true; var r4 := y4.trim_prefix("res://")
+		for f4 in dis4:
+			if r4.matchn(f4) or y4.matchn(f4): eks4.append(r4 + " <- " + f4)
+		if ResourceLoader.exists(y4):
+			for d4 in ResourceLoader.get_dependencies(y4):
+				bak4.append(d4.get_slice("::", d4.get_slice_count("::") - 1))
+	b("apk: oyunun yüklediği hiçbir dosya APK dışında bırakılmamış", eks4.is_empty() and gor4.size() > 200, [gor4.size(), eks4.slice(0, 4)])
 	# yeni yapılar (4. adım): hangar, terminal, fener ve büfenin içine yürünmez
 	var yi := []
 	for e in Ayrinti.YAPI:

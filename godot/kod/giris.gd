@@ -1,5 +1,5 @@
 extends Control
-## Açılış sırası: AZAT GAMES videosu → kapaklı giriş ekranı → oyun. Şehir video oynarken arkada yüklenir.
+## Açılış sırası: AZAT GAMES videosu → kapaklı giriş ekranı → oyun. Şehir video oynarken arkada yüklenir; video bitene kadar ekranda başka bir şey yok, yükleme yazısı ya da çubuğu gösterilmez (AZAT, 31.12).
 const LAC := Color("0e2a47"); const EMA := Color("f3efe4"); const SARI := Color("f2b632")
 var vid := VideoStreamPlayer.new(); var kap := TextureRect.new(); var kat := CanvasLayer.new(); var kok := Control.new(); var dug := VBoxContainer.new(); var cub := ProgressBar.new(); var yz := Label.new(); var ana; var asama := 0; var sure := 0.; var F: Font; var kay: Control
 func _ready() -> void:
@@ -26,18 +26,18 @@ func _dugme(t: String, f: Callable, ana_ := false) -> void:
 	dug.add_child(b)
 func _kapak() -> void:
 	if asama: return
-	asama = 1; vid.stop(); var z: ColorRect = kok.get_node("Mavi"); var t := create_tween(); t.tween_property(z, "modulate:a", 0., .45); t.tween_callback(z.queue_free); cub.visible = true; yz.visible = true
+	asama = 1; vid.stop(); var z: ColorRect = kok.get_node("Mavi"); var t := create_tween(); t.tween_property(z, "modulate:a", 0., .45); t.tween_callback(z.queue_free)
 func _process(dt: float) -> void:
 	sure += dt; if asama == 0 and sure > 12: _kapak()
 	if asama != 1: return
-	var p := []; var d := ResourceLoader.load_threaded_get_status("res://veri/dunya.scn", p); cub.value = maxf(cub.value, p[0] * 70); yz.text = "Şehir hazırlanıyor"
+	var d := ResourceLoader.load_threaded_get_status("res://veri/dunya.scn")
 	if d == ResourceLoader.THREAD_LOAD_LOADED: asama = 2; _kur()
-	elif d == ResourceLoader.THREAD_LOAD_FAILED: yz.text = "Şehir yüklenemedi. Uygulamayı kapatıp yeniden aç."
+	elif d == ResourceLoader.THREAD_LOAD_FAILED and not yz.visible: yz.text = "Şehir yüklenemedi. Uygulamayı kapatıp yeniden aç."; yz.visible = true
 func _kur() -> void:
-	cub.value = 75; yz.text = "Araçlar ve insanlar"; await get_tree().process_frame; await get_tree().process_frame
-	ana = (ResourceLoader.load_threaded_get("res://ana.tscn") as PackedScene).instantiate(); ana.giris = self; add_child(ana); cub.value = 88; yz.text = "Işıklar açılıyor"
-	for i in 5: await get_tree().process_frame; cub.value += 2
-	get_viewport().disable_3d = true; cub.visible = false; yz.visible = false; dug.visible = true; dug.modulate.a = 0; create_tween().tween_property(dug, "modulate:a", 1., .4); asama = 3; (dug.get_child(0) as Button).grab_focus()
+	await get_tree().process_frame
+	ana = (ResourceLoader.load_threaded_get("res://ana.tscn") as PackedScene).instantiate(); ana.giris = self; add_child(ana)
+	for i in 5: await get_tree().process_frame
+	get_viewport().disable_3d = true; dug.visible = true; dug.modulate.a = 0; create_tween().tween_property(dug, "modulate:a", 1., .4); asama = 3; (dug.get_child(0) as Button).grab_focus()
 func _basla() -> void:
 	if asama != 3: return
 	asama = 4; get_viewport().disable_3d = false; ana.basla = true; dug.visible = false; var t := create_tween(); t.tween_interval(.12); t.tween_property(kok, "modulate:a", 0., .5); t.tween_callback(func(): kok.visible = false)
