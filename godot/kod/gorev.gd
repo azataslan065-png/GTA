@@ -83,10 +83,12 @@ func _uzak(a: Vector2, mn: float, mx: float) -> Vector2:
 	return p
 func _adim() -> void:
 	var s: Dictionary = L[i]; o.hedef = s.p; o.hud.yaz(s.y); yolcu.visible = false
+	if ad == "otobus": # durakta oturan yolcu
+		yolcu.visible = true; yolcu.renk(Insanlar.renk()); yolcu.position = Vector3(s.p.x + 4.3, .145, s.p.y); yolcu.rotation.y = -PI / 2; yolcu.oyna("otur", false, 1., .01)
 	if s.ne == "cop": _konteyner(s.p)
 	elif konteyner: konteyner.visible = false
 	if s.ne == "al":
-		var deniz: bool = ad == "sahilguvenlik"; yolcu.visible = true; yolcu.renk(Insanlar.renk()); var ky := signf(fposmod(s.p.x + 32, 64) - 32); yolcu.position = Vector3(s.p.x + (3.6 * ky if not deniz else 4.), .145 if not deniz else YUZER_Y + Tekne.dalga(s.p.x + 4., s.p.y), s.p.y); yolcu.rotation.y = -PI / 2 * ky; yolcu.oyna("su_dur" if deniz else ("imdat" if ad != "ambulans" else "yarali"), false)
+		var deniz: bool = ad == "sahilguvenlik"; yolcu.visible = true; yolcu.renk(Insanlar.renk()); var ky := signf(fposmod(s.p.x + 32, 64) - 32); yolcu.position = Vector3(s.p.x + (3.6 * ky if not deniz else 4.), .145 if not deniz else YUZER_Y + Tekne.dalga(s.p.x + 4., s.p.y), s.p.y); yolcu.rotation.y = -PI / 2 * ky; yolcu.oyna("yuz" if deniz else ("imdat" if ad != "ambulans" else "yarali"), false)
 func bitir(t: String, para := 0) -> void:
 	ad = ""; L = []; o.hedef = null; yolcu.visible = false; o.para += para; o.hud.yaz(t); o._kaydet()
 	if yangin: yangin.queue_free(); yangin = null
@@ -139,5 +141,7 @@ func _canta(dt: float) -> void: ## yaya olayı: sahipsiz para çantası
 func sec(k: int) -> void: ## 1: sende kalsın, 2: karakola teslim
 	if not secim: return
 	secim = false; canta.queue_free(); canta = null; canta_t = 150
-	if k == 1: o.para += 1200; o.sucla(2, "₺1200 cebinde, ama biri polisi aradı"); return
-	o.para += 350; o.hud.yaz("Çantayı polise bildirdin: ₺350 ödül"); o.aranma = 0; o.trafik.polis(0); o._kaydet()
+	if k == 1: o.para += 1200; o.sucla(2, "₺1200 cebinde, ama biri polisi aradı"); o.ben.jest("gul"); o.jest_t = 1.8; return
+	o.para += 350; o.hud.yaz("Çantayı polise bildirdin: ₺350 ödül"); o.aranma = 0; o.trafik.polis(0); o._kaydet(); o.ben.jest("sevin"); o.jest_t = 2.2
+	for e in o.H: # yakındakiler alkışlar
+		if e.get("kisi") and e.mod == "" and Vector2(e.x - o.yer.x, e.z - o.yer.z).length() < 16: o.tepki._mod(e, "tepki", 2.6); o.tepki._jest(e, "alkis", 2.5)

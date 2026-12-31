@@ -2,7 +2,7 @@ extends Node3D
 ## Yalıkent — oyun akışı: yaya, araç, uçak; çarpışma, kamera, saat, polis, kayıt
 const C := 64.
 var plan: Dictionary; var kam := Camera3D.new(); var gunes := DirectionalLight3D.new(); var cevre := Environment.new(); var trafik: Trafik; var ins: Insanlar; var hud: Hud; var gok: PanoramaSkyMaterial
-var yer := Vector3(904, .145, 420); var hiz := 0.; var bak := 0.; var yaw := PI * .5; var pitch := .12; var dusey := 0.; var arac: Tasit; var ucak: Ucak; var can := 100.; var para := 500; var aranma := 0; var suc := 0.; var saat := 10.5; var ben: Kisi; var H: Array = []; var U: Array[Ucak] = []; var serbest := 0.; var iz := {}; var basla := false; var ks := 0.; var hedef = null; var giris = null; var ses: Ses; var tepki: Tepki; var gorev: Gorev; var suda := false; var olum := 0.; var bak_hedef := 0.; var bak_t := 0.; var jest_t := 0.; var carp_t := 0.; var halka: MeshInstance3D; var kop_v := 0.; var havuz: Array[Kisi] = []; var kamera := 0; var _hava_k := false; var hayvan: Hayvanlar; var servis: Servis; var yagmur: Yagmur; var garaj: Garaj; var market: Market; var icm: Icmekan
+var yer := Vector3(904, .145, 420); var hiz := 0.; var bak := 0.; var yaw := PI * .5; var pitch := .12; var dusey := 0.; var arac: Tasit; var ucak: Ucak; var can := 100.; var para := 500; var aranma := 0; var suc := 0.; var saat := 10.5; var ben: Kisi; var H: Array = []; var U: Array[Ucak] = []; var serbest := 0.; var iz := {}; var basla := false; var ks := 0.; var hedef = null; var giris = null; var ses: Ses; var tepki: Tepki; var gorev: Gorev; var suda := false; var olum := 0.; var bak_hedef := 0.; var bak_t := 0.; var jest_t := 0.; var carp_t := 0.; var halka: MeshInstance3D; var kop_v := 0.; var havuz: Array[Kisi] = []; var kamera := 0; var _hava_k := false; var binis_t := 0.; var binis_ad := ""; var atla_t := 0.; var teslim_t := 0.; var hayvan: Hayvanlar; var servis: Servis; var yagmur: Yagmur; var garaj: Garaj; var market: Market; var icm: Icmekan
 func _ready() -> void:
 	randomize(); plan = JSON.parse_string(FileAccess.get_file_as_string("res://veri/sehir.json")); _tuslar(); _isik()
 	add_child((load("res://veri/dunya.scn") as PackedScene).instantiate()); ins = Insanlar.new(); add_child(ins)
@@ -136,11 +136,19 @@ func _uzakta(u: Ucak) -> float: ## gövdeye yatay uzaklık
 	if not u is Tekne: return u.position.distance_to(yer) - u.boy * .5
 	var l: Vector3 = Vector3(yer.x - u.position.x, 0, yer.z - u.position.z).rotated(Vector3.UP, -u.yon); return Vector2(maxf(0, absf(l.x) - u.en / 2), maxf(0, absf(l.z) - u.boy / 2)).length()
 func _yuru(dt: float, g: Vector2, kos: bool, zipla: bool) -> void:
-	var tb := zemin(yer.x, yer.z); suda = yer.x > 967 and tb < (-2.2 if suda else -2.35); var m := g.length(); var h := 0.
+	var once := suda; var tb := zemin(yer.x, yer.z); suda = yer.x > 967 and tb < (-2.2 if suda else -2.35); var m := g.length(); var h := 0.; atla_t -= dt
+	if suda and not once: # suya giriş: yüksekten yüzüstü, koşarak dalış, yürüyerek atlama
+		var ga := "yuzustu" if yer.y > .5 else ("dalis" if hiz > 3.5 else "suya_atla"); ben.oyna(ga, true, 1.6, .08); atla_t = Kisi.sure(ben.cins, ga) / 1.6 * .8
 	if m > .06: h = (1.5 if kos else .95) * (1. if m > .5 else .7) * 1.15 if suda else (7. if kos else (lerpf(.7, 1.6, m / .6) if m < .6 else lerpf(1.6, 4.3, (m - .6) / .4)))
 	if ben._tek and ben.klip in ["yumruk", "yumruk2"]: h *= .25
-	if suda and zipla and Dogal.iskele(yer.x, yer.z, 1.6): yer = Vector3(clampf(yer.x, 976, 1022), .38, [615., 655., 695., 735.].reduce(func(a, b): return a if absf(a - yer.z) < absf(b - yer.z) else b)); suda = false; ben.oyna("in", true, 1.6, .1); hud.yaz("İskeleye çıktın"); return
-	if suda and zipla and yer.x < 979.5 and Dogal.kum(yer.z) < .02 and yer.z > 550: yer = Vector3(975.6, .145, yer.z); suda = false; ben.oyna("in", true, 1.6, .1); hud.yaz("Rıhtıma çıktın"); return
+	if ben.klip in ["arabadan_in", "motordan_in", "sudan_cik", "teslim_ol"] and m > .3: ben.birak(.25) # yürümeye başlayınca iniş hareketi kesilir
+	if aranma > 0 and not suda and m < .1: # aranırken polis yanındayken durursan teslim olursun
+		var pl := trafik.A.any(func(c): return c.visible and c.ai.get("polis", false) and c.position.distance_to(yer) < 6.)
+		teslim_t = teslim_t + dt if pl else 0.
+		if teslim_t > 1.5: teslim_t = 0.; var ce := mini(para, 120 * aranma); para -= ce; aranma = 0; trafik.polis(0); ben.oyna("teslim_ol", true, 1.2, .2); hud.yaz("Teslim oldun, ceza ₺%d" % ce); _kaydet()
+	else: teslim_t = 0.
+	if suda and zipla and Dogal.iskele(yer.x, yer.z, 1.6): yer = Vector3(clampf(yer.x, 976, 1022), .38, [615., 655., 695., 735.].reduce(func(a, b): return a if absf(a - yer.z) < absf(b - yer.z) else b)); suda = false; ben.oyna("sudan_cik", true, 2.4, .08); hud.yaz("İskeleye çıktın"); return
+	if suda and zipla and yer.x < 979.5 and Dogal.kum(yer.z) < .02 and yer.z > 550: yer = Vector3(975.6, .145, yer.z); suda = false; ben.oyna("sudan_cik", true, 2.4, .08); hud.yaz("Rıhtıma çıktın"); return
 	hiz = move_toward(hiz, h, dt * (7. if h > hiz else 11.)) if not suda else lerpf(hiz, h, 1 - exp(-dt * 2.5)); var on := bak
 	if m > .06: var y := yaw + atan2(-g.x, g.y); bak = lerp_angle(bak, y, 1 - exp(-dt * (4. if suda else lerpf(11, 6.5, clampf(hiz / 7, 0, 1)))))
 	elif bak_t > 0: bak_t -= dt; bak = lerp_angle(bak, bak_hedef, 1 - exp(-dt * 12))
@@ -150,13 +158,14 @@ func _yuru(dt: float, g: Vector2, kos: bool, zipla: bool) -> void:
 	if icm.ic == "": p.x = clampf(p.x, 2, 1160); p.z = clampf(p.z, -195 if p.x > 60 and p.x < 955 else 2, 958)
 	var z := zemin(p.x, p.z)
 	if suda:
-		dusey = 0; _hava_k = false; p.y = lerpf(p.y, lerpf(-2.54, -1.55, clampf(hiz / .7, 0, 1)) + Tekne.dalga(p.x, p.z), 1 - exp(-dt * 9)); ben.oyna("yuz_kulac" if hiz > .35 else "su_dur", false, 1.25 if kos else .85, .4)
+		dusey = 0; _hava_k = false; p.y = lerpf(p.y, lerpf(-2.54, -1.55, clampf(hiz / .7, 0, 1)) + Tekne.dalga(p.x, p.z), 1 - exp(-dt * 9)); if atla_t <= 0: ben.oyna(("yuz_kulac" if kos else "yuz_kurbaga") if hiz > .35 else "su_dur", false, 1.25 if kos else .9, .4)
 	else:
 		z = maxf(z, -2.4); var yerde := p.y <= z + .03
-		if zipla and yerde and not ben.klip in ["yumruk", "yumruk2", "tikla"]: dusey = 4.5; yerde = false; _hava_k = true; ben.oyna("hava", false, 1., .13); ses.cal("adim", -16, .8)
+		if zipla and yerde and not ben.klip in ["yumruk", "yumruk2", "tikla"]: dusey = 4.5; yerde = false; _hava_k = true; ben.oyna("kosuzipla" if hiz > 4. else "hava", hiz > 4., 1.15, .13); ses.cal("adim", -16, .8)
 		if not yerde or dusey > 0:
 			dusey -= 13 * dt; p.y += dusey * dt
 			if p.y < z - .7 or (dusey < -5 and not _hava_k): _hava_k = true; ben.oyna("hava", false, 1., .2)
+			if dusey < -9 and ben.klip != "dusus": ben.oyna("dusus", false, 1., .3) # uzun düşüş
 			if p.y <= z:
 				p.y = z
 				if _hava_k:
@@ -166,8 +175,8 @@ func _yuru(dt: float, g: Vector2, kos: bool, zipla: bool) -> void:
 				dusey = 0
 		else:
 			p.y = lerpf(yer.y, z, minf(1, dt * 14)) if z > yer.y - .25 else yer.y; dusey = 0
-			if ben.klip in ["yuz_kulac", "su_dur"] or (ben.klip == "hava" and not _hava_k): ben.birak(.35)
-	yer = p; ben.visible = true; ben.position = p; ben.rotation.y = bak; ben.kok.rotation.z = lerpf(ben.kok.rotation.z, clampf(don * hiz * .011, -.2, .2) if not suda else 0., 1 - exp(-dt * 8)); ben.kok.rotation.x = lerpf(ben.kok.rotation.x, -.22 if ben.klip == "yuz_kulac" else 0., 1 - exp(-dt * 5)); ben.kok.position = ben.kok.position.lerp(Vector3.ZERO, minf(1, dt * 10)); ben.adim(dt, hiz)
+			if ben.klip in ["yuz_kulac", "yuz_kurbaga", "su_dur", "dusus"] or (ben.klip == "hava" and not _hava_k): ben.birak(.35)
+	yer = p; ben.visible = true; ben.position = p; ben.rotation.y = bak; ben.kok.rotation.z = lerpf(ben.kok.rotation.z, clampf(don * hiz * .011, -.2, .2) if not suda else 0., 1 - exp(-dt * 8)); ben.kok.rotation.x = lerpf(ben.kok.rotation.x, -.22 if ben.klip in ["yuz_kulac", "yuz_kurbaga"] else 0., 1 - exp(-dt * 5)); ben.kok.position = ben.kok.position.lerp(Vector3.ZERO, minf(1, dt * 10)); ben.adim(dt, hiz)
 func _aractan(p: Vector3, a: Node3D, r: float) -> Vector3:
 	var l: Vector3 = a.to_local(p); var en: float = a.en / 2 + r; var by: float = a.boy / 2 + r; if absf(l.x) > en or absf(l.z) > by or l.y > 1.6: return p
 	if en - absf(l.x) < by - absf(l.z): l.x = signf(l.x) * en
@@ -196,15 +205,21 @@ func _sur(dt: float, gx: float, i: float, b: float, geri: float, ef: bool) -> vo
 	p.y = lerpf(a.position.y, maxf(zemin(p.x, p.z), -1.6), minf(1, dt * 9)); a.position = p; yer = p; a.gorsel(dt); servis.tuket(a, dt)
 	ben.visible = a.iki or a.tip in Tasit.ACIK
 	ben.kok.rotation.x = 0.
-	if a.iki: ben.global_transform = a.govde.global_transform * Transform3D(Basis(), Tasit.OTUR[a.tip]); ben.kok.rotation.z = 0; ben.oyna("motor", false, 1., .15); ben.adim(dt, 0)
-	elif ben.visible: ben.global_transform = a.govde.global_transform * Transform3D(Basis(), Tasit.OTUR[a.tip]); ben.kok.rotation.z = 0; ben.oyna("sur", false, 1., .15); ben.adim(dt, 0)
+	if binis_t > 0: # binerken kapının yanında binme hareketi
+		binis_t -= dt
+		if absf(a.v) > 1.5: binis_t = 0.
+		else: ben.visible = true; ben.global_transform = a.global_transform * Transform3D(Basis(Vector3.UP, -PI / 2), Vector3(.55, 0, -.1) if a.iki else Vector3(a.en / 2 + .35, 0, a.boy * .12)); ben.kok.rotation.z = 0; ben.adim(dt, 0); return
+	if servis._durum == "yakit" and not a.iki: # pompada: sürücü inip depoyu doldurur
+		ben.visible = true; ben.global_transform = a.global_transform * Transform3D(Basis(Vector3.UP, PI / 2), Vector3(-(a.en / 2 + .55), 0, -a.boy * .25)); ben.kok.rotation.z = 0; ben.oyna("yakit_doldur", false, 1., .2); ben.adim(dt, 0); return
+	if a.iki: ben.global_transform = a.govde.global_transform * Transform3D(Basis(), Tasit.OTUR[a.tip]); ben.kok.rotation.z = 0; ben.oyna("bisiklet" if a.tip == "bisiklet" and absf(a.v) > .6 else "motor", false, 1., .2); ben.adim(dt, 0)
+	elif ben.visible: ben.global_transform = a.govde.global_transform * Transform3D(Basis(), Tasit.OTUR[a.tip]); ben.kok.rotation.z = 0; ben.oyna("direksiyon_sol" if a.kir > .12 else ("direksiyon_sag" if a.kir < -.12 else "sur"), false, 1., .25); ben.adim(dt, 0)
 func _yaya_carp(e: Dictionary, a: Tasit, p: Vector3) -> void:
 	if e.ol > 0 or e.mod == "yer": return
 	var m := Vector2(e.x - p.x, e.z - p.z).length(); if m > a.boy / 2 + 2.5 or absf(a.v) < 3: return
 	var l: Vector3 = a.to_local(Vector3(e.x, a.position.y, e.z))
 	if absf(l.x) < a.en / 2 + .3 and absf(l.z) < a.boy / 2 + .3:
-		e.ol = 14.; e.fx = sin(a.rotation.y) * a.v * .55; e.fz = cos(a.rotation.y) * a.v * .55; e.kl = "savrul"; e.poz = 3.; e.a = a.rotation.y + PI; a.v *= .75; ses.cal("carp", -9, .8); sucla(1, "Yayaya çarptın, aranıyorsun")
-		if e.get("kisi"): e.kisi.oyna("savrul", false, 1.2, .05)
+		e.ol = 14.; e.fx = sin(a.rotation.y) * a.v * .55; e.fz = cos(a.rotation.y) * a.v * .55; e.kl = "araba_carpmasi" if absf(a.v) > 9. else "carpisma"; e.poz = 3.; e.a = a.rotation.y + PI; a.v *= .75; ses.cal("carp", -9, .8); sucla(1, "Yayaya çarptın, aranıyorsun")
+		if e.get("kisi"): e.kisi.oyna(e.kl, false, 1.3, .05)
 	elif absf(a.v) > 7 and absf(l.x) < a.en / 2 + 1.6 and absf(l.z) < a.boy / 2 + 1: tepki.araba(e)
 func _carp(s: float) -> void:
 	if s < 5: return
@@ -230,7 +245,7 @@ func _bin() -> void:
 		if m < (5. if u is Tekne else 3.) and m < en: en = m; n = u
 	if n: ses.cal("kapi", -8)
 	if n is Tasit:
-		arac = n; n.surucu = true; _far(n, true); bak = n.rotation.y; yaw = bak; hud.yaz(n.ad)
+		arac = n; n.surucu = true; _far(n, true); bak = n.rotation.y; yaw = bak; hud.yaz(n.ad); binis_ad = "motora_bin" if n.iki else "arabaya_bin"; binis_t = .9; ben.oyna(binis_ad, true, Kisi.sure(ben.cins, binis_ad) / 1., .05)
 		if n.ai.get("polis", false): aranma = maxi(aranma, 2); trafik.polis(2)
 	elif n is Ucak:
 		if n is Tekne: hud.yaz(n.ad)
@@ -240,7 +255,7 @@ func _far(a: Node, b: bool) -> void:
 func _in() -> void:
 	_far(arac, false)
 	yer = it(arac.position + Vector3(cos(arac.rotation.y), 0, -sin(arac.rotation.y)) * (arac.en / 2 + .8), .45); arac.surucu = false; arac.v = 0; arac.ai = {on = false, polis = false}; if arac in trafik.A: trafik.A.erase(arac); trafik.park.append(arac); var y := Tasit.yap(["sedan", "hatchback", "suv", "kompakt"].pick_random()); trafik.add_child(y); trafik.A.append(y); trafik.dog(y)
-	arac = null; ben.birak(.2); ben.visible = true; ben.position = yer
+	var ik: bool = arac.iki; bak = arac.rotation.y + PI / 2; arac = null; binis_t = 0.; ben.visible = true; ben.position = yer; ben.rotation.y = bak; ben.oyna("motordan_in" if ik else "arabadan_in", true, 2.4, .05)
 func _yayalar(dt: float) -> void:
 	for e in H:
 		if e.ol > 0:
@@ -251,6 +266,7 @@ func _yayalar(dt: float) -> void:
 		var d := Vector2(e.x - yer.x, e.z - yer.z).length()
 		if d > 150: _yaya_birak(e); _yaya_koy(e); Tepki.kur(e); continue
 		if tepki.kisi(e, dt): _yaya_yer(e); e.x += e.sx; e.z += e.sz; e.y = maxf(zemin(e.x, e.z), -1.); continue
+		if e.mod == "" and d < 70 and randf() < dt / 45.: tepki.bekle(e) # ara sıra durup telefona bakar, kollarını bağlar...
 		e.korku = maxf(0, e.korku - dt); var h: float = 5. if e.mod == "kac" else (e.hz * (2.6 if e.korku > 0 else 1.)); e.v = move_toward(e.v, h, dt * 5); e.u += e.yn * e.v * dt; _yaya_yer(e)
 		var sp := Vector2(e.sx, e.sz); sp = sp.move_toward(Vector2.ZERO, dt * 1.3); e.sx = sp.x; e.sz = sp.y; e.x += e.sx; e.z += e.sz; e.a = lerp_angle(e.a, e.a_, 1 - exp(-dt * 5)); e.dur = 0.; e.kare += ins.adim(e.k, e.v * dt * (1. if e.v < 2.4 else .65))
 	# yakındakiler iskeletli, uzaktakiler hafif çizilir
@@ -263,8 +279,11 @@ func _yayalar(dt: float) -> void:
 			for q in bos:
 				if q.k == e.k: e.kisi = q; bos.erase(q); q.visible = true; q.renk(e.r); q.scale = Vector3.ONE * e.b; q.birak(.01); q.jest_dur(); q.position = Vector3(e.x, e.y, e.z); break
 			if e.get("kisi") and (e.ol > 0 or e.mod == "yer"): e.kisi.oyna("dus_on", false, 4., .01)
+			elif e.get("kisi") and e.mod == "bekle": e.kisi.oyna(e.kl, false, 1., .01)
 		if e.get("kisi"):
 			var q: Kisi = e.kisi; q.position = q.position.lerp(Vector3(e.x, e.y, e.z), minf(1, dt * 14)) if q.position.distance_to(Vector3(e.x, e.y, e.z)) < 2 else Vector3(e.x, e.y, e.z); q.rotation.y = e.a; q.bakis = clampf(angle_difference(e.a, atan2(yer.x - e.x, yer.z - e.z)), -1.1, 1.1) if (m < 9 and e.mod != "kac" and e.ol <= 0 and (e.mod != "" or e.k % 2 == 0)) and absf(angle_difference(e.a, atan2(yer.x - e.x, yer.z - e.z))) < 1.7 else 0.
+			if e.mod == "kac" and e.ol <= 0 and not q.klip in ["panik_kosu", "depar2"]: q.oyna("depar2" if e.huy == "korkak" else "panik_kosu", false, 1.15, .25) # kaçan yaya panikle koşar
+			elif e.mod != "kac" and q.klip in ["panik_kosu", "depar2"]: q.birak(.3)
 			if m < 13: q.adim(dt, e.v)
 			elif (kare + e.k) % 2 == 0: q.adim(dt * 2, e.v)
 		else: L.append(e)

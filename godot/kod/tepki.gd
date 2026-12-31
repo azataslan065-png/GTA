@@ -55,15 +55,15 @@ func yap(k: String) -> void:
 	soyle(e, k); _mod(e, "tepki", 2.6)
 	match k:
 		"selam": _jest(e, "selam" if e.huy != "sinirli" else "omuz", 1.8)
-		"konus": _mod(e, "tepki", 3.6); _jest(e, "konus" if e.huy != "sinirli" else "red", 3.)
+		"konus": _mod(e, "tepki", 3.6); _jest(e, ["konus", "gul", "evet"].pick_random() if e.huy != "sinirli" else "red", 3.)
 		"laf":
 			e.gec += 1
 			if e.huy == "sinirli":
 				_jest(e, "kizdir", 1.5); await get_tree().create_timer(1.3).timeout
 				if e.mod == "tepki": kavga(e)
-			elif e.huy == "korkak": _jest(e, "savun", .8); await get_tree().create_timer(.7).timeout; kac(e, 6.)
+			elif e.huy == "korkak": _jest(e, "kork", .9); await get_tree().create_timer(.8).timeout; kac(e, 6.)
 			elif e.gec >= 3: kac(e, 4.)
-			else: _jest(e, "omuz" if e.huy == "neseli" else "red", 1.8)
+			else: _jest(e, "gul" if e.huy == "neseli" else "tartis", 2.2)
 func vuruldu(e: Dictionary) -> void:
 	o.ses.cal("carp", -14, 1.7); e.cn -= 1; soyle(e, "vur"); e.sx += sin(o.bak) * .25; e.sz += cos(o.bak) * .25
 	if e.cn <= 0:
@@ -82,6 +82,10 @@ func vuruldu(e: Dictionary) -> void:
 			if t.huy == "sinirli" and randf() < .3: kavga(t)
 			elif t.huy == "korkak" or randf() < .4: kac(t, 7.)
 			else: _mod(t, "tepki", 3.); _jest(t, "imdat" if randf() < .4 else "kizdir", 2.)
+## yaya bir süre durup jest yapar (telefon, mesaj, kol bağlama, etrafa bakınma, dinleme)
+func bekle(e: Dictionary) -> void:
+	_mod(e, "bekle", randf_range(4, 8)); e.kl = ["telefon", "mesaj", "kolbagli", "bakin", "dinle"].pick_random()
+	if e.get("kisi"): e.kisi.oyna(e.kl, false, 1., .35)
 func kavga(e: Dictionary) -> void: _mod(e, "kavga", 14.); e.vt = .6
 ## bir kişinin tepki hâlindeki hareketi; true: yolundan ayrı
 func kisi(e: Dictionary, dt: float) -> bool:
@@ -90,6 +94,7 @@ func kisi(e: Dictionary, dt: float) -> bool:
 		e.jt -= dt
 		if e.jt <= 0 and e.get("kisi"): e.kisi.jest_dur()
 	if e.mod == "": return false
+	if e.mod != "bekle" and e.get("kisi") and e.kisi.klip in ["telefon", "mesaj", "kolbagli", "bakin", "dinle"]: e.kisi.birak(.3)
 	e.mt -= dt; var y := atan2(o.yer.x - e.x, o.yer.z - e.z); var m := uzak(e)
 	match e.mod:
 		"tepki":
@@ -109,7 +114,10 @@ func kisi(e: Dictionary, dt: float) -> bool:
 				e.vt = randf_range(1.2, 1.9)
 				if e.get("kisi"): e.kisi.oyna(["yumruk", "yumruk2", "tekme"].pick_random(), true, 1.25, .1)
 				get_tree().create_timer(.35).timeout.connect(func(): if e.mod == "kavga" and uzak(e) < 1.7 and not o.arac and not o.ucak and o.olum <= 0: o.darbe(9))
-			if e.mt <= 0 or m > 22: e.mod = ""; soyle(e, "laf")
+			if e.get("kisi") and e.kisi.klip == "" and m < 4: e.kisi.oyna("gard", false, 1., .2) # yumruk arası gard
+			if e.mt <= 0 or m > 22:
+				e.mod = ""; soyle(e, "laf")
+				if e.get("kisi"): e.kisi.birak(.3)
 			return true
 		"yer":
 			e.v = 0.
@@ -120,6 +128,12 @@ func kisi(e: Dictionary, dt: float) -> bool:
 			return true
 		"kac":
 			if e.mt <= 0: e.mod = ""
+		"bekle":
+			e.v = move_toward(e.v, 0, dt * 6)
+			if e.mt <= 0:
+				e.mod = ""
+				if e.get("kisi"): e.kisi.birak(.35)
+			return true
 	return false
 func korna() -> void:
 	for e in o.H:
