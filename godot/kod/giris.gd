@@ -5,7 +5,7 @@ var vid := VideoStreamPlayer.new(); var kap := TextureRect.new(); var kat := Can
 var atla: Array = [] ## önceki açılışlar bir bölüm kurulurken kapandıysa bu bölümler kurulmaz (user://atla.json)
 var guvenli := false ## önceki açılış atlanamayan bir adımda kapandıysa: yeni bölümlerin hepsi kapalı, görüntü kalitesi düşük
 var not_ := Label.new()
-const ATLANIR := ["yeni araçlar", "yeni tekneler", "hayvanlar", "yeni insanlar"]
+const ATLANIR := ["yeni binalar", "yeni araçlar", "yeni tekneler", "hayvanlar", "yeni insanlar"]
 var onceki := "" ## önceki açılış kapandığında hangi adımdaydı (user://son_adim.txt); telefonda çökme olursa Ayarlar'da görünür
 func _ready() -> void:
 	if FileAccess.file_exists("user://son_adim.txt"): onceki = FileAccess.get_file_as_string("user://son_adim.txt").strip_edges()
@@ -76,8 +76,8 @@ func _process(dt: float) -> void:
 func _kur() -> void:
 	await get_tree().process_frame
 	ana = (ResourceLoader.load_threaded_get("res://ana.tscn") as PackedScene).instantiate(); ana.giris = self; add_child(ana)
-	if guvenli: ana.hud.kalite(0)
-	for i in 5: await get_tree().process_frame
+	if guvenli: ana.hud.kalite(0); get_viewport().msaa_3d = Viewport.MSAA_DISABLED
+	for i in 5: iz("şehrin ilk çizimi %d/5" % (i + 1)); await get_tree().process_frame
 	iz("giriş ekranı"); get_viewport().disable_3d = true; dug.visible = true; dug.modulate.a = 0; create_tween().tween_property(dug, "modulate:a", 1., .4); asama = 3; (dug.get_child(0) as Button).grab_focus()
 func _basla() -> void:
 	if asama != 3: return

@@ -10,8 +10,12 @@ func _adim(ad: String) -> void:
 func _ready() -> void:
 	if giris: atla = giris.atla
 	randomize(); plan = JSON.parse_string(FileAccess.get_file_as_string("res://veri/sehir.json")); _tuslar(); _isik()
-	_adim("kuruluyor: şehir"); add_child((load("res://veri/dunya.scn") as PackedScene).instantiate()); ins = Insanlar.new(); add_child(ins)
-	for b in plan.kutu + JSON.parse_string(FileAccess.get_file_as_string("res://esya/ek.json")).engel + Ayrinti.cit_kutu() + Ayrinti.apron_kutu() + Ayrinti.yapi_kutu(): for i in range(floori(b.x / 16), floori((b.x + b.w) / 16) + 1): for j in range(floori(b.z / 16), floori((b.z + b.d) / 16) + 1):
+	_adim("kuruluyor: şehir"); add_child((load("res://veri/dunya.scn") as PackedScene).instantiate());
+	_adim("kuruluyor: yeni binalar")
+	if "yeni binalar" not in atla:
+		var yb := Node3D.new(); yb.name = "YeniYapilar"; add_child(yb); Ayrinti.yapilar(yb)
+	_adim("kuruluyor: şehir eşyaları"); ins = Insanlar.new(); add_child(ins)
+	for b in plan.kutu + JSON.parse_string(FileAccess.get_file_as_string("res://esya/ek.json")).engel + Ayrinti.cit_kutu() + Ayrinti.apron_kutu() + ([] if "yeni binalar" in atla else Ayrinti.yapi_kutu()): for i in range(floori(b.x / 16), floori((b.x + b.w) / 16) + 1): for j in range(floori(b.z / 16), floori((b.z + b.d) / 16) + 1):
 		var k := Vector2i(i, j)
 		if not iz.has(k): iz[k] = []
 		iz[k].append(b)
@@ -26,7 +30,7 @@ func _ready() -> void:
 	_adim("kuruluyor: yeni araçlar")
 	for e in [["taksi", 484, 441.8, PI / 2], ["tanker", 676, 121.8, PI / 2], ["mopet", 868, 313.6, PI / 2], ["bisiklet", 903.6, 392, 0.]] + ([] if "yeni araçlar" in atla else [["modern_ambulans", 612, 249.8, PI / 2], ["sehir_otobusu", 548, 505.8, PI / 2], ["tir", 740, 121.8, PI / 2], ["dolmus", 356, 377.8, PI / 2], ["ustu_acik", 953.6, 420, 0.], ["itfaiye", 428, 697.8, PI / 2], ["polis_motoru", 298, 505.8, PI / 2], ["polis_motoru", 746, 697.8, PI / 2], ["cekici", 110, 569.8, PI / 2], ["kurye_motoru", 490, 185.8, PI / 2], ["cop_kamyonu", 528, 505.8, PI / 2]]): var a := Tasit.yap(e[0]); add_child(a); a.position = Vector3(e[1], 0, e[2]); a.rotation.y = e[3]; trafik.park.append(a); _far(a, false)
 	gorev = Gorev.new(); gorev.o = self; add_child(gorev); _adim("kuruluyor: hayvanlar"); hayvan = Hayvanlar.new(); hayvan.o = self; hayvan.kapali = "hayvanlar" in atla; add_child(hayvan); servis = Servis.new(); servis.o = self; add_child(servis); yagmur = Yagmur.new(); yagmur.o = self; add_child(yagmur); garaj = Garaj.new(); garaj.o = self; add_child(garaj); market = Market.new(); market.o = self; add_child(market); icm = Icmekan.new(); icm.o = self; add_child(icm); _adim("kuruluyor: yeni insanlar"); sakin = Sakinler.new(); sakin.o = self; sakin.kapali = "yeni insanlar" in atla; add_child(sakin); _adim("kuruluyor: son ayarlar")
-	kam.near = .12; kam.far = 6000; kam.fov = 60; add_child(kam); kam.current = true; hud = Hud.new(); hud.o = self; add_child(hud); ses = Ses.new(); ses.o = self; add_child(ses); _yukle(); _hava()
+	kam.near = .12; kam.far = 6000; kam.fov = 60; add_child(kam); kam.current = true; _adim("kuruluyor: ekran ve menü"); hud = Hud.new(); hud.o = self; add_child(hud); _adim("kuruluyor: ses"); ses = Ses.new(); ses.o = self; add_child(ses); _adim("kuruluyor: kayıt yükleme"); _yukle(); _adim("kuruluyor: hava ve gök"); _hava(); _adim("kuruluyor: bitti")
 	var a := OS.get_cmdline_user_args()
 	if a.size() and a[0].begins_with("["): _cek(a[0])
 ## çarpışma kutusu ekler (16 m ızgara)

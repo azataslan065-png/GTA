@@ -35,7 +35,7 @@ func _alan() -> void: # havaalanı
 	var s := SurfaceTool.new(); s.begin(Mesh.PRIMITIVE_TRIANGLES); var k := func(b: Vector3, p: Vector3, c: Color): var x := BoxMesh.new(); x.size = b; var d := x.get_mesh_arrays(); var I: PackedInt32Array = d[Mesh.ARRAY_INDEX]; s.set_color(c); for i in I: s.set_normal(d[Mesh.ARRAY_NORMAL][i]); s.add_vertex(d[Mesh.ARRAY_VERTEX][i] + p)
 	for q in 19: k.call(Vector3(.12, .9, .12), Vector3(105 + q * 45, .45, -100), Color(.9, .7, .1)); k.call(Vector3(.12, .9, .12), Vector3(105 + q * 45, .45, -136), Color(.9, .7, .1))
 	var mm := ShaderMaterial.new(); mm.shader = load("res://golge/esya.gdshader"); mm.set_shader_parameter("tur", 0); mm.set_shader_parameter("pur", .6); _tek(s.commit(), mm, true)
-	_cit(); _apron(); _yapi()
+	_cit(); _apron() # Model Üretme yapıları şehre pişirilmez, oyun açılırken ayrı bölüm olarak kurulur (yapilar)
 	var l := Label3D.new(); l.text = "YALIKENT HAVAALANI"; l.font = load("res://yazi/barlow-condensed-latin-700-normal.woff2"); l.font_size = 160; l.pixel_size = .012; l.outline_size = 0; l.modulate = Color(.95, .93, .87); l.position = Vector3(470, 8.6, -26.5); add_child(l)
 ## Model Üretme yapıları ve eşyaları (model/y): [ad, yer, dönüş, menzil]. Yükseklik kumsalda Dogal.yer ile. Çarpışma: yapi_kutu()
 const YAPI := [["binalar/hangar", Vector3(470, 0, -40), PI, 0.], ["binalar/havaalani_terminali", Vector3(560, 0, -36), PI, 0.], ["binalar/kontrol_kulesi", Vector3(602, 0, -34), PI, 0.], ["binalar/itfaiye_binasi", Vector3(632, 0, -33), PI, 400.], ["binalar/tamirhane", Vector3(428, 0, -32), PI, 300.],
@@ -61,8 +61,13 @@ static func yapi_kutu() -> Array:
 			var w: Vector3 = Basis(Vector3.UP, e[2]) * c + p; a = AABB(w, Vector3.ZERO) if a.size == Vector3.ZERO and a.position == Vector3.ZERO else a.expand(w)
 		L.append({x = a.position.x, z = a.position.z, w = a.size.x, d = a.size.z, h = 3.})
 	return L
-func _yapi() -> void:
-	for e in YAPI: _model("y/" + e[0], yapi_yer(e), e[2], e[3])
+## Telefonda şehir kurulurken kapanma (7.-9. APK) yeni yapılarda mı diye ayrı bölüm: ana.gd "yeni binalar"
+static func yapilar(k: Node3D) -> void:
+	for e in YAPI:
+		for g in Dogal.aglar("res://model/y/%s.glb" % e[0]):
+			var o := MeshInstance3D.new(); o.mesh = g[0]; o.transform = Transform3D(Basis(Vector3.UP, e[2]), yapi_yer(e)) * g[1]
+			if e[3] > 0: o.visibility_range_end = e[3]
+			k.add_child(o)
 ## apron eşyaları: bagaj arabaları, kargo kutuları, forklift, dubalar. Çarpışma: apron_kutu()
 const APRON := {araba = [Vector3(444, 0, -63), Vector3(448, 0, -63), Vector3(452, 0, -63), Vector3(642, 0, -64)], kutu = [Vector3(505, 0, -62), Vector3(506.1, 0, -62), Vector3(505.5, .874, -62), Vector3(505, 0, -63.1), Vector3(530, 0, -60)], forklift = [Vector3(509, 0, -61.5)]}
 static func apron_kutu() -> Array:
