@@ -30,7 +30,9 @@ static func kutuphane(tur: String, kalca: float) -> AnimationLibrary:
 				for k in A.track_get_key_count(t): A.track_set_key_value(t, k, A.track_get_key_value(t, k) * c)
 		L.add_animation(ad, A)
 	_kut[tur] = L; return L
+var kapali := false ## telefonda bu bölüm kurulurken kapandıysa bir sonraki açılışta kurulmaz
 func _ready() -> void:
+	if kapali: return
 	for e in YER:
 		var p: Vector3 = e[2]
 		if p.x > 960: p.y = maxf(Dogal.yer(p.x, p.z), .05)
@@ -52,6 +54,7 @@ func _kur(h: Dictionary) -> void:
 func _at(h: Dictionary) -> void:
 	h.p = h.n.position; h.r = h.n.rotation.y; h.n.queue_free(); h.n = null; h.ap = null
 func ilerle(dt: float) -> void:
+	if kapali: return
 	var p: Vector3 = o.yer
 	for h in S:
 		var q: Vector3 = h.n.position if h.n else h.p; var d := Vector2(q.x - p.x, q.z - p.z).length()

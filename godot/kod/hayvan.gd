@@ -5,7 +5,9 @@ class_name Hayvanlar extends Node3D
 const UZAK := 170.
 const DONGU := ["glide", "flap", "walk", "idle", "peck", "fly", "run", "sit_idle", "lie_idle", "bark"]
 var o; var K: Array = [] # her biri {tur, n: Node3D, ap: AnimationPlayer, ...}
+var kapali := false ## telefonda bu bölüm kurulurken kapandıysa bir sonraki açılışta kurulmaz
 func _ready() -> void:
+	if kapali: return
 	var m := OS.has_feature("mobile")
 	_ekle("kartal", "model/ucankartal", 1.)
 	for i in (5 if m else 7): _ekle("marti", "model/y/hayvanlar/marti", 1.)
