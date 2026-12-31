@@ -1,4 +1,16 @@
-SIRA: Claude Duet  (29.12.2026 05:20; bensiz yapılabilecek kısım bitti, kalan iki adım AZAT'ı bekliyor)
+SIRA: Claude Duet  (31.12.2026 13:40; 4. adım sürüyor)
+
+# CLAUDE DUET, 4. ADIM (30-31.12.2026, sürüyor)
+**İstenen:** AZAT'ın Model Üretme'de Claude'a yaptırdığı modeller (lisans cevabı bu; kaynaklar MakeHuman CC0, CMU, Quaternius CC0) oyuna. Depo azataslan065-png/model-uretme, dal oyun-modelleri, klasör yalikent/ (56 model, 20 hareket). Her ilerlemede oyun içi fotoğraf ve video: sohbete dosya olarak, Proje Panosu'na (kayit/yalikent-<ts>, ilerleme/yalikent; /mnt/project-files/ilerleme-sayfasi/TALIMAT.md) ve Yalıkent Grubu'na (mesaj/cN). İş bitince "İş bitti" başlıklı rapor. FPS sorusu açık.
+**Bitenler:**
+- `araclar/model_incelt.py`: dokuları kategoriye göre küçültür (326 MB → 65 MB), çıktı `godot/model/y/<grup>/`.
+- Hayvanlar (`kod/hayvan.gd` baştan): martı (denizde süzülür; rıhtımda yürür, yaklaşınca uçar), güvercin (karga türü; gagalar, havalanır), sokak köpeği (yürür, oturur, havlar), sokak kedisi (oturur, uzanır, gerinir, kaçar). Commit e1fdd4a.
+- Araçlar (`kod/tasit.gd` YENI, `_yeni`, `_yerel`): itfaiye, cop_kamyonu, modern_ambulans, sehir_otobusu, dolmus, cekici, tir, ustu_acik, polis_motoru, kurye_motoru. Tekerler ayrı düğüm, döner; ölçü düğüm dönüşümleriyle. Üstü açıkta sürücü görünür ("sur" klibi, Tasit.ACIK/OTUR). Yeni işler (`kod/gorev.gd`): itfaiye (yangın parçacığı, 4 sn bekleyince söner), cop_kamyonu (5 konteyner + liman), cekici (arızalı araç kasaya, tamirciye), tir (liman yükü). KAR: yeni ambulans/otobüs/dolmuş/kurye motoru eski işleri yapar. Yerleri ana.gd 20. satır; trafiğe sehir_otobusu, modern_ambulans, dolmus, cop_kamyonu. Commit e4c5b4a.
+- Tekneler (`kod/tekne.gd` YENI, BINEK, perv): surat_teknesi, jetski, balikci_teknesi, vapur, yat. Model başlangıcı omurgada, su payı DTIP[4]. Pervane döner, jetskide sürücü görünür (motor duruşu).
+**Sınama:** 204/204 (oyna.gd). Nöbetçi bu adımda henüz koşulmadı.
+**Kare/video:** `araclar/cek.sh` kare; video için ana.tscn'i `--write-movie /tmp/v.avi --fixed-fps 30` ile, cek JSON'uyla çalıştır (kod alanı çok satırlı olabilir: "\n\t"). Oyuncu hareketi için kodda `o.basla = true` ve `Input.action_press("gaz")`.
+**Sıradaki:** binalar ve eşyalar (hangar ve kontrol kulesi Ayrinti._alan'daki kutuların yerine, terminal, fener, cankurtaran kulesi, plaj barı, vapur iskelesi, itfaiye binası, tamirhane; eşyalar kaldırım, market, apron, tamirciye; çarpışma iz_ekle, sonra pisir), insanlar (Mixamo iskeletinden bizimkine hareket aktarımı, 14 yeni yaya, yeni oyuncu hareketleri), oynamayan klipler (telefon, mesaj, kolbagli, bakin, dinle, gul, evet, tartis, kork, gard, dusus, yuzustu, sevin, alkis, kosuzipla, yuz, yuz_kurbaga, otur, depar2; sur bağlandı), Nöbetçi 3 tohum, 6. test APK'sı (aynı test imzası), "İş bitti" raporu.
+
 
 # CLAUDE DUET OTURUMU (29.12.2026, devam ediyor)
 **Denetim tur 2, kod raporu (issue #2):**

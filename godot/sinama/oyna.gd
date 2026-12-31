@@ -144,6 +144,10 @@ func isler() -> void:
 		if not u is Tekne: continue
 		o.can = 100; o.hud.dokun = true; o.yer = u.position + Vector3(-u.en / 2 - 2, 0, 0).rotated(Vector3.UP, u.yon); o._bin(); var z0: Vector3 = u.position; u.position.x += 60; z0 = u.position; await tut(["gaz"], 9.); var yl: float = z0.distance_to(u.position); var r0: float = u.yon; await bas(["sag", "ileri"], 3.); b("tekne: %s yürür, sağa döner" % u.ad, o.ucak == u and yl > 7 and angle_difference(r0, u.yon) < -.02, [snappedf(yl, .1), snappedf(u.v, .1), snappedf(angle_difference(r0, u.yon), .01)])
 		u.yon = -PI / 2; await bas(["ileri"], 25.); b("tekne: %s karaya çıkmaz" % u.ad, u.position.x > 976, u.position); u.v = 0; u.yerde = true; o._bin(); b("tekne: %s iner" % u.ad, o.ucak == null, o.yer); u.position = Vector3(1300 + o.U.find(u) * 60, u.su, -300)
+	# yeni tekneler (4. adım): jetskide sürücü görünür, sürat teknesinin pervanesi döner
+	var js: Tekne = o.U.filter(func(q): return q is Tekne and q.tip == "jetski")[0]; js.position = Vector3(1300, js.su, -260); o.yer = js.position + Vector3(-1.5, 0, 0); o._bin(); await bas([], .3); var jg: bool = o.ucak == js and o.ben.visible and o.ben.global_position.distance_to(js.global_position) < 1.5; js.v = 0; js.yerde = true; o._bin()
+	b("tekne: jetskide sürücü görünür ve üstünde oturur", jg, [o.ucak == js, snappedf(o.ben.global_position.distance_to(js.global_position), .01)])
+	var st: Tekne = o.U.filter(func(q): return q is Tekne and q.tip == "surat_teknesi")[0]; var pb: Basis = st.perv[0].transform.basis; st.v = 8.; st.uc(.1, 0., 0., 0., 0., func(_a): return false); b("tekne: sürat teknesinin pervanesi döner", st.perv.size() == 1 and not st.perv[0].transform.basis.is_equal_approx(pb), st.perv.size()); st.v = 0.
 	# yeni araçlar (4. adım): kurulur, tekerleri ayrı, yere basar, döner
 	var yk4 := []
 	for g in Tasit.YENI:
