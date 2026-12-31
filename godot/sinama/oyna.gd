@@ -175,6 +175,13 @@ func isler() -> void:
 	if jy: jy.mt = 0.
 	var pc: Tasit = o.trafik.A.filter(func(c): return c.ai.get("polis", false))[0]; o.yer = Vector3(448, .145, 448); pc.visible = true; pc.position = o.yer + Vector3(4, 0, 0); pc.v = 0.; o.aranma = 2; o.para = 1000; await bas([], 2.2)
 	b("polis: aranırken polis yanında durursan teslim olursun", o.aranma == 0 and o.para == 760 and o.ben.klip == "teslim_ol", [o.aranma, o.para, o.ben.klip]); pc.visible = false; pc.ai.on = false; o.para = 500; await bas([], 1.)
+	# yeni insanlar (4. adım): 14 tür yerinde; yakındayken hareket eder, yürüyen yürür, oturan kalkmaz, uzakta durur
+	var sk4 = o.sakin; var tr4 := {}; for h in sk4.S: tr4[h.tur] = true
+	var yy4: Dictionary = sk4.S.filter(func(h): return h.kip == "yuru")[0]; o.yer = yy4.n.position + Vector3(0, 0, 4); var y04: Vector3 = yy4.n.position; var ot4: Dictionary = sk4.S.filter(func(h): return h.kip == "otur")[0]
+	await bas([], 1.5); var yu4: float = yy4.n.position.distance_to(y04); var ca4: bool = yy4.ap.is_playing() and yy4.ap.current_animation in ["yuru", "dur", "telefon", "bakin"]
+	o.yer = ot4.n.position + Vector3(0, 0, 4); await bas([], 3.); var ok4: bool = ot4.ap.current_animation == "bankta_otur" and ot4.ap.current_animation_position < 4.3
+	o.yer = Vector3(448, 0, 448); await bas([], .2); var uz4: bool = not ot4.ap.active
+	b("insan: 14 yeni insan yerinde, yürüyen yürür, bankta oturan kalkmaz, uzakta durur", tr4.size() == 14 and yu4 > .8 and ca4 and ok4 and uz4, [tr4.size(), snappedf(yu4, .1), ca4, ok4, uz4])
 	# yeni yapılar (4. adım): hangar, terminal, fener ve büfenin içine yürünmez
 	var yi := []
 	for e in Ayrinti.YAPI:

@@ -1,9 +1,9 @@
 extends SceneTree
 func _init() -> void:
-	for f in DirAccess.get_files_at("res://model/y/insanlar"):
-		if not f.ends_with(".glb"): continue
-		var s: Node3D = load("res://model/y/insanlar/" + f).instantiate(); var sk: Skeleton3D = s.find_children("*", "Skeleton3D", true, false)[0]
-		var ms := s.find_children("*", "MeshInstance3D", true, false); var ap = s.find_children("*", "AnimationPlayer", true, false)
-		print(f, " sk=", s.get_path_to(sk), " ad=", sk.name, " kemik=", sk.get_bone_count(), " mesh=", ms.size(), " ap=", ap.size(), " kalca=", sk.get_bone_global_rest(sk.find_bone("Hips")).origin, " el=", sk.get_bone_global_rest(sk.find_bone("LeftHand")).origin)
-		s.free()
+	var M: AnimationLibrary = load("res://insan/hareket_m.res")
+	for ad in ["kalp_masaji", "kelepcele", "dur", "bankta_otur"]:
+		var A: Animation = M.get_animation(ad)
+		for t in A.get_track_count():
+			if A.track_get_type(t) == Animation.TYPE_POSITION_3D: print(ad, " ", A.track_get_path(t), " ", A.track_get_key_value(t, 0), " ", A.track_get_key_value(t, A.track_get_key_count(t) - 1), " n=", A.track_get_key_count(t))
+	var s: Node3D = load("res://model/y/hareketler/kalp_masaji.glb").instantiate(); for q in s.find_children("*", "Node3D", true, false): if not q is MeshInstance3D: print(s.get_path_to(q), " ", q.transform.origin, " ", q.scale)
 	quit()
