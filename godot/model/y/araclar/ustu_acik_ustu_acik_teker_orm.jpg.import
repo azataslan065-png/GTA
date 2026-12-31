@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://beu325srfaw1h"
-path="res://.godot/imported/ustu_acik_ustu_acik_teker_orm.jpg-e8e4b5ffcc1785b0709dda681e17afaa.ctex"
+path.s3tc="res://.godot/imported/ustu_acik_ustu_acik_teker_orm.jpg-e8e4b5ffcc1785b0709dda681e17afaa.s3tc.ctex"
+path.etc2="res://.godot/imported/ustu_acik_ustu_acik_teker_orm.jpg-e8e4b5ffcc1785b0709dda681e17afaa.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "0ea6d92b763497e1ff01a0c5a33c0e80"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/araclar/ustu_acik_ustu_acik_teker_orm.jpg"
-dest_files=["res://.godot/imported/ustu_acik_ustu_acik_teker_orm.jpg-e8e4b5ffcc1785b0709dda681e17afaa.ctex"]
+dest_files=["res://.godot/imported/ustu_acik_ustu_acik_teker_orm.jpg-e8e4b5ffcc1785b0709dda681e17afaa.s3tc.ctex", "res://.godot/imported/ustu_acik_ustu_acik_teker_orm.jpg-e8e4b5ffcc1785b0709dda681e17afaa.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

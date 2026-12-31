@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ciykcavp2ig0i"
-path="res://.godot/imported/sokak_kedisi_sokak_kedisi_kedi_orm.jpg-1bcdd93a299a06fee79575d2f9a3f9b0.ctex"
+path.s3tc="res://.godot/imported/sokak_kedisi_sokak_kedisi_kedi_orm.jpg-1bcdd93a299a06fee79575d2f9a3f9b0.s3tc.ctex"
+path.etc2="res://.godot/imported/sokak_kedisi_sokak_kedisi_kedi_orm.jpg-1bcdd93a299a06fee79575d2f9a3f9b0.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a384164377fdab5569564051bb7e6df3"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/hayvanlar/sokak_kedisi_sokak_kedisi_kedi_orm.jpg"
-dest_files=["res://.godot/imported/sokak_kedisi_sokak_kedisi_kedi_orm.jpg-1bcdd93a299a06fee79575d2f9a3f9b0.ctex"]
+dest_files=["res://.godot/imported/sokak_kedisi_sokak_kedisi_kedi_orm.jpg-1bcdd93a299a06fee79575d2f9a3f9b0.s3tc.ctex", "res://.godot/imported/sokak_kedisi_sokak_kedisi_kedi_orm.jpg-1bcdd93a299a06fee79575d2f9a3f9b0.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

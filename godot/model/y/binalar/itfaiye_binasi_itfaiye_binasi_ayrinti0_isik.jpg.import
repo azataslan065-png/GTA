@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://didqika1n4x35"
-path="res://.godot/imported/itfaiye_binasi_itfaiye_binasi_ayrinti0_isik.jpg-0b72ff5864bd858c710a5f7f769f5f1a.ctex"
+path.s3tc="res://.godot/imported/itfaiye_binasi_itfaiye_binasi_ayrinti0_isik.jpg-0b72ff5864bd858c710a5f7f769f5f1a.s3tc.ctex"
+path.etc2="res://.godot/imported/itfaiye_binasi_itfaiye_binasi_ayrinti0_isik.jpg-0b72ff5864bd858c710a5f7f769f5f1a.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "4f4918ac493e09547e3715456e7b47ff"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/binalar/itfaiye_binasi_itfaiye_binasi_ayrinti0_isik.jpg"
-dest_files=["res://.godot/imported/itfaiye_binasi_itfaiye_binasi_ayrinti0_isik.jpg-0b72ff5864bd858c710a5f7f769f5f1a.ctex"]
+dest_files=["res://.godot/imported/itfaiye_binasi_itfaiye_binasi_ayrinti0_isik.jpg-0b72ff5864bd858c710a5f7f769f5f1a.s3tc.ctex", "res://.godot/imported/itfaiye_binasi_itfaiye_binasi_ayrinti0_isik.jpg-0b72ff5864bd858c710a5f7f769f5f1a.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

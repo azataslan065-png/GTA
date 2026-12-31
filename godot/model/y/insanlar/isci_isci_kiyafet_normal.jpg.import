@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dmfehghpfwjo1"
-path="res://.godot/imported/isci_isci_kiyafet_normal.jpg-9bbab411d702dcd160d1a75dee499d54.ctex"
+path.s3tc="res://.godot/imported/isci_isci_kiyafet_normal.jpg-9bbab411d702dcd160d1a75dee499d54.s3tc.ctex"
+path.etc2="res://.godot/imported/isci_isci_kiyafet_normal.jpg-9bbab411d702dcd160d1a75dee499d54.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "bd358f532ef5eb9da4021d97fb116bc6"
@@ -14,18 +16,18 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/insanlar/isci_isci_kiyafet_normal.jpg"
-dest_files=["res://.godot/imported/isci_isci_kiyafet_normal.jpg-9bbab411d702dcd160d1a75dee499d54.ctex"]
+dest_files=["res://.godot/imported/isci_isci_kiyafet_normal.jpg-9bbab411d702dcd160d1a75dee499d54.s3tc.ctex", "res://.godot/imported/isci_isci_kiyafet_normal.jpg-9bbab411d702dcd160d1a75dee499d54.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

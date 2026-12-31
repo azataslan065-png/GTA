@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://edkw6adw42r"
-path="res://.godot/imported/kurye_motoru_kurye_motoru_gidon_normal.jpg-cea1afbb0d975ea17d06202b201ddaa4.ctex"
+path.s3tc="res://.godot/imported/kurye_motoru_kurye_motoru_gidon_normal.jpg-cea1afbb0d975ea17d06202b201ddaa4.s3tc.ctex"
+path.etc2="res://.godot/imported/kurye_motoru_kurye_motoru_gidon_normal.jpg-cea1afbb0d975ea17d06202b201ddaa4.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "316424052e4f1098a2841f8b603a9b29"
@@ -14,18 +16,18 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/araclar/kurye_motoru_kurye_motoru_gidon_normal.jpg"
-dest_files=["res://.godot/imported/kurye_motoru_kurye_motoru_gidon_normal.jpg-cea1afbb0d975ea17d06202b201ddaa4.ctex"]
+dest_files=["res://.godot/imported/kurye_motoru_kurye_motoru_gidon_normal.jpg-cea1afbb0d975ea17d06202b201ddaa4.s3tc.ctex", "res://.godot/imported/kurye_motoru_kurye_motoru_gidon_normal.jpg-cea1afbb0d975ea17d06202b201ddaa4.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

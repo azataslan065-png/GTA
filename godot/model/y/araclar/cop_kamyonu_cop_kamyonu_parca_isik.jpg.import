@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://nhl5efqv2ckb"
-path="res://.godot/imported/cop_kamyonu_cop_kamyonu_parca_isik.jpg-e0a99355f4660e56bf61d4e29340ae0a.ctex"
+path.s3tc="res://.godot/imported/cop_kamyonu_cop_kamyonu_parca_isik.jpg-e0a99355f4660e56bf61d4e29340ae0a.s3tc.ctex"
+path.etc2="res://.godot/imported/cop_kamyonu_cop_kamyonu_parca_isik.jpg-e0a99355f4660e56bf61d4e29340ae0a.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "8db3c4e3199b440464726b2f4882eb67"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/araclar/cop_kamyonu_cop_kamyonu_parca_isik.jpg"
-dest_files=["res://.godot/imported/cop_kamyonu_cop_kamyonu_parca_isik.jpg-e0a99355f4660e56bf61d4e29340ae0a.ctex"]
+dest_files=["res://.godot/imported/cop_kamyonu_cop_kamyonu_parca_isik.jpg-e0a99355f4660e56bf61d4e29340ae0a.s3tc.ctex", "res://.godot/imported/cop_kamyonu_cop_kamyonu_parca_isik.jpg-e0a99355f4660e56bf61d4e29340ae0a.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

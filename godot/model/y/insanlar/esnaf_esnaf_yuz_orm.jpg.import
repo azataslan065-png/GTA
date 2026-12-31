@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dlpa8unj8uwmm"
-path="res://.godot/imported/esnaf_esnaf_yuz_orm.jpg-5f83563c15de7a88e8c075daba2e18ad.ctex"
+path.s3tc="res://.godot/imported/esnaf_esnaf_yuz_orm.jpg-5f83563c15de7a88e8c075daba2e18ad.s3tc.ctex"
+path.etc2="res://.godot/imported/esnaf_esnaf_yuz_orm.jpg-5f83563c15de7a88e8c075daba2e18ad.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "2dc7f8bf6a4007b174511c18576fb706"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/insanlar/esnaf_esnaf_yuz_orm.jpg"
-dest_files=["res://.godot/imported/esnaf_esnaf_yuz_orm.jpg-5f83563c15de7a88e8c075daba2e18ad.ctex"]
+dest_files=["res://.godot/imported/esnaf_esnaf_yuz_orm.jpg-5f83563c15de7a88e8c075daba2e18ad.s3tc.ctex", "res://.godot/imported/esnaf_esnaf_yuz_orm.jpg-5f83563c15de7a88e8c075daba2e18ad.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://8jd0lk8cf803"
-path="res://.godot/imported/vapur_vapur_pervane_renk.jpg-3c041272380d11bd3186ecac988c4d69.ctex"
+path.s3tc="res://.godot/imported/vapur_vapur_pervane_renk.jpg-3c041272380d11bd3186ecac988c4d69.s3tc.ctex"
+path.etc2="res://.godot/imported/vapur_vapur_pervane_renk.jpg-3c041272380d11bd3186ecac988c4d69.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f95ffd57ef40deed0a5b462aa8597316"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/tekneler/vapur_vapur_pervane_renk.jpg"
-dest_files=["res://.godot/imported/vapur_vapur_pervane_renk.jpg-3c041272380d11bd3186ecac988c4d69.ctex"]
+dest_files=["res://.godot/imported/vapur_vapur_pervane_renk.jpg-3c041272380d11bd3186ecac988c4d69.s3tc.ctex", "res://.godot/imported/vapur_vapur_pervane_renk.jpg-3c041272380d11bd3186ecac988c4d69.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bdm8sc8nrvxwe"
-path="res://.godot/imported/jetski_jetski_gidon_orm.jpg-3a27898f7922dec670ad0a1b2f52a7c6.ctex"
+path.s3tc="res://.godot/imported/jetski_jetski_gidon_orm.jpg-3a27898f7922dec670ad0a1b2f52a7c6.s3tc.ctex"
+path.etc2="res://.godot/imported/jetski_jetski_gidon_orm.jpg-3a27898f7922dec670ad0a1b2f52a7c6.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "521d5c2dc8eb5c2d2c690fe1904c5ec4"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/tekneler/jetski_jetski_gidon_orm.jpg"
-dest_files=["res://.godot/imported/jetski_jetski_gidon_orm.jpg-3a27898f7922dec670ad0a1b2f52a7c6.ctex"]
+dest_files=["res://.godot/imported/jetski_jetski_gidon_orm.jpg-3a27898f7922dec670ad0a1b2f52a7c6.s3tc.ctex", "res://.godot/imported/jetski_jetski_gidon_orm.jpg-3a27898f7922dec670ad0a1b2f52a7c6.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

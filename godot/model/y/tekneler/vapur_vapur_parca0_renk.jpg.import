@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dlbegx0dynxjj"
-path="res://.godot/imported/vapur_vapur_parca0_renk.jpg-e11ee6f0a860b9e76cbb8a8cc27a5b74.ctex"
+path.s3tc="res://.godot/imported/vapur_vapur_parca0_renk.jpg-e11ee6f0a860b9e76cbb8a8cc27a5b74.s3tc.ctex"
+path.etc2="res://.godot/imported/vapur_vapur_parca0_renk.jpg-e11ee6f0a860b9e76cbb8a8cc27a5b74.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a7e07948f337981e61ed8f20d8ca5b92"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/tekneler/vapur_vapur_parca0_renk.jpg"
-dest_files=["res://.godot/imported/vapur_vapur_parca0_renk.jpg-e11ee6f0a860b9e76cbb8a8cc27a5b74.ctex"]
+dest_files=["res://.godot/imported/vapur_vapur_parca0_renk.jpg-e11ee6f0a860b9e76cbb8a8cc27a5b74.s3tc.ctex", "res://.godot/imported/vapur_vapur_parca0_renk.jpg-e11ee6f0a860b9e76cbb8a8cc27a5b74.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

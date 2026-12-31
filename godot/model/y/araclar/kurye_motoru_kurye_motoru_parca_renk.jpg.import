@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://pixw2leona7s"
-path="res://.godot/imported/kurye_motoru_kurye_motoru_parca_renk.jpg-507477bf7601f05b7442ff6fcd08d5c0.ctex"
+path.s3tc="res://.godot/imported/kurye_motoru_kurye_motoru_parca_renk.jpg-507477bf7601f05b7442ff6fcd08d5c0.s3tc.ctex"
+path.etc2="res://.godot/imported/kurye_motoru_kurye_motoru_parca_renk.jpg-507477bf7601f05b7442ff6fcd08d5c0.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "0b51e492f7c2ea4318bac90bc93a728c"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/araclar/kurye_motoru_kurye_motoru_parca_renk.jpg"
-dest_files=["res://.godot/imported/kurye_motoru_kurye_motoru_parca_renk.jpg-507477bf7601f05b7442ff6fcd08d5c0.ctex"]
+dest_files=["res://.godot/imported/kurye_motoru_kurye_motoru_parca_renk.jpg-507477bf7601f05b7442ff6fcd08d5c0.s3tc.ctex", "res://.godot/imported/kurye_motoru_kurye_motoru_parca_renk.jpg-507477bf7601f05b7442ff6fcd08d5c0.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

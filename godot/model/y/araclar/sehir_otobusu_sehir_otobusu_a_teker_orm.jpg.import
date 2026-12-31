@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c4kuc45ik5xhh"
-path="res://.godot/imported/sehir_otobusu_sehir_otobusu_a_teker_orm.jpg-2b310b00290142c5a3b80c8dfe3cbf35.ctex"
+path.s3tc="res://.godot/imported/sehir_otobusu_sehir_otobusu_a_teker_orm.jpg-2b310b00290142c5a3b80c8dfe3cbf35.s3tc.ctex"
+path.etc2="res://.godot/imported/sehir_otobusu_sehir_otobusu_a_teker_orm.jpg-2b310b00290142c5a3b80c8dfe3cbf35.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "df6f1abab71f780b4d50d7f2c92b53c1"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/araclar/sehir_otobusu_sehir_otobusu_a_teker_orm.jpg"
-dest_files=["res://.godot/imported/sehir_otobusu_sehir_otobusu_a_teker_orm.jpg-2b310b00290142c5a3b80c8dfe3cbf35.ctex"]
+dest_files=["res://.godot/imported/sehir_otobusu_sehir_otobusu_a_teker_orm.jpg-2b310b00290142c5a3b80c8dfe3cbf35.s3tc.ctex", "res://.godot/imported/sehir_otobusu_sehir_otobusu_a_teker_orm.jpg-2b310b00290142c5a3b80c8dfe3cbf35.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

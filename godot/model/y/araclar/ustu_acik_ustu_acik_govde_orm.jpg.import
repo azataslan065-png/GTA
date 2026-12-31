@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://morokotpubuy"
-path="res://.godot/imported/ustu_acik_ustu_acik_govde_orm.jpg-836632c5b8f49da758103c715d40b75e.ctex"
+path.s3tc="res://.godot/imported/ustu_acik_ustu_acik_govde_orm.jpg-836632c5b8f49da758103c715d40b75e.s3tc.ctex"
+path.etc2="res://.godot/imported/ustu_acik_ustu_acik_govde_orm.jpg-836632c5b8f49da758103c715d40b75e.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3e268133aef902467a0d537be7c11e18"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/araclar/ustu_acik_ustu_acik_govde_orm.jpg"
-dest_files=["res://.godot/imported/ustu_acik_ustu_acik_govde_orm.jpg-836632c5b8f49da758103c715d40b75e.ctex"]
+dest_files=["res://.godot/imported/ustu_acik_ustu_acik_govde_orm.jpg-836632c5b8f49da758103c715d40b75e.s3tc.ctex", "res://.godot/imported/ustu_acik_ustu_acik_govde_orm.jpg-836632c5b8f49da758103c715d40b75e.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

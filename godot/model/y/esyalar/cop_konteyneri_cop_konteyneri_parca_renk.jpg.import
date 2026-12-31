@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cmgn1tbqaq1uw"
-path="res://.godot/imported/cop_konteyneri_cop_konteyneri_parca_renk.jpg-786ef2d742bec8c9ed2e37cfa64a612b.ctex"
+path.s3tc="res://.godot/imported/cop_konteyneri_cop_konteyneri_parca_renk.jpg-786ef2d742bec8c9ed2e37cfa64a612b.s3tc.ctex"
+path.etc2="res://.godot/imported/cop_konteyneri_cop_konteyneri_parca_renk.jpg-786ef2d742bec8c9ed2e37cfa64a612b.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "1e420e9e9922222b585ec65bcfe78971"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/esyalar/cop_konteyneri_cop_konteyneri_parca_renk.jpg"
-dest_files=["res://.godot/imported/cop_konteyneri_cop_konteyneri_parca_renk.jpg-786ef2d742bec8c9ed2e37cfa64a612b.ctex"]
+dest_files=["res://.godot/imported/cop_konteyneri_cop_konteyneri_parca_renk.jpg-786ef2d742bec8c9ed2e37cfa64a612b.s3tc.ctex", "res://.godot/imported/cop_konteyneri_cop_konteyneri_parca_renk.jpg-786ef2d742bec8c9ed2e37cfa64a612b.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

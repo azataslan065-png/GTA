@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://7cxmcbmn6bes"
-path="res://.godot/imported/polis_motoru_polis_motoru_gidon_orm.jpg-9ab9d6577a0d9f522ea171839cd12e7b.ctex"
+path.s3tc="res://.godot/imported/polis_motoru_polis_motoru_gidon_orm.jpg-9ab9d6577a0d9f522ea171839cd12e7b.s3tc.ctex"
+path.etc2="res://.godot/imported/polis_motoru_polis_motoru_gidon_orm.jpg-9ab9d6577a0d9f522ea171839cd12e7b.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "78cb1fd18dd2d2935a73066bbff9aac2"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/araclar/polis_motoru_polis_motoru_gidon_orm.jpg"
-dest_files=["res://.godot/imported/polis_motoru_polis_motoru_gidon_orm.jpg-9ab9d6577a0d9f522ea171839cd12e7b.ctex"]
+dest_files=["res://.godot/imported/polis_motoru_polis_motoru_gidon_orm.jpg-9ab9d6577a0d9f522ea171839cd12e7b.s3tc.ctex", "res://.godot/imported/polis_motoru_polis_motoru_gidon_orm.jpg-9ab9d6577a0d9f522ea171839cd12e7b.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

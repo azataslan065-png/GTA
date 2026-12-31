@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bm177rmnvc6cr"
-path="res://.godot/imported/deniz_feneri_deniz_feneri_ayrinti1_orm.jpg-a5c7030166812cf976155e274c09feb7.ctex"
+path.s3tc="res://.godot/imported/deniz_feneri_deniz_feneri_ayrinti1_orm.jpg-a5c7030166812cf976155e274c09feb7.s3tc.ctex"
+path.etc2="res://.godot/imported/deniz_feneri_deniz_feneri_ayrinti1_orm.jpg-a5c7030166812cf976155e274c09feb7.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b605b86859b8c6dcce33cb50806587d9"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/binalar/deniz_feneri_deniz_feneri_ayrinti1_orm.jpg"
-dest_files=["res://.godot/imported/deniz_feneri_deniz_feneri_ayrinti1_orm.jpg-a5c7030166812cf976155e274c09feb7.ctex"]
+dest_files=["res://.godot/imported/deniz_feneri_deniz_feneri_ayrinti1_orm.jpg-a5c7030166812cf976155e274c09feb7.s3tc.ctex", "res://.godot/imported/deniz_feneri_deniz_feneri_ayrinti1_orm.jpg-a5c7030166812cf976155e274c09feb7.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

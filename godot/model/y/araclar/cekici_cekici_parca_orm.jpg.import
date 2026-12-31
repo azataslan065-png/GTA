@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://kalxojye0fia"
-path="res://.godot/imported/cekici_cekici_parca_orm.jpg-dc82466305d53487be3891b01415c99c.ctex"
+path.s3tc="res://.godot/imported/cekici_cekici_parca_orm.jpg-dc82466305d53487be3891b01415c99c.s3tc.ctex"
+path.etc2="res://.godot/imported/cekici_cekici_parca_orm.jpg-dc82466305d53487be3891b01415c99c.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "590200159ea239ef6e75474309af9218"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/araclar/cekici_cekici_parca_orm.jpg"
-dest_files=["res://.godot/imported/cekici_cekici_parca_orm.jpg-dc82466305d53487be3891b01415c99c.ctex"]
+dest_files=["res://.godot/imported/cekici_cekici_parca_orm.jpg-dc82466305d53487be3891b01415c99c.s3tc.ctex", "res://.godot/imported/cekici_cekici_parca_orm.jpg-dc82466305d53487be3891b01415c99c.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

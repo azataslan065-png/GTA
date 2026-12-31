@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://qqgmyc5kbs2u"
-path="res://.godot/imported/kontrol_kulesi_kontrol_kulesi_ayrinti0_orm.jpg-b1229263f0ab001a2cb27a5a22707664.ctex"
+path.s3tc="res://.godot/imported/kontrol_kulesi_kontrol_kulesi_ayrinti0_orm.jpg-b1229263f0ab001a2cb27a5a22707664.s3tc.ctex"
+path.etc2="res://.godot/imported/kontrol_kulesi_kontrol_kulesi_ayrinti0_orm.jpg-b1229263f0ab001a2cb27a5a22707664.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f9cc04de4094f9cbb615420bf4757baa"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/binalar/kontrol_kulesi_kontrol_kulesi_ayrinti0_orm.jpg"
-dest_files=["res://.godot/imported/kontrol_kulesi_kontrol_kulesi_ayrinti0_orm.jpg-b1229263f0ab001a2cb27a5a22707664.ctex"]
+dest_files=["res://.godot/imported/kontrol_kulesi_kontrol_kulesi_ayrinti0_orm.jpg-b1229263f0ab001a2cb27a5a22707664.s3tc.ctex", "res://.godot/imported/kontrol_kulesi_kontrol_kulesi_ayrinti0_orm.jpg-b1229263f0ab001a2cb27a5a22707664.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

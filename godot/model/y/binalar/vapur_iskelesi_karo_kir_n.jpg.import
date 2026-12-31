@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dj48br2s10uq"
-path="res://.godot/imported/vapur_iskelesi_karo_kir_n.jpg-f8f1257366aad9ba410ee3b33b247b38.ctex"
+path.s3tc="res://.godot/imported/vapur_iskelesi_karo_kir_n.jpg-f8f1257366aad9ba410ee3b33b247b38.s3tc.ctex"
+path.etc2="res://.godot/imported/vapur_iskelesi_karo_kir_n.jpg-f8f1257366aad9ba410ee3b33b247b38.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "fffb41d7d7e53c85a7c87b4edb10fe23"
@@ -14,18 +16,18 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/binalar/vapur_iskelesi_karo_kir_n.jpg"
-dest_files=["res://.godot/imported/vapur_iskelesi_karo_kir_n.jpg-f8f1257366aad9ba410ee3b33b247b38.ctex"]
+dest_files=["res://.godot/imported/vapur_iskelesi_karo_kir_n.jpg-f8f1257366aad9ba410ee3b33b247b38.s3tc.ctex", "res://.godot/imported/vapur_iskelesi_karo_kir_n.jpg-f8f1257366aad9ba410ee3b33b247b38.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dvexnm7yd3hgu"
-path="res://.godot/imported/itfaiye_binasi_karo_beton_o.jpg-c02e816f6e8ba3612f7e7c90c3bbb17f.ctex"
+path.s3tc="res://.godot/imported/itfaiye_binasi_karo_beton_o.jpg-c02e816f6e8ba3612f7e7c90c3bbb17f.s3tc.ctex"
+path.etc2="res://.godot/imported/itfaiye_binasi_karo_beton_o.jpg-c02e816f6e8ba3612f7e7c90c3bbb17f.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5ac9cd750407a5df5c922c07305ccfcd"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/binalar/itfaiye_binasi_karo_beton_o.jpg"
-dest_files=["res://.godot/imported/itfaiye_binasi_karo_beton_o.jpg-c02e816f6e8ba3612f7e7c90c3bbb17f.ctex"]
+dest_files=["res://.godot/imported/itfaiye_binasi_karo_beton_o.jpg-c02e816f6e8ba3612f7e7c90c3bbb17f.s3tc.ctex", "res://.godot/imported/itfaiye_binasi_karo_beton_o.jpg-c02e816f6e8ba3612f7e7c90c3bbb17f.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

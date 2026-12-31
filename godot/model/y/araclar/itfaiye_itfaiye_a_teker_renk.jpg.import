@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://x7utp1u1ram1"
-path="res://.godot/imported/itfaiye_itfaiye_a_teker_renk.jpg-b140b6fa360d67fe2286f9a0d0c02bbe.ctex"
+path.s3tc="res://.godot/imported/itfaiye_itfaiye_a_teker_renk.jpg-b140b6fa360d67fe2286f9a0d0c02bbe.s3tc.ctex"
+path.etc2="res://.godot/imported/itfaiye_itfaiye_a_teker_renk.jpg-b140b6fa360d67fe2286f9a0d0c02bbe.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "da407fa5dba47fb2e04aa809a1599921"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/araclar/itfaiye_itfaiye_a_teker_renk.jpg"
-dest_files=["res://.godot/imported/itfaiye_itfaiye_a_teker_renk.jpg-b140b6fa360d67fe2286f9a0d0c02bbe.ctex"]
+dest_files=["res://.godot/imported/itfaiye_itfaiye_a_teker_renk.jpg-b140b6fa360d67fe2286f9a0d0c02bbe.s3tc.ctex", "res://.godot/imported/itfaiye_itfaiye_a_teker_renk.jpg-b140b6fa360d67fe2286f9a0d0c02bbe.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

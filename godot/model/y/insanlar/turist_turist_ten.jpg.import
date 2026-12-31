@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bf0hnhbm0xaka"
-path="res://.godot/imported/turist_turist_ten.jpg-7f218e99b86a916122dafe392a625fae.ctex"
+path.s3tc="res://.godot/imported/turist_turist_ten.jpg-7f218e99b86a916122dafe392a625fae.s3tc.ctex"
+path.etc2="res://.godot/imported/turist_turist_ten.jpg-7f218e99b86a916122dafe392a625fae.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3b978773f5b44b21543385d87dadeb10"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/insanlar/turist_turist_ten.jpg"
-dest_files=["res://.godot/imported/turist_turist_ten.jpg-7f218e99b86a916122dafe392a625fae.ctex"]
+dest_files=["res://.godot/imported/turist_turist_ten.jpg-7f218e99b86a916122dafe392a625fae.s3tc.ctex", "res://.godot/imported/turist_turist_ten.jpg-7f218e99b86a916122dafe392a625fae.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

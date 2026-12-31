@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://r3dqlr7naf87"
-path="res://.godot/imported/vapur_vapur_parca1_orm.jpg-675c077cc8cb4934dd93590c8aeef29d.ctex"
+path.s3tc="res://.godot/imported/vapur_vapur_parca1_orm.jpg-675c077cc8cb4934dd93590c8aeef29d.s3tc.ctex"
+path.etc2="res://.godot/imported/vapur_vapur_parca1_orm.jpg-675c077cc8cb4934dd93590c8aeef29d.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "64a40da3bb8f7cfdccb6cc579bb7a81b"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/tekneler/vapur_vapur_parca1_orm.jpg"
-dest_files=["res://.godot/imported/vapur_vapur_parca1_orm.jpg-675c077cc8cb4934dd93590c8aeef29d.ctex"]
+dest_files=["res://.godot/imported/vapur_vapur_parca1_orm.jpg-675c077cc8cb4934dd93590c8aeef29d.s3tc.ctex", "res://.godot/imported/vapur_vapur_parca1_orm.jpg-675c077cc8cb4934dd93590c8aeef29d.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

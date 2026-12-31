@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cuap1uqnh6iwa"
-path="res://.godot/imported/polis_erkek_polis_erkek_ten_n.jpg-59388a8bc14ca58bf0b5244134c11418.ctex"
+path.s3tc="res://.godot/imported/polis_erkek_polis_erkek_ten_n.jpg-59388a8bc14ca58bf0b5244134c11418.s3tc.ctex"
+path.etc2="res://.godot/imported/polis_erkek_polis_erkek_ten_n.jpg-59388a8bc14ca58bf0b5244134c11418.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "00a9c6d8275627b5228eb28ae283978c"
@@ -14,18 +16,18 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/insanlar/polis_erkek_polis_erkek_ten_n.jpg"
-dest_files=["res://.godot/imported/polis_erkek_polis_erkek_ten_n.jpg-59388a8bc14ca58bf0b5244134c11418.ctex"]
+dest_files=["res://.godot/imported/polis_erkek_polis_erkek_ten_n.jpg-59388a8bc14ca58bf0b5244134c11418.s3tc.ctex", "res://.godot/imported/polis_erkek_polis_erkek_ten_n.jpg-59388a8bc14ca58bf0b5244134c11418.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

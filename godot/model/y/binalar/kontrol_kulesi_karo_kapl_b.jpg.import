@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cxs2vnimsa3j8"
-path="res://.godot/imported/kontrol_kulesi_karo_kapl_b.jpg-2424bf275e6b5cda3f5a59e2b4706e82.ctex"
+path.s3tc="res://.godot/imported/kontrol_kulesi_karo_kapl_b.jpg-2424bf275e6b5cda3f5a59e2b4706e82.s3tc.ctex"
+path.etc2="res://.godot/imported/kontrol_kulesi_karo_kapl_b.jpg-2424bf275e6b5cda3f5a59e2b4706e82.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6b8dc9144b3b79bc7d5a1b6f25f1d003"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/binalar/kontrol_kulesi_karo_kapl_b.jpg"
-dest_files=["res://.godot/imported/kontrol_kulesi_karo_kapl_b.jpg-2424bf275e6b5cda3f5a59e2b4706e82.ctex"]
+dest_files=["res://.godot/imported/kontrol_kulesi_karo_kapl_b.jpg-2424bf275e6b5cda3f5a59e2b4706e82.s3tc.ctex", "res://.godot/imported/kontrol_kulesi_karo_kapl_b.jpg-2424bf275e6b5cda3f5a59e2b4706e82.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

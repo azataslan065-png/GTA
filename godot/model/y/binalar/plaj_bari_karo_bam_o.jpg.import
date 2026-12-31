@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b0j3p5pvi5ndc"
-path="res://.godot/imported/plaj_bari_karo_bam_o.jpg-fad3f0f492600c84e4ea7302a355d6e4.ctex"
+path.s3tc="res://.godot/imported/plaj_bari_karo_bam_o.jpg-fad3f0f492600c84e4ea7302a355d6e4.s3tc.ctex"
+path.etc2="res://.godot/imported/plaj_bari_karo_bam_o.jpg-fad3f0f492600c84e4ea7302a355d6e4.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "15176bb51069483f6e8377653b44e88e"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/binalar/plaj_bari_karo_bam_o.jpg"
-dest_files=["res://.godot/imported/plaj_bari_karo_bam_o.jpg-fad3f0f492600c84e4ea7302a355d6e4.ctex"]
+dest_files=["res://.godot/imported/plaj_bari_karo_bam_o.jpg-fad3f0f492600c84e4ea7302a355d6e4.s3tc.ctex", "res://.godot/imported/plaj_bari_karo_bam_o.jpg-fad3f0f492600c84e4ea7302a355d6e4.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

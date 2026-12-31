@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cotx6yjrx66om"
-path="res://.godot/imported/yat_yat_parca2_isik.jpg-71c285db878f0c5ead3821215c04d60f.ctex"
+path.s3tc="res://.godot/imported/yat_yat_parca2_isik.jpg-71c285db878f0c5ead3821215c04d60f.s3tc.ctex"
+path.etc2="res://.godot/imported/yat_yat_parca2_isik.jpg-71c285db878f0c5ead3821215c04d60f.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "4f77d3975dfdcf50b90a7790352ffb37"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/tekneler/yat_yat_parca2_isik.jpg"
-dest_files=["res://.godot/imported/yat_yat_parca2_isik.jpg-71c285db878f0c5ead3821215c04d60f.ctex"]
+dest_files=["res://.godot/imported/yat_yat_parca2_isik.jpg-71c285db878f0c5ead3821215c04d60f.s3tc.ctex", "res://.godot/imported/yat_yat_parca2_isik.jpg-71c285db878f0c5ead3821215c04d60f.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

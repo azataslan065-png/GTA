@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://rtcqmrdho3l2"
-path="res://.godot/imported/is_kadini_is_kadini_ten_n.jpg-c299050c4ffdd700e7538845f2173c3d.ctex"
+path.s3tc="res://.godot/imported/is_kadini_is_kadini_ten_n.jpg-c299050c4ffdd700e7538845f2173c3d.s3tc.ctex"
+path.etc2="res://.godot/imported/is_kadini_is_kadini_ten_n.jpg-c299050c4ffdd700e7538845f2173c3d.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "94b485880508348c356cf3abe8a3a85a"
@@ -14,18 +16,18 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/insanlar/is_kadini_is_kadini_ten_n.jpg"
-dest_files=["res://.godot/imported/is_kadini_is_kadini_ten_n.jpg-c299050c4ffdd700e7538845f2173c3d.ctex"]
+dest_files=["res://.godot/imported/is_kadini_is_kadini_ten_n.jpg-c299050c4ffdd700e7538845f2173c3d.s3tc.ctex", "res://.godot/imported/is_kadini_is_kadini_ten_n.jpg-c299050c4ffdd700e7538845f2173c3d.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

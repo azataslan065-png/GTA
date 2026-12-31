@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dk1vy4tnkg1sa"
-path="res://.godot/imported/doktor_doktor_yuz.png-6b19b3b3a51a0dc2d6caac5857f283df.ctex"
+path.s3tc="res://.godot/imported/doktor_doktor_yuz.png-6b19b3b3a51a0dc2d6caac5857f283df.s3tc.ctex"
+path.etc2="res://.godot/imported/doktor_doktor_yuz.png-6b19b3b3a51a0dc2d6caac5857f283df.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "44f04c151d32eb02b7d8fa953c147819"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/insanlar/doktor_doktor_yuz.png"
-dest_files=["res://.godot/imported/doktor_doktor_yuz.png-6b19b3b3a51a0dc2d6caac5857f283df.ctex"]
+dest_files=["res://.godot/imported/doktor_doktor_yuz.png-6b19b3b3a51a0dc2d6caac5857f283df.s3tc.ctex", "res://.godot/imported/doktor_doktor_yuz.png-6b19b3b3a51a0dc2d6caac5857f283df.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

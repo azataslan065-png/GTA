@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dtcnwg26coi0m"
-path="res://.godot/imported/bufe_bufe_parca_renk.jpg-a787a093864ff896eb012b47630a3497.ctex"
+path.s3tc="res://.godot/imported/bufe_bufe_parca_renk.jpg-a787a093864ff896eb012b47630a3497.s3tc.ctex"
+path.etc2="res://.godot/imported/bufe_bufe_parca_renk.jpg-a787a093864ff896eb012b47630a3497.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3bc1ccda1f4b8fb4f27bdfad434d4840"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/esyalar/bufe_bufe_parca_renk.jpg"
-dest_files=["res://.godot/imported/bufe_bufe_parca_renk.jpg-a787a093864ff896eb012b47630a3497.ctex"]
+dest_files=["res://.godot/imported/bufe_bufe_parca_renk.jpg-a787a093864ff896eb012b47630a3497.s3tc.ctex", "res://.godot/imported/bufe_bufe_parca_renk.jpg-a787a093864ff896eb012b47630a3497.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

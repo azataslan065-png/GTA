@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cr5mrqrg71nu6"
-path="res://.godot/imported/jetski_jetski_govde_renk.jpg-fd53ec22652ec09ab2f9206fe1a19953.ctex"
+path.s3tc="res://.godot/imported/jetski_jetski_govde_renk.jpg-fd53ec22652ec09ab2f9206fe1a19953.s3tc.ctex"
+path.etc2="res://.godot/imported/jetski_jetski_govde_renk.jpg-fd53ec22652ec09ab2f9206fe1a19953.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "aa6228ec0bc63c9f754e8e1a74cc3b43"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/tekneler/jetski_jetski_govde_renk.jpg"
-dest_files=["res://.godot/imported/jetski_jetski_govde_renk.jpg-fd53ec22652ec09ab2f9206fe1a19953.ctex"]
+dest_files=["res://.godot/imported/jetski_jetski_govde_renk.jpg-fd53ec22652ec09ab2f9206fe1a19953.s3tc.ctex", "res://.godot/imported/jetski_jetski_govde_renk.jpg-fd53ec22652ec09ab2f9206fe1a19953.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

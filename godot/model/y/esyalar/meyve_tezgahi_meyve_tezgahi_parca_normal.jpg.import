@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://nwk6e05qr8sx"
-path="res://.godot/imported/meyve_tezgahi_meyve_tezgahi_parca_normal.jpg-110c69f0114f4705f2db9ee88ae635d1.ctex"
+path.s3tc="res://.godot/imported/meyve_tezgahi_meyve_tezgahi_parca_normal.jpg-110c69f0114f4705f2db9ee88ae635d1.s3tc.ctex"
+path.etc2="res://.godot/imported/meyve_tezgahi_meyve_tezgahi_parca_normal.jpg-110c69f0114f4705f2db9ee88ae635d1.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "792a840e4d5d0472b6e4d85963e09d88"
@@ -14,18 +16,18 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/esyalar/meyve_tezgahi_meyve_tezgahi_parca_normal.jpg"
-dest_files=["res://.godot/imported/meyve_tezgahi_meyve_tezgahi_parca_normal.jpg-110c69f0114f4705f2db9ee88ae635d1.ctex"]
+dest_files=["res://.godot/imported/meyve_tezgahi_meyve_tezgahi_parca_normal.jpg-110c69f0114f4705f2db9ee88ae635d1.s3tc.ctex", "res://.godot/imported/meyve_tezgahi_meyve_tezgahi_parca_normal.jpg-110c69f0114f4705f2db9ee88ae635d1.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

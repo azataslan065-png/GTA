@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bm0vp202w5i45"
-path="res://.godot/imported/cop_kamyonu_cop_kamyonu_teker_renk.jpg-15557a363c3ac9b3ae14c02c819a7500.ctex"
+path.s3tc="res://.godot/imported/cop_kamyonu_cop_kamyonu_teker_renk.jpg-15557a363c3ac9b3ae14c02c819a7500.s3tc.ctex"
+path.etc2="res://.godot/imported/cop_kamyonu_cop_kamyonu_teker_renk.jpg-15557a363c3ac9b3ae14c02c819a7500.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "61f350b9247f5ea23b23598f3e87bd94"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/araclar/cop_kamyonu_cop_kamyonu_teker_renk.jpg"
-dest_files=["res://.godot/imported/cop_kamyonu_cop_kamyonu_teker_renk.jpg-15557a363c3ac9b3ae14c02c819a7500.ctex"]
+dest_files=["res://.godot/imported/cop_kamyonu_cop_kamyonu_teker_renk.jpg-15557a363c3ac9b3ae14c02c819a7500.s3tc.ctex", "res://.godot/imported/cop_kamyonu_cop_kamyonu_teker_renk.jpg-15557a363c3ac9b3ae14c02c819a7500.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

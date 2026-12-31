@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bs08h1fb6b4wb"
-path="res://.godot/imported/marti_marti_govde_orm.jpg-7c99b438db3b9cd16b5a27e919eae0e0.ctex"
+path.s3tc="res://.godot/imported/marti_marti_govde_orm.jpg-7c99b438db3b9cd16b5a27e919eae0e0.s3tc.ctex"
+path.etc2="res://.godot/imported/marti_marti_govde_orm.jpg-7c99b438db3b9cd16b5a27e919eae0e0.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d56936775ab8b54d94cb3a4206c70f63"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/hayvanlar/marti_marti_govde_orm.jpg"
-dest_files=["res://.godot/imported/marti_marti_govde_orm.jpg-7c99b438db3b9cd16b5a27e919eae0e0.ctex"]
+dest_files=["res://.godot/imported/marti_marti_govde_orm.jpg-7c99b438db3b9cd16b5a27e919eae0e0.s3tc.ctex", "res://.godot/imported/marti_marti_govde_orm.jpg-7c99b438db3b9cd16b5a27e919eae0e0.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

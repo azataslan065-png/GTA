@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cghuxwbq85mi3"
-path="res://.godot/imported/tir_tir_d_teker_renk.jpg-3e7bc3f2780b97023fcdf29afce51ef6.ctex"
+path.s3tc="res://.godot/imported/tir_tir_d_teker_renk.jpg-3e7bc3f2780b97023fcdf29afce51ef6.s3tc.ctex"
+path.etc2="res://.godot/imported/tir_tir_d_teker_renk.jpg-3e7bc3f2780b97023fcdf29afce51ef6.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "21636cc542209d22a86f55f44ef36414"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/araclar/tir_tir_d_teker_renk.jpg"
-dest_files=["res://.godot/imported/tir_tir_d_teker_renk.jpg-3e7bc3f2780b97023fcdf29afce51ef6.ctex"]
+dest_files=["res://.godot/imported/tir_tir_d_teker_renk.jpg-3e7bc3f2780b97023fcdf29afce51ef6.s3tc.ctex", "res://.godot/imported/tir_tir_d_teker_renk.jpg-3e7bc3f2780b97023fcdf29afce51ef6.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

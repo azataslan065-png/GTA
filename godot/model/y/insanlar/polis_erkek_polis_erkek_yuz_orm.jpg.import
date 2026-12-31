@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b8fep8ta4p2bt"
-path="res://.godot/imported/polis_erkek_polis_erkek_yuz_orm.jpg-7dab6d7612da0185f06d9e5da14e55f8.ctex"
+path.s3tc="res://.godot/imported/polis_erkek_polis_erkek_yuz_orm.jpg-7dab6d7612da0185f06d9e5da14e55f8.s3tc.ctex"
+path.etc2="res://.godot/imported/polis_erkek_polis_erkek_yuz_orm.jpg-7dab6d7612da0185f06d9e5da14e55f8.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "2dc7f8bf6a4007b174511c18576fb706"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/insanlar/polis_erkek_polis_erkek_yuz_orm.jpg"
-dest_files=["res://.godot/imported/polis_erkek_polis_erkek_yuz_orm.jpg-7dab6d7612da0185f06d9e5da14e55f8.ctex"]
+dest_files=["res://.godot/imported/polis_erkek_polis_erkek_yuz_orm.jpg-7dab6d7612da0185f06d9e5da14e55f8.s3tc.ctex", "res://.godot/imported/polis_erkek_polis_erkek_yuz_orm.jpg-7dab6d7612da0185f06d9e5da14e55f8.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

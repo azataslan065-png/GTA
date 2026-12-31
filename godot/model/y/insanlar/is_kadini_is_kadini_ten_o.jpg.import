@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dtnlsxnkxjc50"
-path="res://.godot/imported/is_kadini_is_kadini_ten_o.jpg-85e2edf534f9a3696894e8a53a374ef8.ctex"
+path.s3tc="res://.godot/imported/is_kadini_is_kadini_ten_o.jpg-85e2edf534f9a3696894e8a53a374ef8.s3tc.ctex"
+path.etc2="res://.godot/imported/is_kadini_is_kadini_ten_o.jpg-85e2edf534f9a3696894e8a53a374ef8.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "c2c2103749bc0bcfb18b9dfd333caf59"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/insanlar/is_kadini_is_kadini_ten_o.jpg"
-dest_files=["res://.godot/imported/is_kadini_is_kadini_ten_o.jpg-85e2edf534f9a3696894e8a53a374ef8.ctex"]
+dest_files=["res://.godot/imported/is_kadini_is_kadini_ten_o.jpg-85e2edf534f9a3696894e8a53a374ef8.s3tc.ctex", "res://.godot/imported/is_kadini_is_kadini_ten_o.jpg-85e2edf534f9a3696894e8a53a374ef8.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

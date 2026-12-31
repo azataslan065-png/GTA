@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bk764kcdmewys"
-path="res://.godot/imported/tamirhane_karo_sivai_b.jpg-4b4034f82dbfcb710034c3997ea5b92b.ctex"
+path.s3tc="res://.godot/imported/tamirhane_karo_sivai_b.jpg-4b4034f82dbfcb710034c3997ea5b92b.s3tc.ctex"
+path.etc2="res://.godot/imported/tamirhane_karo_sivai_b.jpg-4b4034f82dbfcb710034c3997ea5b92b.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d5c86c9a4a5aceae8eb0890541e5934c"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/binalar/tamirhane_karo_sivai_b.jpg"
-dest_files=["res://.godot/imported/tamirhane_karo_sivai_b.jpg-4b4034f82dbfcb710034c3997ea5b92b.ctex"]
+dest_files=["res://.godot/imported/tamirhane_karo_sivai_b.jpg-4b4034f82dbfcb710034c3997ea5b92b.s3tc.ctex", "res://.godot/imported/tamirhane_karo_sivai_b.jpg-4b4034f82dbfcb710034c3997ea5b92b.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

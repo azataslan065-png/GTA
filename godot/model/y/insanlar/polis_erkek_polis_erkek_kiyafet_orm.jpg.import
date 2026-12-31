@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://crhfhkydb11e0"
-path="res://.godot/imported/polis_erkek_polis_erkek_kiyafet_orm.jpg-e34ae9339e828835dc58687c0a4aae8c.ctex"
+path.s3tc="res://.godot/imported/polis_erkek_polis_erkek_kiyafet_orm.jpg-e34ae9339e828835dc58687c0a4aae8c.s3tc.ctex"
+path.etc2="res://.godot/imported/polis_erkek_polis_erkek_kiyafet_orm.jpg-e34ae9339e828835dc58687c0a4aae8c.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "aae5dba94de1c2c3b78113e707058c34"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/insanlar/polis_erkek_polis_erkek_kiyafet_orm.jpg"
-dest_files=["res://.godot/imported/polis_erkek_polis_erkek_kiyafet_orm.jpg-e34ae9339e828835dc58687c0a4aae8c.ctex"]
+dest_files=["res://.godot/imported/polis_erkek_polis_erkek_kiyafet_orm.jpg-e34ae9339e828835dc58687c0a4aae8c.s3tc.ctex", "res://.godot/imported/polis_erkek_polis_erkek_kiyafet_orm.jpg-e34ae9339e828835dc58687c0a4aae8c.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

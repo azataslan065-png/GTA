@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d1iyedo147lbc"
-path="res://.godot/imported/esnaf_esnaf_kiyafet_orm.jpg-e8f662519f08c02641054f0b9d0774fd.ctex"
+path.s3tc="res://.godot/imported/esnaf_esnaf_kiyafet_orm.jpg-e8f662519f08c02641054f0b9d0774fd.s3tc.ctex"
+path.etc2="res://.godot/imported/esnaf_esnaf_kiyafet_orm.jpg-e8f662519f08c02641054f0b9d0774fd.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6ff845eb66f4d3c99b09c7acd892a64d"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/insanlar/esnaf_esnaf_kiyafet_orm.jpg"
-dest_files=["res://.godot/imported/esnaf_esnaf_kiyafet_orm.jpg-e8f662519f08c02641054f0b9d0774fd.ctex"]
+dest_files=["res://.godot/imported/esnaf_esnaf_kiyafet_orm.jpg-e8f662519f08c02641054f0b9d0774fd.s3tc.ctex", "res://.godot/imported/esnaf_esnaf_kiyafet_orm.jpg-e8f662519f08c02641054f0b9d0774fd.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

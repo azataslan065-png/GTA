@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cvu6auyxaeku6"
-path="res://.godot/imported/market_dolabi_market_dolabi_parca_isik.jpg-470249d5a4fcbf08f93d85f352b275cb.ctex"
+path.s3tc="res://.godot/imported/market_dolabi_market_dolabi_parca_isik.jpg-470249d5a4fcbf08f93d85f352b275cb.s3tc.ctex"
+path.etc2="res://.godot/imported/market_dolabi_market_dolabi_parca_isik.jpg-470249d5a4fcbf08f93d85f352b275cb.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7ee0545203e2de41a3dfa3c580d0add0"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/esyalar/market_dolabi_market_dolabi_parca_isik.jpg"
-dest_files=["res://.godot/imported/market_dolabi_market_dolabi_parca_isik.jpg-470249d5a4fcbf08f93d85f352b275cb.ctex"]
+dest_files=["res://.godot/imported/market_dolabi_market_dolabi_parca_isik.jpg-470249d5a4fcbf08f93d85f352b275cb.s3tc.ctex", "res://.godot/imported/market_dolabi_market_dolabi_parca_isik.jpg-470249d5a4fcbf08f93d85f352b275cb.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

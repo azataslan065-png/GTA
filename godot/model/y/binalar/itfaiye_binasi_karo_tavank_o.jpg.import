@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bmtbdku2hg751"
-path="res://.godot/imported/itfaiye_binasi_karo_tavank_o.jpg-c4ab7cc583963abe97315a4ebe51ea2c.ctex"
+path.s3tc="res://.godot/imported/itfaiye_binasi_karo_tavank_o.jpg-c4ab7cc583963abe97315a4ebe51ea2c.s3tc.ctex"
+path.etc2="res://.godot/imported/itfaiye_binasi_karo_tavank_o.jpg-c4ab7cc583963abe97315a4ebe51ea2c.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "0863d36653cef72f82be965ab87347b5"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/binalar/itfaiye_binasi_karo_tavank_o.jpg"
-dest_files=["res://.godot/imported/itfaiye_binasi_karo_tavank_o.jpg-c4ab7cc583963abe97315a4ebe51ea2c.ctex"]
+dest_files=["res://.godot/imported/itfaiye_binasi_karo_tavank_o.jpg-c4ab7cc583963abe97315a4ebe51ea2c.s3tc.ctex", "res://.godot/imported/itfaiye_binasi_karo_tavank_o.jpg-c4ab7cc583963abe97315a4ebe51ea2c.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

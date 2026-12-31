@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bbvyef547dbtw"
-path="res://.godot/imported/yat_yat_parca2_renk.jpg-98d9d51c0790f6cd5f814051be45669a.ctex"
+path.s3tc="res://.godot/imported/yat_yat_parca2_renk.jpg-98d9d51c0790f6cd5f814051be45669a.s3tc.ctex"
+path.etc2="res://.godot/imported/yat_yat_parca2_renk.jpg-98d9d51c0790f6cd5f814051be45669a.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e1b5c655d30b86416051cee2e57dbb14"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/tekneler/yat_yat_parca2_renk.jpg"
-dest_files=["res://.godot/imported/yat_yat_parca2_renk.jpg-98d9d51c0790f6cd5f814051be45669a.ctex"]
+dest_files=["res://.godot/imported/yat_yat_parca2_renk.jpg-98d9d51c0790f6cd5f814051be45669a.s3tc.ctex", "res://.godot/imported/yat_yat_parca2_renk.jpg-98d9d51c0790f6cd5f814051be45669a.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dkw7k57rf87tj"
-path="res://.godot/imported/cay_masasi_cay_masasi_parca_renk.jpg-f6d7e38d0f9514290f32cf633a5754e6.ctex"
+path.s3tc="res://.godot/imported/cay_masasi_cay_masasi_parca_renk.jpg-f6d7e38d0f9514290f32cf633a5754e6.s3tc.ctex"
+path.etc2="res://.godot/imported/cay_masasi_cay_masasi_parca_renk.jpg-f6d7e38d0f9514290f32cf633a5754e6.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "2e795da8e409b683940e08ef512cf8a7"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/esyalar/cay_masasi_cay_masasi_parca_renk.jpg"
-dest_files=["res://.godot/imported/cay_masasi_cay_masasi_parca_renk.jpg-f6d7e38d0f9514290f32cf633a5754e6.ctex"]
+dest_files=["res://.godot/imported/cay_masasi_cay_masasi_parca_renk.jpg-f6d7e38d0f9514290f32cf633a5754e6.s3tc.ctex", "res://.godot/imported/cay_masasi_cay_masasi_parca_renk.jpg-f6d7e38d0f9514290f32cf633a5754e6.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

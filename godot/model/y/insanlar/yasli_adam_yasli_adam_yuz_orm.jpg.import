@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://brypqf5y1lo3k"
-path="res://.godot/imported/yasli_adam_yasli_adam_yuz_orm.jpg-f455e1467089f7849217c1e7255b0b2c.ctex"
+path.s3tc="res://.godot/imported/yasli_adam_yasli_adam_yuz_orm.jpg-f455e1467089f7849217c1e7255b0b2c.s3tc.ctex"
+path.etc2="res://.godot/imported/yasli_adam_yasli_adam_yuz_orm.jpg-f455e1467089f7849217c1e7255b0b2c.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "88914b22394e2fb918a8cd916acd091f"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/insanlar/yasli_adam_yasli_adam_yuz_orm.jpg"
-dest_files=["res://.godot/imported/yasli_adam_yasli_adam_yuz_orm.jpg-f455e1467089f7849217c1e7255b0b2c.ctex"]
+dest_files=["res://.godot/imported/yasli_adam_yasli_adam_yuz_orm.jpg-f455e1467089f7849217c1e7255b0b2c.s3tc.ctex", "res://.godot/imported/yasli_adam_yasli_adam_yuz_orm.jpg-f455e1467089f7849217c1e7255b0b2c.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

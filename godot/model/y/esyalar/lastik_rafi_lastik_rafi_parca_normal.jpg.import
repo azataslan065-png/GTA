@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://5mdue7vqt5vh"
-path="res://.godot/imported/lastik_rafi_lastik_rafi_parca_normal.jpg-be29b4955fdcd95eb79b1fbb1dd0a972.ctex"
+path.s3tc="res://.godot/imported/lastik_rafi_lastik_rafi_parca_normal.jpg-be29b4955fdcd95eb79b1fbb1dd0a972.s3tc.ctex"
+path.etc2="res://.godot/imported/lastik_rafi_lastik_rafi_parca_normal.jpg-be29b4955fdcd95eb79b1fbb1dd0a972.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "88db2e4d715d4487bd6e922475710d72"
@@ -14,18 +16,18 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/esyalar/lastik_rafi_lastik_rafi_parca_normal.jpg"
-dest_files=["res://.godot/imported/lastik_rafi_lastik_rafi_parca_normal.jpg-be29b4955fdcd95eb79b1fbb1dd0a972.ctex"]
+dest_files=["res://.godot/imported/lastik_rafi_lastik_rafi_parca_normal.jpg-be29b4955fdcd95eb79b1fbb1dd0a972.s3tc.ctex", "res://.godot/imported/lastik_rafi_lastik_rafi_parca_normal.jpg-be29b4955fdcd95eb79b1fbb1dd0a972.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bfrpn863kra5q"
-path="res://.godot/imported/dolmus_dolmus_govde_orm.jpg-f05ea8e731686cc676b2b0bc4edbe6b5.ctex"
+path.s3tc="res://.godot/imported/dolmus_dolmus_govde_orm.jpg-f05ea8e731686cc676b2b0bc4edbe6b5.s3tc.ctex"
+path.etc2="res://.godot/imported/dolmus_dolmus_govde_orm.jpg-f05ea8e731686cc676b2b0bc4edbe6b5.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5b5964e8597eda268232844c0caa4ff0"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/araclar/dolmus_dolmus_govde_orm.jpg"
-dest_files=["res://.godot/imported/dolmus_dolmus_govde_orm.jpg-f05ea8e731686cc676b2b0bc4edbe6b5.ctex"]
+dest_files=["res://.godot/imported/dolmus_dolmus_govde_orm.jpg-f05ea8e731686cc676b2b0bc4edbe6b5.s3tc.ctex", "res://.godot/imported/dolmus_dolmus_govde_orm.jpg-f05ea8e731686cc676b2b0bc4edbe6b5.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

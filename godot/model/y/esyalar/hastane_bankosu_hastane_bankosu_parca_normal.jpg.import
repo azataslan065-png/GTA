@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bkxtdw385815i"
-path="res://.godot/imported/hastane_bankosu_hastane_bankosu_parca_normal.jpg-66b89be179332f6524f7546d0ce38e11.ctex"
+path.s3tc="res://.godot/imported/hastane_bankosu_hastane_bankosu_parca_normal.jpg-66b89be179332f6524f7546d0ce38e11.s3tc.ctex"
+path.etc2="res://.godot/imported/hastane_bankosu_hastane_bankosu_parca_normal.jpg-66b89be179332f6524f7546d0ce38e11.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "1d11dba245f20d1fba0fe9a5d897003f"
@@ -14,18 +16,18 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/esyalar/hastane_bankosu_hastane_bankosu_parca_normal.jpg"
-dest_files=["res://.godot/imported/hastane_bankosu_hastane_bankosu_parca_normal.jpg-66b89be179332f6524f7546d0ce38e11.ctex"]
+dest_files=["res://.godot/imported/hastane_bankosu_hastane_bankosu_parca_normal.jpg-66b89be179332f6524f7546d0ce38e11.s3tc.ctex", "res://.godot/imported/hastane_bankosu_hastane_bankosu_parca_normal.jpg-66b89be179332f6524f7546d0ce38e11.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

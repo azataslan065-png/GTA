@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://damw6cs37obqe"
-path="res://.godot/imported/modern_ambulans_modern_ambulans_teker_orm.jpg-c08939b8c83595bc3b55f1a11dc2c734.ctex"
+path.s3tc="res://.godot/imported/modern_ambulans_modern_ambulans_teker_orm.jpg-c08939b8c83595bc3b55f1a11dc2c734.s3tc.ctex"
+path.etc2="res://.godot/imported/modern_ambulans_modern_ambulans_teker_orm.jpg-c08939b8c83595bc3b55f1a11dc2c734.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "c992a412957a8427bec86c18028080b3"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/araclar/modern_ambulans_modern_ambulans_teker_orm.jpg"
-dest_files=["res://.godot/imported/modern_ambulans_modern_ambulans_teker_orm.jpg-c08939b8c83595bc3b55f1a11dc2c734.ctex"]
+dest_files=["res://.godot/imported/modern_ambulans_modern_ambulans_teker_orm.jpg-c08939b8c83595bc3b55f1a11dc2c734.s3tc.ctex", "res://.godot/imported/modern_ambulans_modern_ambulans_teker_orm.jpg-c08939b8c83595bc3b55f1a11dc2c734.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

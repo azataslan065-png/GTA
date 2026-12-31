@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cnv3x27l3tssd"
-path="res://.godot/imported/havaalani_terminali_karo_cati_o.jpg-bb6b5363bde25bdb938a078e48baec10.ctex"
+path.s3tc="res://.godot/imported/havaalani_terminali_karo_cati_o.jpg-bb6b5363bde25bdb938a078e48baec10.s3tc.ctex"
+path.etc2="res://.godot/imported/havaalani_terminali_karo_cati_o.jpg-bb6b5363bde25bdb938a078e48baec10.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "80410f43de323544ebecc91c1ce0b117"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/binalar/havaalani_terminali_karo_cati_o.jpg"
-dest_files=["res://.godot/imported/havaalani_terminali_karo_cati_o.jpg-bb6b5363bde25bdb938a078e48baec10.ctex"]
+dest_files=["res://.godot/imported/havaalani_terminali_karo_cati_o.jpg-bb6b5363bde25bdb938a078e48baec10.s3tc.ctex", "res://.godot/imported/havaalani_terminali_karo_cati_o.jpg-bb6b5363bde25bdb938a078e48baec10.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c6utcyqyf6byk"
-path="res://.godot/imported/surat_teknesi_surat_teknesi_pervane_orm.jpg-c6932fb5bc1197c863ad34cc75c17ad6.ctex"
+path.s3tc="res://.godot/imported/surat_teknesi_surat_teknesi_pervane_orm.jpg-c6932fb5bc1197c863ad34cc75c17ad6.s3tc.ctex"
+path.etc2="res://.godot/imported/surat_teknesi_surat_teknesi_pervane_orm.jpg-c6932fb5bc1197c863ad34cc75c17ad6.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "8dd3ec0dd9fb0ca5e189567064520251"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/tekneler/surat_teknesi_surat_teknesi_pervane_orm.jpg"
-dest_files=["res://.godot/imported/surat_teknesi_surat_teknesi_pervane_orm.jpg-c6932fb5bc1197c863ad34cc75c17ad6.ctex"]
+dest_files=["res://.godot/imported/surat_teknesi_surat_teknesi_pervane_orm.jpg-c6932fb5bc1197c863ad34cc75c17ad6.s3tc.ctex", "res://.godot/imported/surat_teknesi_surat_teknesi_pervane_orm.jpg-c6932fb5bc1197c863ad34cc75c17ad6.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

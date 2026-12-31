@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b8612l0nijohp"
-path="res://.godot/imported/ilk_yardim_ilk_yardim_parca_renk.jpg-9100ba61e2afcb7bb76cd9f8911a66ba.ctex"
+path.s3tc="res://.godot/imported/ilk_yardim_ilk_yardim_parca_renk.jpg-9100ba61e2afcb7bb76cd9f8911a66ba.s3tc.ctex"
+path.etc2="res://.godot/imported/ilk_yardim_ilk_yardim_parca_renk.jpg-9100ba61e2afcb7bb76cd9f8911a66ba.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f2ee39dea2e108197a938cec6d62f127"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/esyalar/ilk_yardim_ilk_yardim_parca_renk.jpg"
-dest_files=["res://.godot/imported/ilk_yardim_ilk_yardim_parca_renk.jpg-9100ba61e2afcb7bb76cd9f8911a66ba.ctex"]
+dest_files=["res://.godot/imported/ilk_yardim_ilk_yardim_parca_renk.jpg-9100ba61e2afcb7bb76cd9f8911a66ba.s3tc.ctex", "res://.godot/imported/ilk_yardim_ilk_yardim_parca_renk.jpg-9100ba61e2afcb7bb76cd9f8911a66ba.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

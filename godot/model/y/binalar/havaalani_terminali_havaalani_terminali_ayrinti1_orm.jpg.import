@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cio0ljefcidwv"
-path="res://.godot/imported/havaalani_terminali_havaalani_terminali_ayrinti1_orm.jpg-e44c6d053594ae96ff14eac31da75654.ctex"
+path.s3tc="res://.godot/imported/havaalani_terminali_havaalani_terminali_ayrinti1_orm.jpg-e44c6d053594ae96ff14eac31da75654.s3tc.ctex"
+path.etc2="res://.godot/imported/havaalani_terminali_havaalani_terminali_ayrinti1_orm.jpg-e44c6d053594ae96ff14eac31da75654.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6ee091b16ccf106e928310b190b664a5"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/binalar/havaalani_terminali_havaalani_terminali_ayrinti1_orm.jpg"
-dest_files=["res://.godot/imported/havaalani_terminali_havaalani_terminali_ayrinti1_orm.jpg-e44c6d053594ae96ff14eac31da75654.ctex"]
+dest_files=["res://.godot/imported/havaalani_terminali_havaalani_terminali_ayrinti1_orm.jpg-e44c6d053594ae96ff14eac31da75654.s3tc.ctex", "res://.godot/imported/havaalani_terminali_havaalani_terminali_ayrinti1_orm.jpg-e44c6d053594ae96ff14eac31da75654.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

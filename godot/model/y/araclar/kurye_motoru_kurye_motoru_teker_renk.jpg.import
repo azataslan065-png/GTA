@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bat2paadtb5iq"
-path="res://.godot/imported/kurye_motoru_kurye_motoru_teker_renk.jpg-611d177b6c6513bd3e76cc390a64d144.ctex"
+path.s3tc="res://.godot/imported/kurye_motoru_kurye_motoru_teker_renk.jpg-611d177b6c6513bd3e76cc390a64d144.s3tc.ctex"
+path.etc2="res://.godot/imported/kurye_motoru_kurye_motoru_teker_renk.jpg-611d177b6c6513bd3e76cc390a64d144.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3d957eb372c9959eef262aa5c412616f"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/araclar/kurye_motoru_kurye_motoru_teker_renk.jpg"
-dest_files=["res://.godot/imported/kurye_motoru_kurye_motoru_teker_renk.jpg-611d177b6c6513bd3e76cc390a64d144.ctex"]
+dest_files=["res://.godot/imported/kurye_motoru_kurye_motoru_teker_renk.jpg-611d177b6c6513bd3e76cc390a64d144.s3tc.ctex", "res://.godot/imported/kurye_motoru_kurye_motoru_teker_renk.jpg-611d177b6c6513bd3e76cc390a64d144.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

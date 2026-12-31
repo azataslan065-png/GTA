@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b8wpumfu7jd1u"
-path="res://.godot/imported/tamirhane_karo_zemin_o.jpg-7737fe33497f0ff47f1074c7106a52d4.ctex"
+path.s3tc="res://.godot/imported/tamirhane_karo_zemin_o.jpg-7737fe33497f0ff47f1074c7106a52d4.s3tc.ctex"
+path.etc2="res://.godot/imported/tamirhane_karo_zemin_o.jpg-7737fe33497f0ff47f1074c7106a52d4.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e522828e527da2587e01cc17da1f9dcf"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/binalar/tamirhane_karo_zemin_o.jpg"
-dest_files=["res://.godot/imported/tamirhane_karo_zemin_o.jpg-7737fe33497f0ff47f1074c7106a52d4.ctex"]
+dest_files=["res://.godot/imported/tamirhane_karo_zemin_o.jpg-7737fe33497f0ff47f1074c7106a52d4.s3tc.ctex", "res://.godot/imported/tamirhane_karo_zemin_o.jpg-7737fe33497f0ff47f1074c7106a52d4.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

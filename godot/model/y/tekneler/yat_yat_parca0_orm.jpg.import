@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c3rm3r4yhsvhc"
-path="res://.godot/imported/yat_yat_parca0_orm.jpg-0d52b74e8e88496cafa044640fa00189.ctex"
+path.s3tc="res://.godot/imported/yat_yat_parca0_orm.jpg-0d52b74e8e88496cafa044640fa00189.s3tc.ctex"
+path.etc2="res://.godot/imported/yat_yat_parca0_orm.jpg-0d52b74e8e88496cafa044640fa00189.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "4662b24db425bca4ab1dd6e5d4a0aec7"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/tekneler/yat_yat_parca0_orm.jpg"
-dest_files=["res://.godot/imported/yat_yat_parca0_orm.jpg-0d52b74e8e88496cafa044640fa00189.ctex"]
+dest_files=["res://.godot/imported/yat_yat_parca0_orm.jpg-0d52b74e8e88496cafa044640fa00189.s3tc.ctex", "res://.godot/imported/yat_yat_parca0_orm.jpg-0d52b74e8e88496cafa044640fa00189.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

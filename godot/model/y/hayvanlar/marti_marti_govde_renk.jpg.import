@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://f7eboiccgrdm"
-path="res://.godot/imported/marti_marti_govde_renk.jpg-c47d7f2681d4ac75f215da226288627e.ctex"
+path.s3tc="res://.godot/imported/marti_marti_govde_renk.jpg-c47d7f2681d4ac75f215da226288627e.s3tc.ctex"
+path.etc2="res://.godot/imported/marti_marti_govde_renk.jpg-c47d7f2681d4ac75f215da226288627e.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "086cbc7167c40456dd15c7a589345b7e"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/hayvanlar/marti_marti_govde_renk.jpg"
-dest_files=["res://.godot/imported/marti_marti_govde_renk.jpg-c47d7f2681d4ac75f215da226288627e.ctex"]
+dest_files=["res://.godot/imported/marti_marti_govde_renk.jpg-c47d7f2681d4ac75f215da226288627e.s3tc.ctex", "res://.godot/imported/marti_marti_govde_renk.jpg-c47d7f2681d4ac75f215da226288627e.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dg6wx0bns11fg"
-path="res://.godot/imported/tir_tir_dorse_renk.jpg-0a6dbfa0541a9750b00d39ce650e913d.ctex"
+path.s3tc="res://.godot/imported/tir_tir_dorse_renk.jpg-0a6dbfa0541a9750b00d39ce650e913d.s3tc.ctex"
+path.etc2="res://.godot/imported/tir_tir_dorse_renk.jpg-0a6dbfa0541a9750b00d39ce650e913d.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "96607f57cb98c1db0db8edbd5396dca2"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/araclar/tir_tir_dorse_renk.jpg"
-dest_files=["res://.godot/imported/tir_tir_dorse_renk.jpg-0a6dbfa0541a9750b00d39ce650e913d.ctex"]
+dest_files=["res://.godot/imported/tir_tir_dorse_renk.jpg-0a6dbfa0541a9750b00d39ce650e913d.s3tc.ctex", "res://.godot/imported/tir_tir_dorse_renk.jpg-0a6dbfa0541a9750b00d39ce650e913d.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

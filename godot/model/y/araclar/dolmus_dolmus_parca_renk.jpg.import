@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2fr087ggv4ew"
-path="res://.godot/imported/dolmus_dolmus_parca_renk.jpg-dc326e2c965725461a7642c79a10f21c.ctex"
+path.s3tc="res://.godot/imported/dolmus_dolmus_parca_renk.jpg-dc326e2c965725461a7642c79a10f21c.s3tc.ctex"
+path.etc2="res://.godot/imported/dolmus_dolmus_parca_renk.jpg-dc326e2c965725461a7642c79a10f21c.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "99123f6a8b8f085c94fb1a6d11a38a3f"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/araclar/dolmus_dolmus_parca_renk.jpg"
-dest_files=["res://.godot/imported/dolmus_dolmus_parca_renk.jpg-dc326e2c965725461a7642c79a10f21c.ctex"]
+dest_files=["res://.godot/imported/dolmus_dolmus_parca_renk.jpg-dc326e2c965725461a7642c79a10f21c.s3tc.ctex", "res://.godot/imported/dolmus_dolmus_parca_renk.jpg-dc326e2c965725461a7642c79a10f21c.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

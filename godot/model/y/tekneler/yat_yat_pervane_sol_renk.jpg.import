@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cpoh2ssndyvp5"
-path="res://.godot/imported/yat_yat_pervane_sol_renk.jpg-29a6770464b8a9369f9d82c8e59eeb31.ctex"
+path.s3tc="res://.godot/imported/yat_yat_pervane_sol_renk.jpg-29a6770464b8a9369f9d82c8e59eeb31.s3tc.ctex"
+path.etc2="res://.godot/imported/yat_yat_pervane_sol_renk.jpg-29a6770464b8a9369f9d82c8e59eeb31.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "80930ea437578f1dc4660cc679044836"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/tekneler/yat_yat_pervane_sol_renk.jpg"
-dest_files=["res://.godot/imported/yat_yat_pervane_sol_renk.jpg-29a6770464b8a9369f9d82c8e59eeb31.ctex"]
+dest_files=["res://.godot/imported/yat_yat_pervane_sol_renk.jpg-29a6770464b8a9369f9d82c8e59eeb31.s3tc.ctex", "res://.godot/imported/yat_yat_pervane_sol_renk.jpg-29a6770464b8a9369f9d82c8e59eeb31.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

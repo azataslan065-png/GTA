@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c0rsu5p2ipouj"
-path="res://.godot/imported/itfaiye_itfaiye_parca_orm.jpg-c903cdc414a364455de3f44fe17af262.ctex"
+path.s3tc="res://.godot/imported/itfaiye_itfaiye_parca_orm.jpg-c903cdc414a364455de3f44fe17af262.s3tc.ctex"
+path.etc2="res://.godot/imported/itfaiye_itfaiye_parca_orm.jpg-c903cdc414a364455de3f44fe17af262.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5c7051e55678fb948a5cb56bbcaa9af7"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/araclar/itfaiye_itfaiye_parca_orm.jpg"
-dest_files=["res://.godot/imported/itfaiye_itfaiye_parca_orm.jpg-c903cdc414a364455de3f44fe17af262.ctex"]
+dest_files=["res://.godot/imported/itfaiye_itfaiye_parca_orm.jpg-c903cdc414a364455de3f44fe17af262.s3tc.ctex", "res://.godot/imported/itfaiye_itfaiye_parca_orm.jpg-c903cdc414a364455de3f44fe17af262.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

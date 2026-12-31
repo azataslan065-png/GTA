@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ddottuk5bfpd3"
-path="res://.godot/imported/cankurtaran_kulesi_karo_beyaz_o.jpg-449211d4410f06428890c98c58a8fced.ctex"
+path.s3tc="res://.godot/imported/cankurtaran_kulesi_karo_beyaz_o.jpg-449211d4410f06428890c98c58a8fced.s3tc.ctex"
+path.etc2="res://.godot/imported/cankurtaran_kulesi_karo_beyaz_o.jpg-449211d4410f06428890c98c58a8fced.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e656d5e15126d1a0efbddf1341a769d4"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/binalar/cankurtaran_kulesi_karo_beyaz_o.jpg"
-dest_files=["res://.godot/imported/cankurtaran_kulesi_karo_beyaz_o.jpg-449211d4410f06428890c98c58a8fced.ctex"]
+dest_files=["res://.godot/imported/cankurtaran_kulesi_karo_beyaz_o.jpg-449211d4410f06428890c98c58a8fced.s3tc.ctex", "res://.godot/imported/cankurtaran_kulesi_karo_beyaz_o.jpg-449211d4410f06428890c98c58a8fced.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cmw7aho3otlq3"
-path="res://.godot/imported/tamirhane_tamirhane_ayrinti0_normal.jpg-7f91e90c95c34831e1acf0cfb7d448f4.ctex"
+path.s3tc="res://.godot/imported/tamirhane_tamirhane_ayrinti0_normal.jpg-7f91e90c95c34831e1acf0cfb7d448f4.s3tc.ctex"
+path.etc2="res://.godot/imported/tamirhane_tamirhane_ayrinti0_normal.jpg-7f91e90c95c34831e1acf0cfb7d448f4.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3c259e28fde2b52254b3960ef08255f9"
@@ -14,18 +16,18 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/binalar/tamirhane_tamirhane_ayrinti0_normal.jpg"
-dest_files=["res://.godot/imported/tamirhane_tamirhane_ayrinti0_normal.jpg-7f91e90c95c34831e1acf0cfb7d448f4.ctex"]
+dest_files=["res://.godot/imported/tamirhane_tamirhane_ayrinti0_normal.jpg-7f91e90c95c34831e1acf0cfb7d448f4.s3tc.ctex", "res://.godot/imported/tamirhane_tamirhane_ayrinti0_normal.jpg-7f91e90c95c34831e1acf0cfb7d448f4.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cekjxsy645q6p"
-path="res://.godot/imported/turist_turist_kiyafet_renk.jpg-23bae633518251956427ae1db2591bab.ctex"
+path.s3tc="res://.godot/imported/turist_turist_kiyafet_renk.jpg-23bae633518251956427ae1db2591bab.s3tc.ctex"
+path.etc2="res://.godot/imported/turist_turist_kiyafet_renk.jpg-23bae633518251956427ae1db2591bab.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "4a5264867b1129a1f2c75a97ce1b0c85"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/insanlar/turist_turist_kiyafet_renk.jpg"
-dest_files=["res://.godot/imported/turist_turist_kiyafet_renk.jpg-23bae633518251956427ae1db2591bab.ctex"]
+dest_files=["res://.godot/imported/turist_turist_kiyafet_renk.jpg-23bae633518251956427ae1db2591bab.s3tc.ctex", "res://.godot/imported/turist_turist_kiyafet_renk.jpg-23bae633518251956427ae1db2591bab.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

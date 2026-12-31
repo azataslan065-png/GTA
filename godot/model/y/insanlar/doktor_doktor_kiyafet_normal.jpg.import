@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://j11pqy7p4447"
-path="res://.godot/imported/doktor_doktor_kiyafet_normal.jpg-86d9a04d872fbad2bb08b70020813d0f.ctex"
+path.s3tc="res://.godot/imported/doktor_doktor_kiyafet_normal.jpg-86d9a04d872fbad2bb08b70020813d0f.s3tc.ctex"
+path.etc2="res://.godot/imported/doktor_doktor_kiyafet_normal.jpg-86d9a04d872fbad2bb08b70020813d0f.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "90fa4adb2859710e1506bfae55d27bf1"
@@ -14,18 +16,18 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/insanlar/doktor_doktor_kiyafet_normal.jpg"
-dest_files=["res://.godot/imported/doktor_doktor_kiyafet_normal.jpg-86d9a04d872fbad2bb08b70020813d0f.ctex"]
+dest_files=["res://.godot/imported/doktor_doktor_kiyafet_normal.jpg-86d9a04d872fbad2bb08b70020813d0f.s3tc.ctex", "res://.godot/imported/doktor_doktor_kiyafet_normal.jpg-86d9a04d872fbad2bb08b70020813d0f.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

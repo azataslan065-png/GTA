@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bewupnmp4awc8"
-path="res://.godot/imported/deniz_feneri_karo_beyaz_b.jpg-927ac5d13ab6e2901cd57de18fed698c.ctex"
+path.s3tc="res://.godot/imported/deniz_feneri_karo_beyaz_b.jpg-927ac5d13ab6e2901cd57de18fed698c.s3tc.ctex"
+path.etc2="res://.godot/imported/deniz_feneri_karo_beyaz_b.jpg-927ac5d13ab6e2901cd57de18fed698c.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6701a0b2a18323b290a0e757f92fbc2b"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/binalar/deniz_feneri_karo_beyaz_b.jpg"
-dest_files=["res://.godot/imported/deniz_feneri_karo_beyaz_b.jpg-927ac5d13ab6e2901cd57de18fed698c.ctex"]
+dest_files=["res://.godot/imported/deniz_feneri_karo_beyaz_b.jpg-927ac5d13ab6e2901cd57de18fed698c.s3tc.ctex", "res://.godot/imported/deniz_feneri_karo_beyaz_b.jpg-927ac5d13ab6e2901cd57de18fed698c.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

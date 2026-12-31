@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://6mbv3m66j83e"
-path="res://.godot/imported/plaj_bari_plaj_bari_ayrinti0_renk.jpg-5c95a4dbbd3dc9d7e48f8f5b14dca348.ctex"
+path.s3tc="res://.godot/imported/plaj_bari_plaj_bari_ayrinti0_renk.jpg-5c95a4dbbd3dc9d7e48f8f5b14dca348.s3tc.ctex"
+path.etc2="res://.godot/imported/plaj_bari_plaj_bari_ayrinti0_renk.jpg-5c95a4dbbd3dc9d7e48f8f5b14dca348.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "2af0ad0faa6ab15c9eec8bc6163fab87"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/binalar/plaj_bari_plaj_bari_ayrinti0_renk.jpg"
-dest_files=["res://.godot/imported/plaj_bari_plaj_bari_ayrinti0_renk.jpg-5c95a4dbbd3dc9d7e48f8f5b14dca348.ctex"]
+dest_files=["res://.godot/imported/plaj_bari_plaj_bari_ayrinti0_renk.jpg-5c95a4dbbd3dc9d7e48f8f5b14dca348.s3tc.ctex", "res://.godot/imported/plaj_bari_plaj_bari_ayrinti0_renk.jpg-5c95a4dbbd3dc9d7e48f8f5b14dca348.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

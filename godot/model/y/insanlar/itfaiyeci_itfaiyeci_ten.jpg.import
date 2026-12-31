@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cb6a336am6re6"
-path="res://.godot/imported/itfaiyeci_itfaiyeci_ten.jpg-5f69576de4e1be5e1be32633b3e955de.ctex"
+path.s3tc="res://.godot/imported/itfaiyeci_itfaiyeci_ten.jpg-5f69576de4e1be5e1be32633b3e955de.s3tc.ctex"
+path.etc2="res://.godot/imported/itfaiyeci_itfaiyeci_ten.jpg-5f69576de4e1be5e1be32633b3e955de.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "93b3d09ccde4cbd079e2fc6e335de5f5"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/insanlar/itfaiyeci_itfaiyeci_ten.jpg"
-dest_files=["res://.godot/imported/itfaiyeci_itfaiyeci_ten.jpg-5f69576de4e1be5e1be32633b3e955de.ctex"]
+dest_files=["res://.godot/imported/itfaiyeci_itfaiyeci_ten.jpg-5f69576de4e1be5e1be32633b3e955de.s3tc.ctex", "res://.godot/imported/itfaiyeci_itfaiyeci_ten.jpg-5f69576de4e1be5e1be32633b3e955de.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

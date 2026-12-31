@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b50dgsbq4w21m"
-path="res://.godot/imported/is_adami_is_adami_ten_n.jpg-0a5ca19e9080975b5ab721c038f3c52d.ctex"
+path.s3tc="res://.godot/imported/is_adami_is_adami_ten_n.jpg-0a5ca19e9080975b5ab721c038f3c52d.s3tc.ctex"
+path.etc2="res://.godot/imported/is_adami_is_adami_ten_n.jpg-0a5ca19e9080975b5ab721c038f3c52d.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d8cc11c46d14c99f66e5f5a18a3261f6"
@@ -14,18 +16,18 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/insanlar/is_adami_is_adami_ten_n.jpg"
-dest_files=["res://.godot/imported/is_adami_is_adami_ten_n.jpg-0a5ca19e9080975b5ab721c038f3c52d.ctex"]
+dest_files=["res://.godot/imported/is_adami_is_adami_ten_n.jpg-0a5ca19e9080975b5ab721c038f3c52d.s3tc.ctex", "res://.godot/imported/is_adami_is_adami_ten_n.jpg-0a5ca19e9080975b5ab721c038f3c52d.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cc0l5pgt4uguy"
-path="res://.godot/imported/ustu_acik_ustu_acik_parca_orm.jpg-74a8814b82e9de1e11c5dd74a1f8122a.ctex"
+path.s3tc="res://.godot/imported/ustu_acik_ustu_acik_parca_orm.jpg-74a8814b82e9de1e11c5dd74a1f8122a.s3tc.ctex"
+path.etc2="res://.godot/imported/ustu_acik_ustu_acik_parca_orm.jpg-74a8814b82e9de1e11c5dd74a1f8122a.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3f9f957592f6343f575fcf9e64bcc6d3"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/araclar/ustu_acik_ustu_acik_parca_orm.jpg"
-dest_files=["res://.godot/imported/ustu_acik_ustu_acik_parca_orm.jpg-74a8814b82e9de1e11c5dd74a1f8122a.ctex"]
+dest_files=["res://.godot/imported/ustu_acik_ustu_acik_parca_orm.jpg-74a8814b82e9de1e11c5dd74a1f8122a.s3tc.ctex", "res://.godot/imported/ustu_acik_ustu_acik_parca_orm.jpg-74a8814b82e9de1e11c5dd74a1f8122a.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

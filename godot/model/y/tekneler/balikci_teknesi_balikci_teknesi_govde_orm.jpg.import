@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://775iqxra55l4"
-path="res://.godot/imported/balikci_teknesi_balikci_teknesi_govde_orm.jpg-60b0e99c7eb1286755a507d1eb2be321.ctex"
+path.s3tc="res://.godot/imported/balikci_teknesi_balikci_teknesi_govde_orm.jpg-60b0e99c7eb1286755a507d1eb2be321.s3tc.ctex"
+path.etc2="res://.godot/imported/balikci_teknesi_balikci_teknesi_govde_orm.jpg-60b0e99c7eb1286755a507d1eb2be321.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "ab09d34db506fa0c31be6ddea2a24cc6"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/tekneler/balikci_teknesi_balikci_teknesi_govde_orm.jpg"
-dest_files=["res://.godot/imported/balikci_teknesi_balikci_teknesi_govde_orm.jpg-60b0e99c7eb1286755a507d1eb2be321.ctex"]
+dest_files=["res://.godot/imported/balikci_teknesi_balikci_teknesi_govde_orm.jpg-60b0e99c7eb1286755a507d1eb2be321.s3tc.ctex", "res://.godot/imported/balikci_teknesi_balikci_teknesi_govde_orm.jpg-60b0e99c7eb1286755a507d1eb2be321.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

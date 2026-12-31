@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://qx6ihuk0rge3"
-path="res://.godot/imported/polis_kadin_polis_kadin_kiyafet_orm.jpg-25d8185d10be9705a474ad559746784d.ctex"
+path.s3tc="res://.godot/imported/polis_kadin_polis_kadin_kiyafet_orm.jpg-25d8185d10be9705a474ad559746784d.s3tc.ctex"
+path.etc2="res://.godot/imported/polis_kadin_polis_kadin_kiyafet_orm.jpg-25d8185d10be9705a474ad559746784d.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e74fbbf5d0d57910fc8fb7958dc3dadc"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/insanlar/polis_kadin_polis_kadin_kiyafet_orm.jpg"
-dest_files=["res://.godot/imported/polis_kadin_polis_kadin_kiyafet_orm.jpg-25d8185d10be9705a474ad559746784d.ctex"]
+dest_files=["res://.godot/imported/polis_kadin_polis_kadin_kiyafet_orm.jpg-25d8185d10be9705a474ad559746784d.s3tc.ctex", "res://.godot/imported/polis_kadin_polis_kadin_kiyafet_orm.jpg-25d8185d10be9705a474ad559746784d.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

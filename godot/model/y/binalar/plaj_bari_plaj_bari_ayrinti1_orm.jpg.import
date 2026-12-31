@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c6sw7namhwx3j"
-path="res://.godot/imported/plaj_bari_plaj_bari_ayrinti1_orm.jpg-9fba49aaab5ed0f4e98c37c52a9c8583.ctex"
+path.s3tc="res://.godot/imported/plaj_bari_plaj_bari_ayrinti1_orm.jpg-9fba49aaab5ed0f4e98c37c52a9c8583.s3tc.ctex"
+path.etc2="res://.godot/imported/plaj_bari_plaj_bari_ayrinti1_orm.jpg-9fba49aaab5ed0f4e98c37c52a9c8583.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "4b0f395499953b85a59047fa19719ab6"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/binalar/plaj_bari_plaj_bari_ayrinti1_orm.jpg"
-dest_files=["res://.godot/imported/plaj_bari_plaj_bari_ayrinti1_orm.jpg-9fba49aaab5ed0f4e98c37c52a9c8583.ctex"]
+dest_files=["res://.godot/imported/plaj_bari_plaj_bari_ayrinti1_orm.jpg-9fba49aaab5ed0f4e98c37c52a9c8583.s3tc.ctex", "res://.godot/imported/plaj_bari_plaj_bari_ayrinti1_orm.jpg-9fba49aaab5ed0f4e98c37c52a9c8583.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

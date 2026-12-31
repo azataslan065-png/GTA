@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dl24oxkf4qloe"
-path="res://.godot/imported/itfaiyeci_itfaiyeci_kiyafet_renk.jpg-b48c026e223e4a3d615bc23670b0c099.ctex"
+path.s3tc="res://.godot/imported/itfaiyeci_itfaiyeci_kiyafet_renk.jpg-b48c026e223e4a3d615bc23670b0c099.s3tc.ctex"
+path.etc2="res://.godot/imported/itfaiyeci_itfaiyeci_kiyafet_renk.jpg-b48c026e223e4a3d615bc23670b0c099.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "28504392787e02629b7958d6971ff155"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/insanlar/itfaiyeci_itfaiyeci_kiyafet_renk.jpg"
-dest_files=["res://.godot/imported/itfaiyeci_itfaiyeci_kiyafet_renk.jpg-b48c026e223e4a3d615bc23670b0c099.ctex"]
+dest_files=["res://.godot/imported/itfaiyeci_itfaiyeci_kiyafet_renk.jpg-b48c026e223e4a3d615bc23670b0c099.s3tc.ctex", "res://.godot/imported/itfaiyeci_itfaiyeci_kiyafet_renk.jpg-b48c026e223e4a3d615bc23670b0c099.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

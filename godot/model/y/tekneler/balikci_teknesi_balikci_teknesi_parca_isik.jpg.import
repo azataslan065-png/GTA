@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://2essnl4ma0a1"
-path="res://.godot/imported/balikci_teknesi_balikci_teknesi_parca_isik.jpg-b721dfa65bded1c78ef98e9005ad5cea.ctex"
+path.s3tc="res://.godot/imported/balikci_teknesi_balikci_teknesi_parca_isik.jpg-b721dfa65bded1c78ef98e9005ad5cea.s3tc.ctex"
+path.etc2="res://.godot/imported/balikci_teknesi_balikci_teknesi_parca_isik.jpg-b721dfa65bded1c78ef98e9005ad5cea.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "0c3d9575544013dafe8978b22c334de4"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/tekneler/balikci_teknesi_balikci_teknesi_parca_isik.jpg"
-dest_files=["res://.godot/imported/balikci_teknesi_balikci_teknesi_parca_isik.jpg-b721dfa65bded1c78ef98e9005ad5cea.ctex"]
+dest_files=["res://.godot/imported/balikci_teknesi_balikci_teknesi_parca_isik.jpg-b721dfa65bded1c78ef98e9005ad5cea.s3tc.ctex", "res://.godot/imported/balikci_teknesi_balikci_teknesi_parca_isik.jpg-b721dfa65bded1c78ef98e9005ad5cea.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

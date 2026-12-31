@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cc7gaakwolilx"
-path="res://.godot/imported/kontrol_kulesi_karo_ic_b.jpg-5771758d538d985c727cf00cd409caee.ctex"
+path.s3tc="res://.godot/imported/kontrol_kulesi_karo_ic_b.jpg-5771758d538d985c727cf00cd409caee.s3tc.ctex"
+path.etc2="res://.godot/imported/kontrol_kulesi_karo_ic_b.jpg-5771758d538d985c727cf00cd409caee.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a320d5c36af8da7de229285531892d47"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/binalar/kontrol_kulesi_karo_ic_b.jpg"
-dest_files=["res://.godot/imported/kontrol_kulesi_karo_ic_b.jpg-5771758d538d985c727cf00cd409caee.ctex"]
+dest_files=["res://.godot/imported/kontrol_kulesi_karo_ic_b.jpg-5771758d538d985c727cf00cd409caee.s3tc.ctex", "res://.godot/imported/kontrol_kulesi_karo_ic_b.jpg-5771758d538d985c727cf00cd409caee.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

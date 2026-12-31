@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bpyqavt76n25k"
-path="res://.godot/imported/jetski_jetski_parca_orm.jpg-3fb0dd15b1a752905ca72f8b3633b2c2.ctex"
+path.s3tc="res://.godot/imported/jetski_jetski_parca_orm.jpg-3fb0dd15b1a752905ca72f8b3633b2c2.s3tc.ctex"
+path.etc2="res://.godot/imported/jetski_jetski_parca_orm.jpg-3fb0dd15b1a752905ca72f8b3633b2c2.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "bb0092b462e5eab57c88e5908e8b7f67"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/tekneler/jetski_jetski_parca_orm.jpg"
-dest_files=["res://.godot/imported/jetski_jetski_parca_orm.jpg-3fb0dd15b1a752905ca72f8b3633b2c2.ctex"]
+dest_files=["res://.godot/imported/jetski_jetski_parca_orm.jpg-3fb0dd15b1a752905ca72f8b3633b2c2.s3tc.ctex", "res://.godot/imported/jetski_jetski_parca_orm.jpg-3fb0dd15b1a752905ca72f8b3633b2c2.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

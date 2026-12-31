@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bhrjxk6rk640k"
-path="res://.godot/imported/hangar_karo_zemin_o.jpg-507376318cb7bddb00408c9f1e1f06b1.ctex"
+path.s3tc="res://.godot/imported/hangar_karo_zemin_o.jpg-507376318cb7bddb00408c9f1e1f06b1.s3tc.ctex"
+path.etc2="res://.godot/imported/hangar_karo_zemin_o.jpg-507376318cb7bddb00408c9f1e1f06b1.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "9808176c2748c42b0853ef2edc052c4d"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/binalar/hangar_karo_zemin_o.jpg"
-dest_files=["res://.godot/imported/hangar_karo_zemin_o.jpg-507376318cb7bddb00408c9f1e1f06b1.ctex"]
+dest_files=["res://.godot/imported/hangar_karo_zemin_o.jpg-507376318cb7bddb00408c9f1e1f06b1.s3tc.ctex", "res://.godot/imported/hangar_karo_zemin_o.jpg-507376318cb7bddb00408c9f1e1f06b1.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

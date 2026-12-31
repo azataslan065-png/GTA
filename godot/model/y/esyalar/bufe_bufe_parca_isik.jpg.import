@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dhhs30d0jgto1"
-path="res://.godot/imported/bufe_bufe_parca_isik.jpg-fab6d2ec13f4edefc7bad9caf3441d27.ctex"
+path.s3tc="res://.godot/imported/bufe_bufe_parca_isik.jpg-fab6d2ec13f4edefc7bad9caf3441d27.s3tc.ctex"
+path.etc2="res://.godot/imported/bufe_bufe_parca_isik.jpg-fab6d2ec13f4edefc7bad9caf3441d27.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "45786e1ad6a3405b229b334136c896f0"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/esyalar/bufe_bufe_parca_isik.jpg"
-dest_files=["res://.godot/imported/bufe_bufe_parca_isik.jpg-fab6d2ec13f4edefc7bad9caf3441d27.ctex"]
+dest_files=["res://.godot/imported/bufe_bufe_parca_isik.jpg-fab6d2ec13f4edefc7bad9caf3441d27.s3tc.ctex", "res://.godot/imported/bufe_bufe_parca_isik.jpg-fab6d2ec13f4edefc7bad9caf3441d27.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

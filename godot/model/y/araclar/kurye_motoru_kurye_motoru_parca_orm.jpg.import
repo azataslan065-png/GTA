@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bvkxkcygxevjm"
-path="res://.godot/imported/kurye_motoru_kurye_motoru_parca_orm.jpg-fec4a4a92ad545f791c96ee2426a7255.ctex"
+path.s3tc="res://.godot/imported/kurye_motoru_kurye_motoru_parca_orm.jpg-fec4a4a92ad545f791c96ee2426a7255.s3tc.ctex"
+path.etc2="res://.godot/imported/kurye_motoru_kurye_motoru_parca_orm.jpg-fec4a4a92ad545f791c96ee2426a7255.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "71ff6c1faa093e1dd13bc25039c60570"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/araclar/kurye_motoru_kurye_motoru_parca_orm.jpg"
-dest_files=["res://.godot/imported/kurye_motoru_kurye_motoru_parca_orm.jpg-fec4a4a92ad545f791c96ee2426a7255.ctex"]
+dest_files=["res://.godot/imported/kurye_motoru_kurye_motoru_parca_orm.jpg-fec4a4a92ad545f791c96ee2426a7255.s3tc.ctex", "res://.godot/imported/kurye_motoru_kurye_motoru_parca_orm.jpg-fec4a4a92ad545f791c96ee2426a7255.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

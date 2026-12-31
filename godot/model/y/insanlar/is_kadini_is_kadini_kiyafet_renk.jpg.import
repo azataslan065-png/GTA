@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cka45vhc8pv83"
-path="res://.godot/imported/is_kadini_is_kadini_kiyafet_renk.jpg-8c0f19c0def6d78b1043bbcfd1c4c8e6.ctex"
+path.s3tc="res://.godot/imported/is_kadini_is_kadini_kiyafet_renk.jpg-8c0f19c0def6d78b1043bbcfd1c4c8e6.s3tc.ctex"
+path.etc2="res://.godot/imported/is_kadini_is_kadini_kiyafet_renk.jpg-8c0f19c0def6d78b1043bbcfd1c4c8e6.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "fc5b1171b224259dcd9c989e4632d05c"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/insanlar/is_kadini_is_kadini_kiyafet_renk.jpg"
-dest_files=["res://.godot/imported/is_kadini_is_kadini_kiyafet_renk.jpg-8c0f19c0def6d78b1043bbcfd1c4c8e6.ctex"]
+dest_files=["res://.godot/imported/is_kadini_is_kadini_kiyafet_renk.jpg-8c0f19c0def6d78b1043bbcfd1c4c8e6.s3tc.ctex", "res://.godot/imported/is_kadini_is_kadini_kiyafet_renk.jpg-8c0f19c0def6d78b1043bbcfd1c4c8e6.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

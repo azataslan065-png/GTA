@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bjeof7ss4vt67"
-path="res://.godot/imported/kurye_kurye_ten_o.jpg-87fab2e7459f07b93861d0fad779b92f.ctex"
+path.s3tc="res://.godot/imported/kurye_kurye_ten_o.jpg-87fab2e7459f07b93861d0fad779b92f.s3tc.ctex"
+path.etc2="res://.godot/imported/kurye_kurye_ten_o.jpg-87fab2e7459f07b93861d0fad779b92f.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "59207303bc9d87d2e5b82b198bb9e135"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/insanlar/kurye_kurye_ten_o.jpg"
-dest_files=["res://.godot/imported/kurye_kurye_ten_o.jpg-87fab2e7459f07b93861d0fad779b92f.ctex"]
+dest_files=["res://.godot/imported/kurye_kurye_ten_o.jpg-87fab2e7459f07b93861d0fad779b92f.s3tc.ctex", "res://.godot/imported/kurye_kurye_ten_o.jpg-87fab2e7459f07b93861d0fad779b92f.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

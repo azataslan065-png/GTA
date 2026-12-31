@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d34mpv18mjnmo"
-path="res://.godot/imported/yasli_kadin_yasli_kadin_ten.jpg-df88eb2cc695da8d7080954b04bba97e.ctex"
+path.s3tc="res://.godot/imported/yasli_kadin_yasli_kadin_ten.jpg-df88eb2cc695da8d7080954b04bba97e.s3tc.ctex"
+path.etc2="res://.godot/imported/yasli_kadin_yasli_kadin_ten.jpg-df88eb2cc695da8d7080954b04bba97e.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b623891f121e949f3b4d62ef4b1e334e"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/insanlar/yasli_kadin_yasli_kadin_ten.jpg"
-dest_files=["res://.godot/imported/yasli_kadin_yasli_kadin_ten.jpg-df88eb2cc695da8d7080954b04bba97e.ctex"]
+dest_files=["res://.godot/imported/yasli_kadin_yasli_kadin_ten.jpg-df88eb2cc695da8d7080954b04bba97e.s3tc.ctex", "res://.godot/imported/yasli_kadin_yasli_kadin_ten.jpg-df88eb2cc695da8d7080954b04bba97e.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

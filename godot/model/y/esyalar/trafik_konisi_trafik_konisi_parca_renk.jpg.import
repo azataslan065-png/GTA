@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cqe48rfxm30xp"
-path="res://.godot/imported/trafik_konisi_trafik_konisi_parca_renk.jpg-0ac17e4d790844cce60bfb56e70fd60d.ctex"
+path.s3tc="res://.godot/imported/trafik_konisi_trafik_konisi_parca_renk.jpg-0ac17e4d790844cce60bfb56e70fd60d.s3tc.ctex"
+path.etc2="res://.godot/imported/trafik_konisi_trafik_konisi_parca_renk.jpg-0ac17e4d790844cce60bfb56e70fd60d.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e0fbb1a5b0b2cbb05ca2444ed8be18bd"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/esyalar/trafik_konisi_trafik_konisi_parca_renk.jpg"
-dest_files=["res://.godot/imported/trafik_konisi_trafik_konisi_parca_renk.jpg-0ac17e4d790844cce60bfb56e70fd60d.ctex"]
+dest_files=["res://.godot/imported/trafik_konisi_trafik_konisi_parca_renk.jpg-0ac17e4d790844cce60bfb56e70fd60d.s3tc.ctex", "res://.godot/imported/trafik_konisi_trafik_konisi_parca_renk.jpg-0ac17e4d790844cce60bfb56e70fd60d.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

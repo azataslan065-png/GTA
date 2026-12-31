@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://02okdq511jyw"
-path="res://.godot/imported/sokak_kopegi_sokak_kopegi_kopek_orm.jpg-bc7fde806bd0c3c8ffb709da1c82e050.ctex"
+path.s3tc="res://.godot/imported/sokak_kopegi_sokak_kopegi_kopek_orm.jpg-bc7fde806bd0c3c8ffb709da1c82e050.s3tc.ctex"
+path.etc2="res://.godot/imported/sokak_kopegi_sokak_kopegi_kopek_orm.jpg-bc7fde806bd0c3c8ffb709da1c82e050.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "cd74ee03cdd2d89f14ef4a7d0db631d7"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/hayvanlar/sokak_kopegi_sokak_kopegi_kopek_orm.jpg"
-dest_files=["res://.godot/imported/sokak_kopegi_sokak_kopegi_kopek_orm.jpg-bc7fde806bd0c3c8ffb709da1c82e050.ctex"]
+dest_files=["res://.godot/imported/sokak_kopegi_sokak_kopegi_kopek_orm.jpg-bc7fde806bd0c3c8ffb709da1c82e050.s3tc.ctex", "res://.godot/imported/sokak_kopegi_sokak_kopegi_kopek_orm.jpg-bc7fde806bd0c3c8ffb709da1c82e050.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bii3016noklj3"
-path="res://.godot/imported/cop_konteyneri_cop_konteyneri_parca_orm.jpg-c74c96523689d6291754d6f98accf7ea.ctex"
+path.s3tc="res://.godot/imported/cop_konteyneri_cop_konteyneri_parca_orm.jpg-c74c96523689d6291754d6f98accf7ea.s3tc.ctex"
+path.etc2="res://.godot/imported/cop_konteyneri_cop_konteyneri_parca_orm.jpg-c74c96523689d6291754d6f98accf7ea.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "64d963da953b6b29d05d4c7a435aab00"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/esyalar/cop_konteyneri_cop_konteyneri_parca_orm.jpg"
-dest_files=["res://.godot/imported/cop_konteyneri_cop_konteyneri_parca_orm.jpg-c74c96523689d6291754d6f98accf7ea.ctex"]
+dest_files=["res://.godot/imported/cop_konteyneri_cop_konteyneri_parca_orm.jpg-c74c96523689d6291754d6f98accf7ea.s3tc.ctex", "res://.godot/imported/cop_konteyneri_cop_konteyneri_parca_orm.jpg-c74c96523689d6291754d6f98accf7ea.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

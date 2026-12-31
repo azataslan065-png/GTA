@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ctmv1bh5ha5d8"
-path="res://.godot/imported/balikci_teknesi_balikci_teknesi_pervane_renk.jpg-c268b1aa49dd3f0aa353f96ccc7aaa46.ctex"
+path.s3tc="res://.godot/imported/balikci_teknesi_balikci_teknesi_pervane_renk.jpg-c268b1aa49dd3f0aa353f96ccc7aaa46.s3tc.ctex"
+path.etc2="res://.godot/imported/balikci_teknesi_balikci_teknesi_pervane_renk.jpg-c268b1aa49dd3f0aa353f96ccc7aaa46.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5d740d851f7eed0f7c3f86e48a36e11f"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/tekneler/balikci_teknesi_balikci_teknesi_pervane_renk.jpg"
-dest_files=["res://.godot/imported/balikci_teknesi_balikci_teknesi_pervane_renk.jpg-c268b1aa49dd3f0aa353f96ccc7aaa46.ctex"]
+dest_files=["res://.godot/imported/balikci_teknesi_balikci_teknesi_pervane_renk.jpg-c268b1aa49dd3f0aa353f96ccc7aaa46.s3tc.ctex", "res://.godot/imported/balikci_teknesi_balikci_teknesi_pervane_renk.jpg-c268b1aa49dd3f0aa353f96ccc7aaa46.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

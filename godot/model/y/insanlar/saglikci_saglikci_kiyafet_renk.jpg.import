@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cjutces2j46gl"
-path="res://.godot/imported/saglikci_saglikci_kiyafet_renk.jpg-bb5cad0a04f588bb674fd1a19b95d900.ctex"
+path.s3tc="res://.godot/imported/saglikci_saglikci_kiyafet_renk.jpg-bb5cad0a04f588bb674fd1a19b95d900.s3tc.ctex"
+path.etc2="res://.godot/imported/saglikci_saglikci_kiyafet_renk.jpg-bb5cad0a04f588bb674fd1a19b95d900.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "68da8fa7075b9e443b142eb9cd597ea4"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/insanlar/saglikci_saglikci_kiyafet_renk.jpg"
-dest_files=["res://.godot/imported/saglikci_saglikci_kiyafet_renk.jpg-bb5cad0a04f588bb674fd1a19b95d900.ctex"]
+dest_files=["res://.godot/imported/saglikci_saglikci_kiyafet_renk.jpg-bb5cad0a04f588bb674fd1a19b95d900.s3tc.ctex", "res://.godot/imported/saglikci_saglikci_kiyafet_renk.jpg-bb5cad0a04f588bb674fd1a19b95d900.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

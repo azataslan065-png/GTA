@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://crc5lvjoc8wrm"
-path="res://.godot/imported/plaj_erkek_plaj_erkek_ten_o.jpg-f0649605deb20f40c6662839974b2caf.ctex"
+path.s3tc="res://.godot/imported/plaj_erkek_plaj_erkek_ten_o.jpg-f0649605deb20f40c6662839974b2caf.s3tc.ctex"
+path.etc2="res://.godot/imported/plaj_erkek_plaj_erkek_ten_o.jpg-f0649605deb20f40c6662839974b2caf.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "eecec61b48ddc42211066fbf8d63ad88"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/insanlar/plaj_erkek_plaj_erkek_ten_o.jpg"
-dest_files=["res://.godot/imported/plaj_erkek_plaj_erkek_ten_o.jpg-f0649605deb20f40c6662839974b2caf.ctex"]
+dest_files=["res://.godot/imported/plaj_erkek_plaj_erkek_ten_o.jpg-f0649605deb20f40c6662839974b2caf.s3tc.ctex", "res://.godot/imported/plaj_erkek_plaj_erkek_ten_o.jpg-f0649605deb20f40c6662839974b2caf.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

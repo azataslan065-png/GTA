@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://3xo3jkrg6alr"
-path="res://.godot/imported/modern_ambulans_modern_ambulans_govde_renk.jpg-3ad56bb929517cc0331a9318d6e74cd9.ctex"
+path.s3tc="res://.godot/imported/modern_ambulans_modern_ambulans_govde_renk.jpg-3ad56bb929517cc0331a9318d6e74cd9.s3tc.ctex"
+path.etc2="res://.godot/imported/modern_ambulans_modern_ambulans_govde_renk.jpg-3ad56bb929517cc0331a9318d6e74cd9.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7eb48e2a40c3e07efac721b6a5ee057e"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/araclar/modern_ambulans_modern_ambulans_govde_renk.jpg"
-dest_files=["res://.godot/imported/modern_ambulans_modern_ambulans_govde_renk.jpg-3ad56bb929517cc0331a9318d6e74cd9.ctex"]
+dest_files=["res://.godot/imported/modern_ambulans_modern_ambulans_govde_renk.jpg-3ad56bb929517cc0331a9318d6e74cd9.s3tc.ctex", "res://.godot/imported/modern_ambulans_modern_ambulans_govde_renk.jpg-3ad56bb929517cc0331a9318d6e74cd9.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://yk0vj2l5ixvc"
-path="res://.godot/imported/tir_tir_a_teker_normal.jpg-9b2b12e0d898af95e1ce9e18ae78e222.ctex"
+path.s3tc="res://.godot/imported/tir_tir_a_teker_normal.jpg-9b2b12e0d898af95e1ce9e18ae78e222.s3tc.ctex"
+path.etc2="res://.godot/imported/tir_tir_a_teker_normal.jpg-9b2b12e0d898af95e1ce9e18ae78e222.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6d9a63a15e32b7ef6e832ac1c72165d7"
@@ -14,18 +16,18 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/araclar/tir_tir_a_teker_normal.jpg"
-dest_files=["res://.godot/imported/tir_tir_a_teker_normal.jpg-9b2b12e0d898af95e1ce9e18ae78e222.ctex"]
+dest_files=["res://.godot/imported/tir_tir_a_teker_normal.jpg-9b2b12e0d898af95e1ce9e18ae78e222.s3tc.ctex", "res://.godot/imported/tir_tir_a_teker_normal.jpg-9b2b12e0d898af95e1ce9e18ae78e222.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

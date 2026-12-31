@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://pw17qvqx8q28"
-path="res://.godot/imported/tir_tir_d_teker_orm.jpg-376d4c698b3fc7f4756864edf4e0a0da.ctex"
+path.s3tc="res://.godot/imported/tir_tir_d_teker_orm.jpg-376d4c698b3fc7f4756864edf4e0a0da.s3tc.ctex"
+path.etc2="res://.godot/imported/tir_tir_d_teker_orm.jpg-376d4c698b3fc7f4756864edf4e0a0da.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "75f659b1e76fe5a1e43353c64ae8d150"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/araclar/tir_tir_d_teker_orm.jpg"
-dest_files=["res://.godot/imported/tir_tir_d_teker_orm.jpg-376d4c698b3fc7f4756864edf4e0a0da.ctex"]
+dest_files=["res://.godot/imported/tir_tir_d_teker_orm.jpg-376d4c698b3fc7f4756864edf4e0a0da.s3tc.ctex", "res://.godot/imported/tir_tir_d_teker_orm.jpg-376d4c698b3fc7f4756864edf4e0a0da.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

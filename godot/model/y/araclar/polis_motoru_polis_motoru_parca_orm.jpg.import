@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dy4nryruvns8u"
-path="res://.godot/imported/polis_motoru_polis_motoru_parca_orm.jpg-c3e946d574be979d9c62a94f9c4f14a7.ctex"
+path.s3tc="res://.godot/imported/polis_motoru_polis_motoru_parca_orm.jpg-c3e946d574be979d9c62a94f9c4f14a7.s3tc.ctex"
+path.etc2="res://.godot/imported/polis_motoru_polis_motoru_parca_orm.jpg-c3e946d574be979d9c62a94f9c4f14a7.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "df15ed4efcd9cf2e09bcd4cc0ca6eb23"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/araclar/polis_motoru_polis_motoru_parca_orm.jpg"
-dest_files=["res://.godot/imported/polis_motoru_polis_motoru_parca_orm.jpg-c3e946d574be979d9c62a94f9c4f14a7.ctex"]
+dest_files=["res://.godot/imported/polis_motoru_polis_motoru_parca_orm.jpg-c3e946d574be979d9c62a94f9c4f14a7.s3tc.ctex", "res://.godot/imported/polis_motoru_polis_motoru_parca_orm.jpg-c3e946d574be979d9c62a94f9c4f14a7.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

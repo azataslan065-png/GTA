@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b88j510kr5pn4"
-path="res://.godot/imported/saglikci_saglikci_kiyafet_normal.jpg-53970db4f84e749ff1d15d45bd9d1c91.ctex"
+path.s3tc="res://.godot/imported/saglikci_saglikci_kiyafet_normal.jpg-53970db4f84e749ff1d15d45bd9d1c91.s3tc.ctex"
+path.etc2="res://.godot/imported/saglikci_saglikci_kiyafet_normal.jpg-53970db4f84e749ff1d15d45bd9d1c91.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5927b84ff7697db1bef54d884893718c"
@@ -14,18 +16,18 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/insanlar/saglikci_saglikci_kiyafet_normal.jpg"
-dest_files=["res://.godot/imported/saglikci_saglikci_kiyafet_normal.jpg-53970db4f84e749ff1d15d45bd9d1c91.ctex"]
+dest_files=["res://.godot/imported/saglikci_saglikci_kiyafet_normal.jpg-53970db4f84e749ff1d15d45bd9d1c91.s3tc.ctex", "res://.godot/imported/saglikci_saglikci_kiyafet_normal.jpg-53970db4f84e749ff1d15d45bd9d1c91.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

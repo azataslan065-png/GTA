@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cxj1jedka0y6s"
-path="res://.godot/imported/itfaiye_binasi_karo_siva_ic_o.jpg-9d2f2993cede4670750c9e64d0b7dd02.ctex"
+path.s3tc="res://.godot/imported/itfaiye_binasi_karo_siva_ic_o.jpg-9d2f2993cede4670750c9e64d0b7dd02.s3tc.ctex"
+path.etc2="res://.godot/imported/itfaiye_binasi_karo_siva_ic_o.jpg-9d2f2993cede4670750c9e64d0b7dd02.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "cb0c492cfd9d374e372b9203bfb7e032"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/binalar/itfaiye_binasi_karo_siva_ic_o.jpg"
-dest_files=["res://.godot/imported/itfaiye_binasi_karo_siva_ic_o.jpg-9d2f2993cede4670750c9e64d0b7dd02.ctex"]
+dest_files=["res://.godot/imported/itfaiye_binasi_karo_siva_ic_o.jpg-9d2f2993cede4670750c9e64d0b7dd02.s3tc.ctex", "res://.godot/imported/itfaiye_binasi_karo_siva_ic_o.jpg-9d2f2993cede4670750c9e64d0b7dd02.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

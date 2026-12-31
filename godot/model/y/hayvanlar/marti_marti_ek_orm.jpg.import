@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cmbh43ihj34yu"
-path="res://.godot/imported/marti_marti_ek_orm.jpg-3f9023d2a4a3b744b8ebee3f9c606af6.ctex"
+path.s3tc="res://.godot/imported/marti_marti_ek_orm.jpg-3f9023d2a4a3b744b8ebee3f9c606af6.s3tc.ctex"
+path.etc2="res://.godot/imported/marti_marti_ek_orm.jpg-3f9023d2a4a3b744b8ebee3f9c606af6.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "255ddac88b91579b20e168079260eeee"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/hayvanlar/marti_marti_ek_orm.jpg"
-dest_files=["res://.godot/imported/marti_marti_ek_orm.jpg-3f9023d2a4a3b744b8ebee3f9c606af6.ctex"]
+dest_files=["res://.godot/imported/marti_marti_ek_orm.jpg-3f9023d2a4a3b744b8ebee3f9c606af6.s3tc.ctex", "res://.godot/imported/marti_marti_ek_orm.jpg-3f9023d2a4a3b744b8ebee3f9c606af6.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

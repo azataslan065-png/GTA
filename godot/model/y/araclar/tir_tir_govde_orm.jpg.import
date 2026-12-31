@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://nokbey8lf55n"
-path="res://.godot/imported/tir_tir_govde_orm.jpg-2dcf46f7d55f0ab527ce62bebdadba08.ctex"
+path.s3tc="res://.godot/imported/tir_tir_govde_orm.jpg-2dcf46f7d55f0ab527ce62bebdadba08.s3tc.ctex"
+path.etc2="res://.godot/imported/tir_tir_govde_orm.jpg-2dcf46f7d55f0ab527ce62bebdadba08.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "4d5d4b2bd4b92ac12ae39bfbf7a86749"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/araclar/tir_tir_govde_orm.jpg"
-dest_files=["res://.godot/imported/tir_tir_govde_orm.jpg-2dcf46f7d55f0ab527ce62bebdadba08.ctex"]
+dest_files=["res://.godot/imported/tir_tir_govde_orm.jpg-2dcf46f7d55f0ab527ce62bebdadba08.s3tc.ctex", "res://.godot/imported/tir_tir_govde_orm.jpg-2dcf46f7d55f0ab527ce62bebdadba08.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

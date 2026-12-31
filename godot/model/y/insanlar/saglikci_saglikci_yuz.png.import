@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ep5mxlp8bay6"
-path="res://.godot/imported/saglikci_saglikci_yuz.png-f1b749f87db32fe61bcd0cb912abf36b.ctex"
+path.s3tc="res://.godot/imported/saglikci_saglikci_yuz.png-f1b749f87db32fe61bcd0cb912abf36b.s3tc.ctex"
+path.etc2="res://.godot/imported/saglikci_saglikci_yuz.png-f1b749f87db32fe61bcd0cb912abf36b.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "55abfe4c4cfdffd3e1bb40d35c0bb879"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/insanlar/saglikci_saglikci_yuz.png"
-dest_files=["res://.godot/imported/saglikci_saglikci_yuz.png-f1b749f87db32fe61bcd0cb912abf36b.ctex"]
+dest_files=["res://.godot/imported/saglikci_saglikci_yuz.png-f1b749f87db32fe61bcd0cb912abf36b.s3tc.ctex", "res://.godot/imported/saglikci_saglikci_yuz.png-f1b749f87db32fe61bcd0cb912abf36b.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

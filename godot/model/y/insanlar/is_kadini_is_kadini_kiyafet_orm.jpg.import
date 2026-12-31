@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bgblx2jeu5abx"
-path="res://.godot/imported/is_kadini_is_kadini_kiyafet_orm.jpg-402b412bc47eb38807633d426cc63db3.ctex"
+path.s3tc="res://.godot/imported/is_kadini_is_kadini_kiyafet_orm.jpg-402b412bc47eb38807633d426cc63db3.s3tc.ctex"
+path.etc2="res://.godot/imported/is_kadini_is_kadini_kiyafet_orm.jpg-402b412bc47eb38807633d426cc63db3.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e5fe0b21233e940bc609436e891c292f"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/insanlar/is_kadini_is_kadini_kiyafet_orm.jpg"
-dest_files=["res://.godot/imported/is_kadini_is_kadini_kiyafet_orm.jpg-402b412bc47eb38807633d426cc63db3.ctex"]
+dest_files=["res://.godot/imported/is_kadini_is_kadini_kiyafet_orm.jpg-402b412bc47eb38807633d426cc63db3.s3tc.ctex", "res://.godot/imported/is_kadini_is_kadini_kiyafet_orm.jpg-402b412bc47eb38807633d426cc63db3.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

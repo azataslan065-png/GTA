@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dggk0hv31wt5w"
-path="res://.godot/imported/plaj_erkek_plaj_erkek_kiyafet_renk.jpg-0582761b9bfd900635bb5bf77902d482.ctex"
+path.s3tc="res://.godot/imported/plaj_erkek_plaj_erkek_kiyafet_renk.jpg-0582761b9bfd900635bb5bf77902d482.s3tc.ctex"
+path.etc2="res://.godot/imported/plaj_erkek_plaj_erkek_kiyafet_renk.jpg-0582761b9bfd900635bb5bf77902d482.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e570aa7b4694cac5abe3d9a60aeaad67"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/insanlar/plaj_erkek_plaj_erkek_kiyafet_renk.jpg"
-dest_files=["res://.godot/imported/plaj_erkek_plaj_erkek_kiyafet_renk.jpg-0582761b9bfd900635bb5bf77902d482.ctex"]
+dest_files=["res://.godot/imported/plaj_erkek_plaj_erkek_kiyafet_renk.jpg-0582761b9bfd900635bb5bf77902d482.s3tc.ctex", "res://.godot/imported/plaj_erkek_plaj_erkek_kiyafet_renk.jpg-0582761b9bfd900635bb5bf77902d482.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

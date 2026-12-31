@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://der8ut6g0m8mp"
-path="res://.godot/imported/deniz_feneri_karo_tas_b.jpg-ee54fed1f0f291faa9d3b34db1038636.ctex"
+path.s3tc="res://.godot/imported/deniz_feneri_karo_tas_b.jpg-ee54fed1f0f291faa9d3b34db1038636.s3tc.ctex"
+path.etc2="res://.godot/imported/deniz_feneri_karo_tas_b.jpg-ee54fed1f0f291faa9d3b34db1038636.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3b9da19c2184c966548478d8e9d4fe55"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/binalar/deniz_feneri_karo_tas_b.jpg"
-dest_files=["res://.godot/imported/deniz_feneri_karo_tas_b.jpg-ee54fed1f0f291faa9d3b34db1038636.ctex"]
+dest_files=["res://.godot/imported/deniz_feneri_karo_tas_b.jpg-ee54fed1f0f291faa9d3b34db1038636.s3tc.ctex", "res://.godot/imported/deniz_feneri_karo_tas_b.jpg-ee54fed1f0f291faa9d3b34db1038636.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

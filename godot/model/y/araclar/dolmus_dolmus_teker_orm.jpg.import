@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dofbk7ucxpy0y"
-path="res://.godot/imported/dolmus_dolmus_teker_orm.jpg-68cc7b14c1097443acdc432fe9b157c7.ctex"
+path.s3tc="res://.godot/imported/dolmus_dolmus_teker_orm.jpg-68cc7b14c1097443acdc432fe9b157c7.s3tc.ctex"
+path.etc2="res://.godot/imported/dolmus_dolmus_teker_orm.jpg-68cc7b14c1097443acdc432fe9b157c7.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f46e0b9ef33a6eef9774e265310fbfe2"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/araclar/dolmus_dolmus_teker_orm.jpg"
-dest_files=["res://.godot/imported/dolmus_dolmus_teker_orm.jpg-68cc7b14c1097443acdc432fe9b157c7.ctex"]
+dest_files=["res://.godot/imported/dolmus_dolmus_teker_orm.jpg-68cc7b14c1097443acdc432fe9b157c7.s3tc.ctex", "res://.godot/imported/dolmus_dolmus_teker_orm.jpg-68cc7b14c1097443acdc432fe9b157c7.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b40461wortxva"
-path="res://.godot/imported/hangar_hangar_ayrinti0_renk.jpg-ef079272696564bf127beac04127322b.ctex"
+path.s3tc="res://.godot/imported/hangar_hangar_ayrinti0_renk.jpg-ef079272696564bf127beac04127322b.s3tc.ctex"
+path.etc2="res://.godot/imported/hangar_hangar_ayrinti0_renk.jpg-ef079272696564bf127beac04127322b.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "2e154c69b8643c0663752e71e331fb51"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/binalar/hangar_hangar_ayrinti0_renk.jpg"
-dest_files=["res://.godot/imported/hangar_hangar_ayrinti0_renk.jpg-ef079272696564bf127beac04127322b.ctex"]
+dest_files=["res://.godot/imported/hangar_hangar_ayrinti0_renk.jpg-ef079272696564bf127beac04127322b.s3tc.ctex", "res://.godot/imported/hangar_hangar_ayrinti0_renk.jpg-ef079272696564bf127beac04127322b.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

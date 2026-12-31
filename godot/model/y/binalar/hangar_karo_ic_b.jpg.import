@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://do78iubqhtue4"
-path="res://.godot/imported/hangar_karo_ic_b.jpg-bcc88334ae0bb50d6b4e35471ff0f46a.ctex"
+path.s3tc="res://.godot/imported/hangar_karo_ic_b.jpg-bcc88334ae0bb50d6b4e35471ff0f46a.s3tc.ctex"
+path.etc2="res://.godot/imported/hangar_karo_ic_b.jpg-bcc88334ae0bb50d6b4e35471ff0f46a.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "912270947e3200eaab92d518b62c0276"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/binalar/hangar_karo_ic_b.jpg"
-dest_files=["res://.godot/imported/hangar_karo_ic_b.jpg-bcc88334ae0bb50d6b4e35471ff0f46a.ctex"]
+dest_files=["res://.godot/imported/hangar_karo_ic_b.jpg-bcc88334ae0bb50d6b4e35471ff0f46a.s3tc.ctex", "res://.godot/imported/hangar_karo_ic_b.jpg-bcc88334ae0bb50d6b4e35471ff0f46a.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

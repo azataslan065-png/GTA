@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dh8r3kxpvh4rc"
-path="res://.godot/imported/lastik_rafi_lastik_rafi_parca_renk.jpg-5e741f2a092a995e0b8b2f42bf02485a.ctex"
+path.s3tc="res://.godot/imported/lastik_rafi_lastik_rafi_parca_renk.jpg-5e741f2a092a995e0b8b2f42bf02485a.s3tc.ctex"
+path.etc2="res://.godot/imported/lastik_rafi_lastik_rafi_parca_renk.jpg-5e741f2a092a995e0b8b2f42bf02485a.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "fb805459c49ded6709506c318bdd36ce"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/esyalar/lastik_rafi_lastik_rafi_parca_renk.jpg"
-dest_files=["res://.godot/imported/lastik_rafi_lastik_rafi_parca_renk.jpg-5e741f2a092a995e0b8b2f42bf02485a.ctex"]
+dest_files=["res://.godot/imported/lastik_rafi_lastik_rafi_parca_renk.jpg-5e741f2a092a995e0b8b2f42bf02485a.s3tc.ctex", "res://.godot/imported/lastik_rafi_lastik_rafi_parca_renk.jpg-5e741f2a092a995e0b8b2f42bf02485a.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

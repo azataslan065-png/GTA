@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://eedqo23w6y5c"
-path="res://.godot/imported/cekici_cekici_a_teker_normal.jpg-99624263a1b1a2d9b291c4c3d4f38d54.ctex"
+path.s3tc="res://.godot/imported/cekici_cekici_a_teker_normal.jpg-99624263a1b1a2d9b291c4c3d4f38d54.s3tc.ctex"
+path.etc2="res://.godot/imported/cekici_cekici_a_teker_normal.jpg-99624263a1b1a2d9b291c4c3d4f38d54.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7bc9e686291589a4bb76238c1b38ac87"
@@ -14,18 +16,18 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/araclar/cekici_cekici_a_teker_normal.jpg"
-dest_files=["res://.godot/imported/cekici_cekici_a_teker_normal.jpg-99624263a1b1a2d9b291c4c3d4f38d54.ctex"]
+dest_files=["res://.godot/imported/cekici_cekici_a_teker_normal.jpg-99624263a1b1a2d9b291c4c3d4f38d54.s3tc.ctex", "res://.godot/imported/cekici_cekici_a_teker_normal.jpg-99624263a1b1a2d9b291c4c3d4f38d54.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d316t0pyy5lfc"
-path="res://.godot/imported/cop_kamyonu_cop_kamyonu_parca_renk.jpg-51fbe0bc2e41e0651255b2f47fad9442.ctex"
+path.s3tc="res://.godot/imported/cop_kamyonu_cop_kamyonu_parca_renk.jpg-51fbe0bc2e41e0651255b2f47fad9442.s3tc.ctex"
+path.etc2="res://.godot/imported/cop_kamyonu_cop_kamyonu_parca_renk.jpg-51fbe0bc2e41e0651255b2f47fad9442.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f8fc5ee3074c4fc44590f5f7c0db1cd6"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/araclar/cop_kamyonu_cop_kamyonu_parca_renk.jpg"
-dest_files=["res://.godot/imported/cop_kamyonu_cop_kamyonu_parca_renk.jpg-51fbe0bc2e41e0651255b2f47fad9442.ctex"]
+dest_files=["res://.godot/imported/cop_kamyonu_cop_kamyonu_parca_renk.jpg-51fbe0bc2e41e0651255b2f47fad9442.s3tc.ctex", "res://.godot/imported/cop_kamyonu_cop_kamyonu_parca_renk.jpg-51fbe0bc2e41e0651255b2f47fad9442.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

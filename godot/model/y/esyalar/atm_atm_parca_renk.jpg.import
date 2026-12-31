@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://hnyntw66f8fx"
-path="res://.godot/imported/atm_atm_parca_renk.jpg-cea8692fc014a37f96eadd40b0d22a90.ctex"
+path.s3tc="res://.godot/imported/atm_atm_parca_renk.jpg-cea8692fc014a37f96eadd40b0d22a90.s3tc.ctex"
+path.etc2="res://.godot/imported/atm_atm_parca_renk.jpg-cea8692fc014a37f96eadd40b0d22a90.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e9fc4b025afe2ec2a0aea0a7349cc30b"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/esyalar/atm_atm_parca_renk.jpg"
-dest_files=["res://.godot/imported/atm_atm_parca_renk.jpg-cea8692fc014a37f96eadd40b0d22a90.ctex"]
+dest_files=["res://.godot/imported/atm_atm_parca_renk.jpg-cea8692fc014a37f96eadd40b0d22a90.s3tc.ctex", "res://.godot/imported/atm_atm_parca_renk.jpg-cea8692fc014a37f96eadd40b0d22a90.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

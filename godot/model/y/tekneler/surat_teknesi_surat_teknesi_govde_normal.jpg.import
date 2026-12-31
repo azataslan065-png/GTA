@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://0a1ofmy4dp61"
-path="res://.godot/imported/surat_teknesi_surat_teknesi_govde_normal.jpg-a111f9ba6cb2962af64dbadf2c3f4524.ctex"
+path.s3tc="res://.godot/imported/surat_teknesi_surat_teknesi_govde_normal.jpg-a111f9ba6cb2962af64dbadf2c3f4524.s3tc.ctex"
+path.etc2="res://.godot/imported/surat_teknesi_surat_teknesi_govde_normal.jpg-a111f9ba6cb2962af64dbadf2c3f4524.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e79f67470795c72dfbf067d72bfcb9a7"
@@ -14,18 +16,18 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/tekneler/surat_teknesi_surat_teknesi_govde_normal.jpg"
-dest_files=["res://.godot/imported/surat_teknesi_surat_teknesi_govde_normal.jpg-a111f9ba6cb2962af64dbadf2c3f4524.ctex"]
+dest_files=["res://.godot/imported/surat_teknesi_surat_teknesi_govde_normal.jpg-a111f9ba6cb2962af64dbadf2c3f4524.s3tc.ctex", "res://.godot/imported/surat_teknesi_surat_teknesi_govde_normal.jpg-a111f9ba6cb2962af64dbadf2c3f4524.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

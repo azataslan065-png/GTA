@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cbw43olb46h4l"
-path="res://.godot/imported/guvercin_guvercin_ek_renk.jpg-842ab74ea2faf4007bafaf8f6ee47d9b.ctex"
+path.s3tc="res://.godot/imported/guvercin_guvercin_ek_renk.jpg-842ab74ea2faf4007bafaf8f6ee47d9b.s3tc.ctex"
+path.etc2="res://.godot/imported/guvercin_guvercin_ek_renk.jpg-842ab74ea2faf4007bafaf8f6ee47d9b.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "594dfca521f1205b2e90ddb329d051f3"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/hayvanlar/guvercin_guvercin_ek_renk.jpg"
-dest_files=["res://.godot/imported/guvercin_guvercin_ek_renk.jpg-842ab74ea2faf4007bafaf8f6ee47d9b.ctex"]
+dest_files=["res://.godot/imported/guvercin_guvercin_ek_renk.jpg-842ab74ea2faf4007bafaf8f6ee47d9b.s3tc.ctex", "res://.godot/imported/guvercin_guvercin_ek_renk.jpg-842ab74ea2faf4007bafaf8f6ee47d9b.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

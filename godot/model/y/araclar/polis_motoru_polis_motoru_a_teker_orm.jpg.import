@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://hho5trxg3f3h"
-path="res://.godot/imported/polis_motoru_polis_motoru_a_teker_orm.jpg-aabfa876070e0692fe73ad339f0b46fc.ctex"
+path.s3tc="res://.godot/imported/polis_motoru_polis_motoru_a_teker_orm.jpg-aabfa876070e0692fe73ad339f0b46fc.s3tc.ctex"
+path.etc2="res://.godot/imported/polis_motoru_polis_motoru_a_teker_orm.jpg-aabfa876070e0692fe73ad339f0b46fc.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "72f4c21c86c78277eee4439db31e7356"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/araclar/polis_motoru_polis_motoru_a_teker_orm.jpg"
-dest_files=["res://.godot/imported/polis_motoru_polis_motoru_a_teker_orm.jpg-aabfa876070e0692fe73ad339f0b46fc.ctex"]
+dest_files=["res://.godot/imported/polis_motoru_polis_motoru_a_teker_orm.jpg-aabfa876070e0692fe73ad339f0b46fc.s3tc.ctex", "res://.godot/imported/polis_motoru_polis_motoru_a_teker_orm.jpg-aabfa876070e0692fe73ad339f0b46fc.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

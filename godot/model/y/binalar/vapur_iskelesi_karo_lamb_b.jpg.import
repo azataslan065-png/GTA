@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cwn84u0vdan7k"
-path="res://.godot/imported/vapur_iskelesi_karo_lamb_b.jpg-8cd8b73a3aea6e4fb41b6cf8557b22db.ctex"
+path.s3tc="res://.godot/imported/vapur_iskelesi_karo_lamb_b.jpg-8cd8b73a3aea6e4fb41b6cf8557b22db.s3tc.ctex"
+path.etc2="res://.godot/imported/vapur_iskelesi_karo_lamb_b.jpg-8cd8b73a3aea6e4fb41b6cf8557b22db.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "fb79ecfe6ccd8d9b30ee9148c0936ed5"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://model/y/binalar/vapur_iskelesi_karo_lamb_b.jpg"
-dest_files=["res://.godot/imported/vapur_iskelesi_karo_lamb_b.jpg-8cd8b73a3aea6e4fb41b6cf8557b22db.ctex"]
+dest_files=["res://.godot/imported/vapur_iskelesi_karo_lamb_b.jpg-8cd8b73a3aea6e4fb41b6cf8557b22db.s3tc.ctex", "res://.godot/imported/vapur_iskelesi_karo_lamb_b.jpg-8cd8b73a3aea6e4fb41b6cf8557b22db.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
