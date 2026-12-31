@@ -1,15 +1,21 @@
-SIRA: Claude Duet  (31.12.2026 13:40; 4. adım sürüyor)
+SIRA: Claude Duet  (31.12.2026 15:35; 4. adım bitti, 5. adım AZAT'ın FPS cevabını bekliyor)
 
-# CLAUDE DUET, 4. ADIM (30-31.12.2026, sürüyor)
+# CLAUDE DUET, 4. ADIM (30-31.12.2026, bitti)
 **İstenen:** AZAT'ın Model Üretme'de Claude'a yaptırdığı modeller (lisans cevabı bu; kaynaklar MakeHuman CC0, CMU, Quaternius CC0) oyuna. Depo azataslan065-png/model-uretme, dal oyun-modelleri, klasör yalikent/ (56 model, 20 hareket). Her ilerlemede oyun içi fotoğraf ve video: sohbete dosya olarak, Proje Panosu'na (kayit/yalikent-<ts>, ilerleme/yalikent; /mnt/project-files/ilerleme-sayfasi/TALIMAT.md) ve Yalıkent Grubu'na (mesaj/cN). İş bitince "İş bitti" başlıklı rapor. FPS sorusu açık.
 **Bitenler:**
 - `araclar/model_incelt.py`: dokuları kategoriye göre küçültür (326 MB → 65 MB), çıktı `godot/model/y/<grup>/`.
 - Hayvanlar (`kod/hayvan.gd` baştan): martı (denizde süzülür; rıhtımda yürür, yaklaşınca uçar), güvercin (karga türü; gagalar, havalanır), sokak köpeği (yürür, oturur, havlar), sokak kedisi (oturur, uzanır, gerinir, kaçar). Commit e1fdd4a.
 - Araçlar (`kod/tasit.gd` YENI, `_yeni`, `_yerel`): itfaiye, cop_kamyonu, modern_ambulans, sehir_otobusu, dolmus, cekici, tir, ustu_acik, polis_motoru, kurye_motoru. Tekerler ayrı düğüm, döner; ölçü düğüm dönüşümleriyle. Üstü açıkta sürücü görünür ("sur" klibi, Tasit.ACIK/OTUR). Yeni işler (`kod/gorev.gd`): itfaiye (yangın parçacığı, 4 sn bekleyince söner), cop_kamyonu (5 konteyner + liman), cekici (arızalı araç kasaya, tamirciye), tir (liman yükü). KAR: yeni ambulans/otobüs/dolmuş/kurye motoru eski işleri yapar. Yerleri ana.gd 20. satır; trafiğe sehir_otobusu, modern_ambulans, dolmus, cop_kamyonu. Commit e4c5b4a.
 - Tekneler (`kod/tekne.gd` YENI, BINEK, perv): surat_teknesi, jetski, balikci_teknesi, vapur, yat. Model başlangıcı omurgada, su payı DTIP[4]. Pervane döner, jetskide sürücü görünür (motor duruşu).
-**Sınama:** 204/204 (oyna.gd). Nöbetçi bu adımda henüz koşulmadı.
-**Kare/video:** `araclar/cek.sh` kare; video için ana.tscn'i `--write-movie /tmp/v.avi --fixed-fps 30` ile, cek JSON'uyla çalıştır (kod alanı çok satırlı olabilir: "\n\t"). Oyuncu hareketi için kodda `o.basla = true` ve `Input.action_press("gaz")`.
-**Sıradaki:** binalar ve eşyalar (hangar ve kontrol kulesi Ayrinti._alan'daki kutuların yerine, terminal, fener, cankurtaran kulesi, plaj barı, vapur iskelesi, itfaiye binası, tamirhane; eşyalar kaldırım, market, apron, tamirciye; çarpışma iz_ekle, sonra pisir), insanlar (Mixamo iskeletinden bizimkine hareket aktarımı, 14 yeni yaya, yeni oyuncu hareketleri), oynamayan klipler (telefon, mesaj, kolbagli, bakin, dinle, gul, evet, tartis, kork, gard, dusus, yuzustu, sevin, alkis, kosuzipla, yuz, yuz_kurbaga, otur, depar2; sur bağlandı), Nöbetçi 3 tohum, 6. test APK'sı (aynı test imzası), "İş bitti" raporu.
+- Binalar ve eşyalar (`kod/ayrinti.gd` YAPI, OLCU, yapi_kutu): hangar, terminal, kontrol kulesi, itfaiye binası, tamirhane (lift, lastik rafı), vapur iskelesi, deniz feneri, cankurtaran kulesi, plaj barı; ATM, meyve tezgâhı, büfe, simit arabası, çay masaları, trafik konileri; markette dolap, ilk yardım çantası, benzin bidonu. Çarpışma kutuları, dunya.scn yeniden pişirildi. Commit a0303fb.
+- Hareketler: `sinama/hareket_aktar.gd` 20 Mixamo hareketini bizim iskelete aktarır (hareket_e/k.res, olcu.json). Oyuncuya bağlandı: arabaya/motora binme ve inme, suya atlama, dalış, sudan çıkma, yakıt doldurma, teslim olma (aranırken polis yanında 1,5 sn durunca), panik koşusu, araba çarpması, bisiklet, direksiyon sağa/sola. Oynamayan 20 eski klip de bağlandı (yaya bekleme jestleri, sohbet, kavga, yüzme, düşme, sevinç). Commit 6333337.
+- 14 yeni insan (`kod/sakin.gd`, Sakinler; `sinama/hareket_ters.gd` bizim klipleri Mixamo iskeletine aktarır, insan/hareket_m.res): karakolda polis şüpheliyi kelepçeliyor, hastane önünde sağlıkçı kalp masajı, doktor, büfede esnaf, bankta yaşlılar, itfaiyeci, plajcı, kaldırımda yürüyen turist, kurye, iş adamı, iş kadını. 160 m ötede gizli, 90 m ötede durur. Commit 9322e70.
+- Yeni dokular (577) sıkıştırmasız yükleniyordu; GPU sıkıştırmasına alındı (ETC2/S3TC, normal haritaları ayrı). Commit 7ba4db2.
+**Sınama:** 212/212 (oyna.gd). Nöbetçi 7/21/99 tohumlarında hata=0 (31.12).
+**6. test APK'sı (31.12 15:30):** 368 MB, 5. ile aynı test imzası, üstüne kurulur. Sohbete dosya olarak gönderildi (/mnt/project-files/yalikent/adim4/Yalikent-Godot-Test-6.apk).
+**Kare/video:** `araclar/cek.sh` (JSON'u python ile üret: .4 gibi sayılar JSON'da geçersiz) ; video için ana.tscn'i `--write-movie /tmp/v.avi --fixed-fps 30` ile, cek JSON'uyla çalıştır (kod alanı "\n\t" ile çok satırlı). Oyuncu hareketi için kodda `o.basla = true` ve `Input.action_press("gaz")`.
+**Eksik kalan (MODELLER.md'ye göre):** hastane bankosu ve nezarethane yerleşmedi (hastane ve karakol iç mekânı yok); sedye taşıma hareketi aktarıldı ama sedye modeli olmadığı için bağlanmadı. 28.12 listesinin tamamı depoda yok; bilinen parçaların hepsi geldi, martı dahil.
+**Sıradaki:** 5. adım AZAT'ın telefondaki FPS sayısını bekliyor. Köke ve main'e geçiş AZAT'ın onayıyla.
 
 
 # CLAUDE DUET OTURUMU (29.12.2026, devam ediyor)
