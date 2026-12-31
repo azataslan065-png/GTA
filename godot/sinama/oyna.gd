@@ -148,6 +148,13 @@ func isler() -> void:
 	var js: Tekne = o.U.filter(func(q): return q is Tekne and q.tip == "jetski")[0]; js.position = Vector3(1300, js.su, -260); o.yer = js.position + Vector3(-1.5, 0, 0); o._bin(); await bas([], .3); var jg: bool = o.ucak == js and o.ben.visible and o.ben.global_position.distance_to(js.global_position) < 1.5; js.v = 0; js.yerde = true; o._bin()
 	b("tekne: jetskide sürücü görünür ve üstünde oturur", jg, [o.ucak == js, snappedf(o.ben.global_position.distance_to(js.global_position), .01)])
 	var st: Tekne = o.U.filter(func(q): return q is Tekne and q.tip == "surat_teknesi")[0]; var pb: Basis = st.perv[0].transform.basis; st.v = 8.; st.uc(.1, 0., 0., 0., 0., func(_a): return false); b("tekne: sürat teknesinin pervanesi döner", st.perv.size() == 1 and not st.perv[0].transform.basis.is_equal_approx(pb), st.perv.size()); st.v = 0.
+	# yeni yapılar (4. adım): hangar, terminal, fener ve büfenin içine yürünmez
+	var yi := []
+	for e in Ayrinti.YAPI:
+		if not Ayrinti.OLCU.has(e[0]): continue
+		var yp: Vector3 = Ayrinti.yapi_yer(e); var ic: Vector3 = o.it(Vector3(yp.x, 0, yp.z), .3)
+		if Vector2(ic.x - yp.x, ic.z - yp.z).length() < .2: yi.append(e[0])
+	b("yapı: yeni binaların ve eşyaların içine girilmez", yi.is_empty(), yi)
 	# yeni araçlar (4. adım): kurulur, tekerleri ayrı, yere basar, döner
 	var yk4 := []
 	for g in Tasit.YENI:

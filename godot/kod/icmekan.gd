@@ -29,6 +29,8 @@ func _ready() -> void:
 	kasiyer = Kisi.yap(1); add_child(kasiyer); kasiyer.dur_klip("dur2"); kasiyer.position = Vector3(kasa.x, .145, kasa.y + .8); kasiyer.rotation.y = PI
 	_model("otomat", O + Vector3(-5.6, .145, D - .55), PI); o.iz_ekle({x = O.x - 6.2, z = O.z + D - .95, w = 1.2, d = .9, h = 2.})
 	for p in [Vector3(-6.4, .145, D - 1.8), Vector3(6.4, .145, -D + 1.4)]: _model("bitki", O + p, 0.)
+	_model("y/esyalar/market_dolabi", O + Vector3(6.45, .145, -1.2), -PI / 2); o.iz_ekle({x = O.x + 5.9, z = O.z - 2.2, w = 1.1, d = 2., h = 2.}) # içecek dolabı (Model Üretme)
+	_model("y/esyalar/ilk_yardim", Vector3(kasa.x + .75, 1.1, kasa.y - .05), PI); _model("y/esyalar/benzin_bidonu", Vector3(kasa.x + 1.55, .145, kasa.y - .55), -.4) # çantaya giren ürünler kasada
 	for x in [-4., 0., 4.]: var l := OmniLight3D.new(); l.position = O + Vector3(x, Y - .3, 0); l.omni_range = 8.; l.light_energy = 1.3; l.light_color = Color(1, .96, .9); l.shadow_enabled = false; add_child(l)
 	var y := Label3D.new(); y.text = "MARKET"; y.font_size = 96; y.pixel_size = .01; y.modulate = Color(.95, .3, .2); y.position = O + Vector3(0, 2.75, -D + .12); add_child(y)
 	visible = false

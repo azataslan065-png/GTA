@@ -33,13 +33,36 @@ const KIYI := 976.5
 func _alan() -> void: # havaalanı
 	var o := MeshInstance3D.new(); var g := PlaneMesh.new(); g.size = Vector2(920, 192); o.mesh = g; o.position = Vector3(507, .0, -103.5); var m := ShaderMaterial.new(); m.shader = load("res://golge/pist.gdshader"); m.set_shader_parameter("ar", load("res://doku/asphalt_02_r.webp")); m.set_shader_parameter("cr", load("res://doku/leafy_grass_r.webp")); m.set_shader_parameter("sr", load("res://doku/sparse_grass_r.webp")); m.set_shader_parameter("cn", load("res://doku/leafy_grass_n.webp")); m.set_shader_parameter("an", load("res://doku/asphalt_02_n.webp")); o.material_override = m; o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(o)
 	var s := SurfaceTool.new(); s.begin(Mesh.PRIMITIVE_TRIANGLES); var k := func(b: Vector3, p: Vector3, c: Color): var x := BoxMesh.new(); x.size = b; var d := x.get_mesh_arrays(); var I: PackedInt32Array = d[Mesh.ARRAY_INDEX]; s.set_color(c); for i in I: s.set_normal(d[Mesh.ARRAY_NORMAL][i]); s.add_vertex(d[Mesh.ARRAY_VERTEX][i] + p)
-	k.call(Vector3(44, 8, .4), Vector3(470, 4, -28.2), Color(.55, .60, .66)); for q in [-1, 1]: k.call(Vector3(.4, 8, 24), Vector3(470 + q * 21.8, 4, -40), Color(.55, .60, .66))
-	k.call(Vector3(45, .6, 25), Vector3(470, 8.3, -40), Color(.16, .30, .42)); for q in 6: k.call(Vector3(.4, 7.6, .5), Vector3(470 - 20 + q * 8, 3.8, -51.8), Color(.8, .8, .78))
-	k.call(Vector3(20, 6, 12), Vector3(550, 3, -38), Color(.78, .76, .70)); k.call(Vector3(6, 15, 6), Vector3(557, 7.5, -38), Color(.74, .72, .66)); k.call(Vector3(8, .5, 8), Vector3(557, 18.6, -38), Color(.16, .30, .42)); for q in 19: k.call(Vector3(.12, .9, .12), Vector3(105 + q * 45, .45, -100), Color(.9, .7, .1)); k.call(Vector3(.12, .9, .12), Vector3(105 + q * 45, .45, -136), Color(.9, .7, .1))
+	for q in 19: k.call(Vector3(.12, .9, .12), Vector3(105 + q * 45, .45, -100), Color(.9, .7, .1)); k.call(Vector3(.12, .9, .12), Vector3(105 + q * 45, .45, -136), Color(.9, .7, .1))
 	var mm := ShaderMaterial.new(); mm.shader = load("res://golge/esya.gdshader"); mm.set_shader_parameter("tur", 0); mm.set_shader_parameter("pur", .6); _tek(s.commit(), mm, true)
-	var cs := SurfaceTool.new(); var cb := BoxMesh.new(); cb.size = Vector3(7, 2.6, 7); cs.append_from(cb, 0, Transform3D(Basis(), Vector3(557, 17, -38))); cb = BoxMesh.new(); cb.size = Vector3(18, 2, .2); cs.append_from(cb, 0, Transform3D(Basis(), Vector3(549, 3.4, -44.05))); var cm := ShaderMaterial.new(); cm.shader = load("res://golge/esya.gdshader"); cm.set_shader_parameter("tur", 6); _tek(cs.commit(), cm, true)
-	_cit(); _apron()
-	var l := Label3D.new(); l.text = "YALIKENT HAVAALANI"; l.font = load("res://yazi/barlow-condensed-latin-700-normal.woff2"); l.font_size = 160; l.pixel_size = .012; l.outline_size = 0; l.modulate = Color(.95, .93, .87); l.position = Vector3(470, 7., -27.9); add_child(l)
+	_cit(); _apron(); _yapi()
+	var l := Label3D.new(); l.text = "YALIKENT HAVAALANI"; l.font = load("res://yazi/barlow-condensed-latin-700-normal.woff2"); l.font_size = 160; l.pixel_size = .012; l.outline_size = 0; l.modulate = Color(.95, .93, .87); l.position = Vector3(470, 8.6, -26.5); add_child(l)
+## Model Üretme yapıları ve eşyaları (model/y): [ad, yer, dönüş, menzil]. Yükseklik kumsalda Dogal.yer ile. Çarpışma: yapi_kutu()
+const YAPI := [["binalar/hangar", Vector3(470, 0, -40), PI, 0.], ["binalar/havaalani_terminali", Vector3(560, 0, -36), PI, 0.], ["binalar/kontrol_kulesi", Vector3(602, 0, -34), PI, 0.], ["binalar/itfaiye_binasi", Vector3(632, 0, -33), PI, 400.], ["binalar/tamirhane", Vector3(428, 0, -32), PI, 300.],
+	["esyalar/arac_lifti", Vector3(428, 0, -41), PI, 120.], ["esyalar/lastik_rafi", Vector3(421.5, 0, -27.5), PI, 90.],
+	["binalar/vapur_iskelesi", Vector3(1004, 0, 524), PI / 2, 600.], ["binalar/deniz_feneri", Vector3(1018, 0, 496), 0., 0.], ["binalar/cankurtaran_kulesi", Vector3(1010, 0, 430), PI / 2, 350.], ["binalar/plaj_bari", Vector3(990, 0, 380), PI / 2, 300.],
+	["esyalar/atm", Vector3(486, .145, 423.6), 0., 70.], ["esyalar/meyve_tezgahi", Vector3(242, .145, 163.4), 0., 80.], ["esyalar/bufe", Vector3(492, .145, 300), -PI / 4, 120.], ["esyalar/simit_arabasi", Vector3(468, .145, 300), PI / 4, 80.],
+	["esyalar/cay_masasi", Vector3(494.5, .145, 304.5), 0., 60.], ["esyalar/cay_masasi", Vector3(497.5, .145, 302), PI / 2, 60.], ["esyalar/cay_masasi", Vector3(299, .145, 620), PI / 3, 60.], ["esyalar/bufe", Vector3(300, .145, 616), PI, 120.],
+	["esyalar/trafik_konisi", Vector3(458, 0, -56), 0., 70.], ["esyalar/trafik_konisi", Vector3(464, 0, -56.5), 0., 70.], ["esyalar/trafik_konisi", Vector3(476, 0, -56.5), 0., 70.], ["esyalar/trafik_konisi", Vector3(482, 0, -56), 0., 70.]]
+## yapıların yerel ölçüsü: [en x, derinlik z, en küçük x, en küçük z] (model/y, düğüm dönüşümleriyle ölçüldü)
+const OLCU := {"binalar/hangar": [29.12, 26.93, -14.56, -13.34], "binalar/havaalani_terminali": [46.5, 24.32, -23.25, -11.06], "binalar/kontrol_kulesi": [13.44, 11.09, -5.54, -5.54], "binalar/itfaiye_binasi": [17.11, 13.52, -7.31, -6.12], "binalar/tamirhane": [12.56, 10.48, -6.28, -4.98],
+	"binalar/vapur_iskelesi": [26., 18.66, -13., -9.46], "binalar/deniz_feneri": [7.5, 8.2, -3.75, -3.75], "binalar/cankurtaran_kulesi": [4.36, 6.49, -1.9, -2.25], "binalar/plaj_bari": [8.3, 6.7, -4.15, -3.35],
+	"esyalar/atm": [.89, .81, -.44, -.4], "esyalar/meyve_tezgahi": [2.64, 1.52, -1.32, -.6], "esyalar/bufe": [3.36, 3.53, -1.68, -1.4], "esyalar/simit_arabasi": [1.6, 1.25, -.8, -.68], "esyalar/arac_lifti": [3.88, 1.98, -1.9, -.99], "esyalar/lastik_rafi": [2.59, .65, -1.3, -.32]}
+static func yapi_yer(e: Array) -> Vector3:
+	var p: Vector3 = e[1]; if p.x > 960: p.y = maxf(Dogal.yer(p.x, p.z), .05) # kumsalda
+	return p
+## yapıların çarpışma kutuları (dönüş 90 derecenin katı); hangar ve kule kapısı açık bırakılmaz, kutu bütün
+static func yapi_kutu() -> Array:
+	var L := []
+	for e in YAPI:
+		if not OLCU.has(e[0]): continue
+		var o: Array = OLCU[e[0]]; var p := yapi_yer(e); var a := AABB()
+		for c in [Vector3(o[2], 0, o[3]), Vector3(o[2] + o[0], 0, o[3] + o[1]), Vector3(o[2], 0, o[3] + o[1]), Vector3(o[2] + o[0], 0, o[3])]:
+			var w: Vector3 = Basis(Vector3.UP, e[2]) * c + p; a = AABB(w, Vector3.ZERO) if a.size == Vector3.ZERO and a.position == Vector3.ZERO else a.expand(w)
+		L.append({x = a.position.x, z = a.position.z, w = a.size.x, d = a.size.z, h = 3.})
+	return L
+func _yapi() -> void:
+	for e in YAPI: _model("y/" + e[0], yapi_yer(e), e[2], e[3])
 ## apron eşyaları: bagaj arabaları, kargo kutuları, forklift, dubalar. Çarpışma: apron_kutu()
 const APRON := {araba = [Vector3(444, 0, -63), Vector3(448, 0, -63), Vector3(452, 0, -63), Vector3(642, 0, -64)], kutu = [Vector3(505, 0, -62), Vector3(506.1, 0, -62), Vector3(505.5, .874, -62), Vector3(505, 0, -63.1), Vector3(530, 0, -60)], forklift = [Vector3(509, 0, -61.5)]}
 static func apron_kutu() -> Array:
