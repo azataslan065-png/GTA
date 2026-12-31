@@ -2,8 +2,10 @@ extends Control
 ## Açılış sırası: AZAT GAMES videosu → kapaklı giriş ekranı → oyun. Şehir video oynarken arkada yüklenir; video bitene kadar ekranda başka bir şey yok, yükleme yazısı ya da çubuğu gösterilmez (AZAT, 31.12).
 const LAC := Color("0e2a47"); const EMA := Color("f3efe4"); const SARI := Color("f2b632")
 var vid := VideoStreamPlayer.new(); var kap := TextureRect.new(); var kat := CanvasLayer.new(); var kok := Control.new(); var dug := VBoxContainer.new(); var cub := ProgressBar.new(); var yz := Label.new(); var ana; var asama := 0; var sure := 0.; var F: Font; var kay: Control
+var onceki := "" ## önceki açılış kapandığında hangi adımdaydı (user://son_adim.txt); telefonda çökme olursa Ayarlar'da görünür
 func _ready() -> void:
-	set_anchors_and_offsets_preset(PRESET_FULL_RECT); ResourceLoader.load_threaded_request("res://veri/dunya.scn", "", true); ResourceLoader.load_threaded_request("res://ana.tscn")
+	if FileAccess.file_exists("user://son_adim.txt"): onceki = FileAccess.get_file_as_string("user://son_adim.txt").strip_edges()
+	iz("açılış videosu"); set_anchors_and_offsets_preset(PRESET_FULL_RECT); ResourceLoader.load_threaded_request("res://veri/dunya.scn", "", true); ResourceLoader.load_threaded_request("res://ana.tscn")
 	F = load("res://yazi/barlow-condensed-latin-700-normal.woff2"); F.fallbacks = [load("res://yazi/barlow-condensed-latin-ext-700-normal.woff2")]
 	kat.layer = 20; add_child(kat); kok.set_anchors_and_offsets_preset(PRESET_FULL_RECT); kat.add_child(kok)
 	kap.texture = load("res://giris/kapak.webp"); kap.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; kap.stretch_mode = TextureRect.STRETCH_SCALE; kok.add_child(kap)
@@ -14,6 +16,12 @@ func _ready() -> void:
 	for c in [cub, yz, dug]: kok.add_child(c); c.visible = false
 	dug.add_theme_constant_override("separation", 12); _dugme("Şehre çık", _basla, true); _dugme("Ayarlar", func(): ana.hud.ayar_ac()); _dugme("Kaynaklar", _kaynak); _dugme("Çıkış", func(): get_tree().quit()); _boyut()
 	if "--cek-giris" in OS.get_cmdline_user_args(): _cek()
+func iz(adim: String) -> void:
+	var f := FileAccess.open("user://son_adim.txt", FileAccess.WRITE)
+	if f: f.store_string(adim); f.close()
+func _notification(n: int) -> void:
+	if n == NOTIFICATION_APPLICATION_PAUSED or n == NOTIFICATION_WM_CLOSE_REQUEST: iz("temiz")
+	elif n == NOTIFICATION_APPLICATION_RESUMED: iz("oyunda" if asama == 4 else "giriş ekranı")
 func _boyut() -> void:
 	var s := kok.get_viewport_rect().size; var v := 1920. / 840.; var w := minf(s.x, s.y * v); vid.size = Vector2(w, w / v); vid.position = (s - vid.size) / 2
 	var o := maxf(s.x / 1920., s.y / 1080.); kap.size = Vector2(1920, 1080) * o; kap.position = Vector2((s.x - kap.size.x) / 2, minf(0, maxf(s.y - kap.size.y, -52 * o)))
@@ -31,16 +39,16 @@ func _process(dt: float) -> void:
 	sure += dt; if asama == 0 and sure > 12: _kapak()
 	if asama != 1: return
 	var d := ResourceLoader.load_threaded_get_status("res://veri/dunya.scn")
-	if d == ResourceLoader.THREAD_LOAD_LOADED: asama = 2; _kur()
+	if d == ResourceLoader.THREAD_LOAD_LOADED: asama = 2; iz("şehir kuruluyor"); _kur()
 	elif d == ResourceLoader.THREAD_LOAD_FAILED and not yz.visible: yz.text = "Şehir yüklenemedi. Uygulamayı kapatıp yeniden aç."; yz.visible = true
 func _kur() -> void:
 	await get_tree().process_frame
 	ana = (ResourceLoader.load_threaded_get("res://ana.tscn") as PackedScene).instantiate(); ana.giris = self; add_child(ana)
 	for i in 5: await get_tree().process_frame
-	get_viewport().disable_3d = true; dug.visible = true; dug.modulate.a = 0; create_tween().tween_property(dug, "modulate:a", 1., .4); asama = 3; (dug.get_child(0) as Button).grab_focus()
+	iz("giriş ekranı"); get_viewport().disable_3d = true; dug.visible = true; dug.modulate.a = 0; create_tween().tween_property(dug, "modulate:a", 1., .4); asama = 3; (dug.get_child(0) as Button).grab_focus()
 func _basla() -> void:
 	if asama != 3: return
-	asama = 4; get_viewport().disable_3d = false; ana.basla = true; dug.visible = false; var t := create_tween(); t.tween_interval(.12); t.tween_property(kok, "modulate:a", 0., .5); t.tween_callback(func(): kok.visible = false)
+	asama = 4; iz("oyunda"); get_viewport().disable_3d = false; ana.basla = true; dug.visible = false; var t := create_tween(); t.tween_interval(.12); t.tween_property(kok, "modulate:a", 0., .5); t.tween_callback(func(): kok.visible = false)
 func don() -> void: ana.basla = false; kok.visible = true; kok.modulate.a = 1; dug.visible = true; dug.modulate.a = 1; asama = 3; get_viewport().disable_3d = true
 func _kaynak() -> void:
 	if kay: kay.queue_free(); kay = null; return

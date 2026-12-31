@@ -177,11 +177,14 @@ func isler() -> void:
 	b("polis: aranırken polis yanında durursan teslim olursun", o.aranma == 0 and o.para == 760 and o.ben.klip == "teslim_ol", [o.aranma, o.para, o.ben.klip]); pc.visible = false; pc.ai.on = false; o.para = 500; await bas([], 1.)
 	# yeni insanlar (4. adım): 14 tür yerinde; yakındayken hareket eder, yürüyen yürür, oturan kalkmaz, uzakta durur
 	var sk4 = o.sakin; var tr4 := {}; for h in sk4.S: tr4[h.tur] = true
-	var yy4: Dictionary = sk4.S.filter(func(h): return h.kip == "yuru")[0]; o.yer = yy4.n.position + Vector3(0, 0, 4); var y04: Vector3 = yy4.n.position; var ot4: Dictionary = sk4.S.filter(func(h): return h.kip == "otur")[0]
+	o.yer = Vector3(100, .145, 900); await bas([], .3); var bos4: int = sk4.yuklu() # uzaktakiler belleğe yüklenmez
+	var yy4: Dictionary = sk4.S.filter(func(h): return h.kip == "yuru")[0]; o.yer = yy4.p + Vector3(0, 0, 4); await bas([], .2); var y04: Vector3 = yy4.n.position; var ot4: Dictionary = sk4.S.filter(func(h): return h.kip == "otur")[0]
 	await bas([], 1.5); var yu4: float = yy4.n.position.distance_to(y04); var ca4: bool = yy4.ap.is_playing() and yy4.ap.current_animation in ["yuru", "dur", "telefon", "bakin"]
-	o.yer = ot4.n.position + Vector3(0, 0, 4); await bas([], 3.); var ok4: bool = ot4.ap.current_animation == "bankta_otur" and ot4.ap.current_animation_position < 4.3
-	o.yer = Vector3(448, 0, 448); await bas([], .2); var uz4: bool = not ot4.ap.active
-	b("insan: 14 yeni insan yerinde, yürüyen yürür, bankta oturan kalkmaz, uzakta durur", tr4.size() == 14 and yu4 > .8 and ca4 and ok4 and uz4, [tr4.size(), snappedf(yu4, .1), ca4, ok4, uz4])
+	o.yer = ot4.p + Vector3(0, 0, 4); await bas([], 3.); var ok4: bool = ot4.ap.current_animation == "bankta_otur" and ot4.ap.current_animation_position < 4.3
+	var ot4n: Node3D = ot4.n; o.yer = ot4.p + Vector3(0, 0, 120); await bas([], .2); var uz4: bool = not ot4.ap.active
+	o.yer = Vector3(100, .145, 900); await bas([], .3); uz4 = uz4 and ot4.n == null and not is_instance_valid(ot4n) and sk4.yuklu() <= bos4
+	o.yer = ot4.p + Vector3(0, 0, 4); await bas([], .3); uz4 = uz4 and ot4.n != null and ot4.ap.current_animation == "bankta_otur"
+	b("insan: 14 yeni insan yerinde, yürüyen yürür, bankta oturan kalkmaz, uzakta durur, çok uzaktakiler bellekten atılır ve dönünce gelir", tr4.size() == 14 and bos4 == 0 and yu4 > .8 and ca4 and ok4 and uz4, [tr4.size(), bos4, snappedf(yu4, .1), ca4, ok4, uz4])
 	# APK'ya girmeyen dosyaya bağlı sahne kalmasın (6. APK'da dunya.scn, dışarıda bırakılan kargokutu.glb yüzünden yüklenemedi)
 	var cf4 := ConfigFile.new(); cf4.load("res://export_presets.cfg"); var dis4: PackedStringArray = []
 	for f4 in str(cf4.get_value("preset.0", "exclude_filter", "")).split(","):
@@ -193,6 +196,10 @@ func isler() -> void:
 		if g4.ends_with(".gd"):
 			for m4 in rx4.search_all(FileAccess.get_file_as_string("res://kod/" + g4)):
 				bak4.append(m4.get_string(1))
+			for m4 in RegEx.create_from_string("\"res://([a-z0-9_/]+)/%s\\.([a-z0-9]+)\"").search_all(FileAccess.get_file_as_string("res://kod/" + g4)):
+				if m4.get_string(1) != "model": # model/%s türleri aşağıda tek tek eklenir
+					for f4 in DirAccess.get_files_at("res://" + m4.get_string(1)):
+						if f4.get_extension() == m4.get_string(2): bak4.append("res://%s/%s" % [m4.get_string(1), f4])
 			for m4 in RegEx.create_from_string("_model\\(\"([a-z0-9_/]+)\"").search_all(FileAccess.get_file_as_string("res://kod/" + g4)):
 				bak4.append("res://model/%s.glb" % m4.get_string(1))
 			for m4 in RegEx.create_from_string("_ekle\\(\"[a-z]+\", \"([a-z0-9_/]+)\"").search_all(FileAccess.get_file_as_string("res://kod/" + g4)):

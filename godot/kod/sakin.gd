@@ -2,7 +2,9 @@ class_name Sakinler extends Node3D
 ## Model Üretme'nin 14 insanı (model/y/insanlar, Mixamo iskeleti) kendi yerlerinde: karakol önünde kelepçeleme,
 ## hastane önünde kalp masajı, büfede esnaf, parkta bankta oturan yaşlılar, kaldırımda yürüyenler, kumsalda plajcı.
 ## Hareketler insan/hareket_m.res (sinama/hareket_ters.gd); kalça konumu her türün boyuna ölçeklenir.
-## Oyuncu uzaktayken gizlenir, hareketi durur.
+## Oyuncu uzaktayken gizlenir, hareketi durur; 240 m'den uzaktakiler bellekten atılır, 170 m'ye gelince yüklenir (7. APK telefonda bellek yüzünden kapandı).
+const YUKLE := 170.
+const AT := 240.
 const REF_KALCA := .985719
 const YURU_HIZ := 1.25
 ## [tür, kip, yer, dönüş, ek]; kip: dur (ek: sırayla oynanan klipler), yuru (ek: dönüş noktası), otur, sahne (ek: klip)
@@ -29,26 +31,36 @@ static func kutuphane(tur: String, kalca: float) -> AnimationLibrary:
 		L.add_animation(ad, A)
 	_kut[tur] = L; return L
 func _ready() -> void:
-	for e in YER: _ekle(e)
+	for e in YER:
+		var p: Vector3 = e[2]
+		if p.x > 960: p.y = maxf(Dogal.yer(p.x, p.z), .05)
+		S.append({tur = e[0], kip = e[1], n = null, ap = null, ek = e[4], t = randf() * 5, i = 0, a = p, b = e[4] if e[1] == "yuru" else p, yon = 1, bek = 0., p = p, r = e[3]})
 	hasta = Kisi.yap(0); add_child(hasta); hasta.renk(Insanlar.renk()); hasta.position = Vector3(608.3, .145, 239.1); hasta.rotation.y = PI; hasta.oyna("dus_on", false, 6., .01) # kalp masajı yapılan yaralı
-func _ekle(e: Array) -> void:
-	var n: Node3D = load("res://model/y/insanlar/%s.glb" % e[0]).instantiate(); add_child(n); var p: Vector3 = e[2]
-	if p.x > 960: p.y = maxf(Dogal.yer(p.x, p.z), .05)
-	n.position = p; n.rotation.y = e[3]
+func yuklu() -> int:
+	return S.filter(func(h): return h.n != null).size()
+func _kur(h: Dictionary) -> void:
+	var n: Node3D = load("res://model/y/insanlar/%s.glb" % h.tur).instantiate(); add_child(n); n.position = h.p; n.rotation.y = h.r
 	var sk: Skeleton3D = n.find_children("*", "Skeleton3D", true, false)[0]; var ap := AnimationPlayer.new(); sk.get_parent().add_child(ap)
-	ap.add_animation_library("", kutuphane(e[0], sk.get_bone_global_rest(sk.find_bone("Hips")).origin.y))
+	ap.add_animation_library("", kutuphane(h.tur, sk.get_bone_global_rest(sk.find_bone("Hips")).origin.y))
 	for g in n.find_children("*", "MeshInstance3D", true, false): (g as MeshInstance3D).visibility_range_end = 150.
-	var h := {tur = e[0], kip = e[1], n = n, ap = ap, ek = e[4], t = randf() * 5, i = 0, a = p, b = e[4] if e[1] == "yuru" else p, yon = 1, bek = 0.}
-	match e[1]:
-		"dur": ap.play(e[4][0]); h.t = randf_range(5, 10)
+	h.n = n; h.ap = ap; h.bek = 0.
+	match h.kip:
+		"dur": ap.play(h.ek[h.i]); h.t = randf_range(5, 10)
 		"otur": ap.play("bankta_otur"); ap.seek(randf_range(1.8, 3.5), true)
-		"sahne": ap.play(e[4]); ap.seek(randf() * 1.5, true)
+		"sahne": ap.play(h.ek); ap.seek(randf() * 1.5, true)
 		"yuru": ap.play("yuru"); ap.speed_scale = YURU_HIZ / float(Kisi._olc.e.yuru.adim)
-	S.append(h)
+func _at(h: Dictionary) -> void:
+	h.p = h.n.position; h.r = h.n.rotation.y; h.n.queue_free(); h.n = null; h.ap = null
 func ilerle(dt: float) -> void:
 	var p: Vector3 = o.yer
 	for h in S:
-		var n: Node3D = h.n; var d := Vector2(n.position.x - p.x, n.position.z - p.z).length(); var ap: AnimationPlayer = h.ap
+		var q: Vector3 = h.n.position if h.n else h.p; var d := Vector2(q.x - p.x, q.z - p.z).length()
+		if h.n == null:
+			if d < YUKLE: _kur(h)
+			else: continue
+		elif d > AT:
+			_at(h); continue
+		var n: Node3D = h.n; var ap: AnimationPlayer = h.ap
 		n.visible = d < 160.; ap.active = d < 90.
 		if not ap.active: continue
 		match h.kip:
