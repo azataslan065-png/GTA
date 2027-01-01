@@ -16,6 +16,6 @@ void fragment(){
 	vec3 Vt=vec3(dot(V,T),V.y,-abs(dot(V,yuzN)));
 	Cep K=cephe(UV,olcu,ozl.x,ozl.y,duvar,Vt,ozl.zw,gece);
 	bool bz=any(isnan(K.c))||any(isnan(K.e))||isnan(K.r)||any(isnan(K.n));if(bz){K.c=duvar;K.e=vec3(0.);K.r=.9;K.n=vec3(0.,0.,1.);K.cam=0.;K.ao=1.;}
-	ALBEDO=max(K.c,vec3(0.));ROUGHNESS=clamp(K.r,.04,1.);METALLIC=0.;SPECULAR=mix(.35,.6,K.cam);AO=K.ao;AO_LIGHT_AFFECT=.4;EMISSION=clamp(K.e,vec3(0.),vec3(8.));
+	ALBEDO=max(K.c,vec3(0.));ROUGHNESS=clamp(K.r,.04,1.);METALLIC=0.;SPECULAR=mix(.35,.6,K.cam);AO=clamp(K.ao,0.,1.);AO_LIGHT_AFFECT=.4;ALBEDO*=mix(.62,1.,smoothstep(0.,.35,UV.y));EMISSION=clamp(K.e,vec3(0.),vec3(8.))+ALBEDO*vec3(1.,.66,.36)*(gece*.16*exp(-max(UV.y-1.,0.)*.42)*(1.-.6*K.cam));
 	vec3 n=normalize(T*K.n.x+vec3(0.,1.,0.)*K.n.y+yuzN*max(K.n.z,.05));NORMAL=normalize((VIEW_MATRIX*vec4(n,0.)).xyz);
 }

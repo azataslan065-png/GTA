@@ -2,7 +2,7 @@ shader_type spatial;
 render_mode cull_disabled;
 #include "ortak.gdshaderinc"
 #include "kiyi.gdshaderinc"
-global uniform float zaman;uniform sampler2D n1:hint_normal,filter_linear_mipmap_anisotropic,repeat_enable;
+global uniform float zaman;global uniform vec3 ufuk:source_color;uniform sampler2D n1:hint_normal,filter_linear_mipmap_anisotropic,repeat_enable;
 varying vec3 w;varying vec3 nd;
 void vertex(){vec3 q=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;float d=dip(q.xz),uz=distance(q.xz,CAMERA_POSITION_WORLD.xz);float so=smoothstep(-.3,4.,d)*(1.-smoothstep(180.,520.,uz));float y=0.;vec3 n=vec3(0.,1.,0.);
 	vec4 D[4]=vec4[4](vec4(.86,.5,41.,.24),vec4(.98,-.2,27.,.14),vec4(.6,.8,17.,.08),vec4(.93,.36,9.5,.035));
@@ -15,4 +15,4 @@ void fragment(){vec2 p=w.xz;if(p.x<966.)discard;float uz=distance(CAMERA_POSITIO
 	vec3 der=mix(vec3(.006,.045,.052),vec3(.004,.022,.036),smoothstep(2.,14.,d))+vec3(0.,.03,.026)*exp(-d*.12);vec3 r=mix(der,kr_,em);
 	float ky=kum(p.y),xs=p.x-kiyix(p.y),f=xs*.30+t*.85+sin(p.y*.031)*1.4+sin(p.y*.083)*.5,k1=fb(p*.9+vec2(t*.12,0.)),k2=vn(p*5.+t*.3)*.5+vn(p*11.)*.5;float kn=ky*smoothstep(24.,2.,xs)*smoothstep(.72,.98,.5+.5*sin(f)+.15*(k1-.5)),ar=ky*smoothstep(15.,-1.,xs)*smoothstep(0.,.9,.5+.5*sin(f-1.1))*.62,su=smoothstep(.45,0.,d)*.85;
 	float ko=clamp(max(max(kn,ar*smoothstep(.32,.62,k1)),su*smoothstep(.25,.55,k1)),0.,1.);ko*=smoothstep(1.-ko,1.35-ko,k2*.55+k1*.55);
-	ALBEDO=mix(r,vec3(.56,.60,.61),ko*.82);ROUGHNESS=mix(mix(.05,.16,smoothstep(20.,420.,uz)),.75,ko);SPECULAR=.38;NORMAL=normalize((VIEW_MATRIX*vec4(mix(n,vec3(0.,1.,0.),ko*.3),0.)).xyz);}
+	ALBEDO=mix(r,vec3(.56,.60,.61),ko*.82);ROUGHNESS=mix(mix(.05,.16,smoothstep(20.,420.,uz)),.75,ko);SPECULAR=.38;FOG=vec4(ufuk,smoothstep(700.,5400.,uz)*.94);NORMAL=normalize((VIEW_MATRIX*vec4(mix(n,vec3(0.,1.,0.),ko*.3),0.)).xyz);}

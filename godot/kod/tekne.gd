@@ -17,6 +17,9 @@ static func yap_(t: String) -> Tekne:
 	for m in s.find_children("*", "MeshInstance3D", true, false):
 		var b: AABB = (Tasit._yerel(m, s) if t in YENI else m.transform) * m.mesh.get_aabb(); m.lod_bias = 5.
 		if String(m.name).begins_with("pervane"): u.perv.append(m)
+		for q in m.mesh.get_surface_count():
+			var y := m.mesh.surface_get_material(q) as BaseMaterial3D
+			if y and y.resource_name.ends_with("sails"): var ym := ShaderMaterial.new(); ym.shader = load("res://golge/yelken.gdshader"); ym.set_shader_parameter("t", y.albedo_texture); m.set_surface_override_material(q, ym)
 		if ilk: k = b; ilk = false
 		else: k = k.merge(b)
 	u.boy = k.size.z; u.en = k.size.x; u.orta = k.get_center(); u.km = ShaderMaterial.new(); u.km.shader = Shader.new()

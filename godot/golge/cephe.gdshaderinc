@@ -11,7 +11,7 @@ to=floor(to*4096.+.5)/4096.+.00007;
 D=floor(D*256.+.5)/256.;
 float nb=floor(bk.x+.5),nf=floor(bk.y+.5),bw=D.x/nb,kz=tip>2.5?3.0:3.6,fh=(D.y-kz)/max(nf-1.,1.);
 bool dk=q.y<kz;
-bool dkv=fract(tip)>.1;
+bool dkv=fract(tip)>.1;bool dv2=dk&&dkv;
 tip=floor(tip);
 float gr_=tip>.5&&tip<1.5?hc0(q.x,bw):floor(q.x/bw*.5);
 float dt=mod(gr_*3.+floor(to*97.),8.);
@@ -79,7 +79,7 @@ float t=min(t0.x<0.?9.:t0.x,t0.y<0.?9.:t0.y);
 bool xs=(t0.x<0.?9.:t0.x)<(t0.y<0.?9.:t0.y);
 nn=xs?vec3(-sign(V.x),0.,.15):vec3(0.,-sign(V.y),.15);
 cc=renk*(xs?.80:V.y>0.?.55:.9);
-ao=mix(1.,.55,t);
+ao=mix(1.,.55,clamp(t,0.,1.));
 rr=.9;
 cm=0.;
 }
@@ -106,12 +106,12 @@ if(t==t3.y)du_=d.y>0.?vec3(.62):vec3(.22,.15,.10);
 if(t==t3.z){du_*=1.-.55*kut(h.x,bw*rs.x*.6+.3,bw*rs.x*.6+1.4,.05)*kut(h.y,.0,1.1+rs.y,.05);
 du_=mix(du_,vec3(.5,.42,.3),kut(h.x,bw*.6,bw*.6+.8,.03)*kut(h.y,1.4,2.,.03)*step(.6,rs.y));
 }float der_=h.z/4.2;
-ic=mix(mix(dk?.54:.38,dk?.18:.12,der_),mix(.16,.035,der_),gece); // gündüz iç mekân görünür
+ic=mix(mix(dv2?.34:.26,dv2?.12:.08,der_),mix(.16,.035,der_),gece); // gündüz iç mekân görünür
 od=du_;
 
-    float lamb=step(dk?.30:mix(.80,.52,gece),dk?h1(vec2(floor(hc.x*.5),to*31.)):rs.x)*gece;
+    float lamb=step(dv2?.30:mix(.80,.52,gece),dv2?h1(vec2(floor(hc.x*.5),to*31.)):rs.x)*gece;
 vec3 lr=mix(vec3(1.,.66,.34),vec3(.92,.92,1.),step(.78,rs.y));
-if(dk){lr=mix(vec3(1.,.83,.62),vec3(.96,.96,1.),step(.62,rs.y));
+if(dv2){lr=mix(vec3(1.,.83,.62),vec3(.96,.96,1.),step(.62,rs.y));
 float a=t==t3.z?h.x:h.z,g1=h1(vec2(gr_,to*13.));
 bool arka=t==t3.z;
 vec3 dv_;
@@ -161,11 +161,11 @@ od=mix(od,kr*(.7+.3*sin(a*44.)),m*step(.1,fract(a/1.8)));
 }}
      lamb*=.65+.7*g1;
 }float yay=exp(-length(h-vec3(bw*.5,ky*.9,2.))*.42)*2.2+.25;
-ee=od*lr*lamb*yay*(dk?.62:.85);
+ee=od*lr*lamb*yay*(dv2?.62:.85);
 
     float pr_=rs.y,ps=0.;
 vec3 pc=mix(vec3(.72,.69,.62),vec3(.5,.47,.42),h1(oc+to*3.));
-if(!dk){float ac=.12+.5*fract(rs.x*7.);
+if(!dv2){float ac=.12+.5*fract(rs.x*7.);
 ps=max(kut(f.x,-1.,w.x*ac*.5,fw),kut(f.x,w.x*(1.-ac*.5),99.,fw))*step(.35,pr_);
 if(pr_>.86)ps=1.;
 float st=step(.55,fract(rs.y*9.))*step(w.y*(1.-.75*fract(rs.x*13.)),f.y);
@@ -177,7 +177,7 @@ if(st>.5)pc=vec3(.66,.65,.62)*(.9+.1*step(.5,fract(f.y*16.)));
     cc=mix(od*ic,pc*.20,ps);
 ee=mix(ee,pc*lr*lamb*.42,ps);
 }
-   if(dk&&dt>6.5){float oy=fract(f.y/.09);
+   if(dv2&&dt>6.5){float oy=fract(f.y/.09);
 cc=vec3(.40,.41,.42)*(.72+.28*smoothstep(0.,.5,oy)*smoothstep(1.,.6,oy))*(.8+.2*vn(f*vec2(1.,6.)+to*9.));
 ee=vec3(0.);
 ce=1.;
@@ -188,7 +188,7 @@ cc=vec3(.58,.57,.54)*(.75+.25*smoothstep(0.,.6,oy));
 ee=vec3(0.);
 ce=1.;
 cr=cc;
-}}float fr=pow(1.-clamp(-V.z,0.,1.),3.)*.55+.05; cc+=mix(vec3(.46,.52,.58),vec3(.30,.31,.30),smoothstep(-.1,.25,-V.y))*fr*(1.-.8*gece); // camda gök yansıması (sahte, düz)
+}}float fr=pow(1.-clamp(-V.z,0.,1.),3.)*.55+.10; cc+=mix(vec3(.46,.52,.58),vec3(.30,.31,.30),smoothstep(-.1,.25,-V.y))*fr*(1.-.8*gece); // camda gök yansıması (sahte, düz)
 cc=mix(cc,cr,ce);
 ee*=1.-ce;
 rr=mix(.05,.5,ce);

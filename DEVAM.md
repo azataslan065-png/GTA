@@ -1,4 +1,12 @@
-SIRA: Claude (01.01.2027 13:16)
+SIRA: Claude (01.01.2027 14:31)
+
+## 14. APK (01.01.2027 14:23)
+- **13. APK telefonda AÇILDI** (AZAT, 13:33): ilk 30-40 sn 30 FPS, sonra ortalama 60 FPS. Kapanma konusu kapandı.
+- **İlk yavaşlık:** çizim programları ilk kullanımda arkada derleniyor (ölçüm: girişten önce 63 → şimdi 99'u hazır). `giris._isit()`: kapak ekranının arkasında 5 yer (gündüz/gece, sahil, havaalanı) çizdirilir, akıcılık yerleşene ya da 45 sn'ye kadar sürer; "İlk açılış hazırlığı" çubuğu. Düğme bu sırada da çalışır. Ölçüm aracı: sinama/isinma.gd. Telefonda etkisi denenmedi.
+- **Uzman eleştirisi (alt ajan, 10 madde), hepsi işlendi:** pencere kenarındaki siyah noktalar (cephe ao), fosforlu uzak ağaçlar (kart), lacivert gölge (ana._hava ortam ışığı), düz evde dükkân rafı (dv2), lamba havuzundaki kum (huzme) + cephe altına sıcak ışık, balkon demiri (demir.gdshader, alpha to coverage), siyah yelkenler (yelken.gdshader), ayak altı temas lekesi (ana._leke), ufukta deniz-gök geçişi (deniz FOG + `ufuk` global), apron derzleri (pist).
+- **Kalan zayıf yönler:** lamba ışığı hâlâ yol rengini değil kendi rengini ekliyor (şerit çizgisi havuzda soluk); TAA ve SSAO mobil çizicide yok; hareket bulanıklığı yok; uzaktaki halatlar noktalı; koşarken kollar fazla açık; gölge kenarı uzakta testere dişli; cepheler çoğunlukla beyaz-lila.
+- Sınama 214/214, tanı ve ekran okuyucu denemesi temiz.
+
 
 ## Telefondaki kapanmanın nedeni BULUNDU, 13. APK (01.01.2027 13:14)
 - **Telefondan gelen kayıt (12. tanı APK'sı, SM-S721B, Xclipse 940, Vulkan 1.3):** SIGABRT, "TreeUpdate includes 6 nodes which are neither in the current tree nor a child of another node", kapandığı yer "şehir standart". Ekran kartı ya da bellek değil.

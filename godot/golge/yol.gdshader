@@ -14,7 +14,7 @@ void fragment(){
 	bool kav=a.x<Y&&a.y<Y;float ay=abs(y)-Y;
 	vec3 r=mix(texture(ar,P/2.3).rgb,texture(ar,mat2(vec2(.8,.6),vec2(-.6,.8))*P/3.1).rgb,smoothstep(.4,.6,fb(P*.17)));
 	vec3 r2=texture(br,P/2.7).rgb;float yk=smoothstep(.55,.72,fb(P*.045+9.));
-	vec3 c=mix(r,r2,yk*.7);float L=dot(c,vec3(.33));c=mix(vec3(L),c,.45)*mix(.72,1.05,fb(P*.09))*mix(.88,1.08,fb(P*.7+4.))*.62;
+	vec3 c=mix(r,r2,yk*.7);float L=dot(c,vec3(.33));c=mix(vec3(L),c,.45)*mix(.72,1.05,fb(P*.09))*mix(.88,1.08,fb(P*.7+4.))*.76;
 	c*=1.-.20*smoothstep(.62,.74,fb(P*.33+31.))*smoothstep(.45,.6,fb(P*1.7+2.));
 	float b=0.;float fx=max(fwidth(x),.004),fy=max(fwidth(y),.01);
 	if(!kav){

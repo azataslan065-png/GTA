@@ -1,9 +1,9 @@
 class_name Tani extends Node
 ## Telefondaki kapanmayı bulan tanı; yalnız önceki açılış kapandıysa devreye girer (gerek). 12. sürümde suçluyu buldu: dunya.scn içindeki aynı adlı ikiz düğümler + motorun ekran okuyucu parçası. Şehri parça parça çizdirir; her parçadan önce adını diske yazar.
 ## Uygulama o parçada kapanırsa sonraki açılışta parça kapatılır ve sıradakine geçilir. Yeni APK'da kayıtlar sıfırlanır.
-const SURUM := 13
+const SURUM := 14
 const DOSYA := "user://tani.json"
-const GOLGE := ["yol", "kaldirim", "cephe", "cati", "esya", "arac", "deniz", "kumsal", "yaprak", "kart", "huzme", "tepe", "pist", "cit", "kopuk", "kisi", "yaya"]
+const GOLGE := ["yol", "kaldirim", "cephe", "cati", "esya", "arac", "deniz", "kumsal", "yaprak", "kart", "huzme", "tepe", "pist", "cit", "kopuk", "kisi", "yaya", "demir", "yelken"]
 const AD := {"gl_compatibility": "OpenGL", "mobile": "Vulkan", "forward_plus": "Vulkan+"}
 const KURULUM := ["yeni binalar", "yeni araçlar", "yeni tekneler", "hayvanlar", "yeni insanlar"]
 const SADE := "shader_type spatial;\nvoid fragment(){ALBEDO=vec3(.55);ROUGHNESS=.9;}"

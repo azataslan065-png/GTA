@@ -54,6 +54,8 @@ var _g := ""
 func _hava() -> void:
 	var f := saat; var g := "gece" if f < 5 or f > 20.3 else ("aksam" if f < 7 or f > 18.2 else "gun"); var gy := g if yagmur == null or yagmur.siddet < .35 or g == "gece" else "kapali"; if gy != _g: _g = gy; gok.panorama = load("res://gok/%s.hdr" % gy)
 	var e := sin(clampf((f - 5.6) / 13.6, 0, 1) * PI); var el := maxf(e * 56, 12); var az := deg_to_rad(110 - (f - 5.6) / 13.6 * 200.); gunes.rotation = Vector3(-deg_to_rad(el), az, 0); var gc: bool = g == "gece"; gunes.light_color = Color(.55, .66, 1.) if gc else Color(1, lerpf(.62, .96, clampf(e * 2, 0, 1)), lerpf(.36, .88, clampf(e * 2, 0, 1))); gunes.light_energy = .12 if gc else lerpf(.5, 2.9, clampf(e * 1.6, 0, 1))
+	var gz := g == "gun"; cevre.adjustment_contrast = 1.06 if gz else 1.08; cevre.adjustment_saturation = 1.15 if gz else 1.18; cevre.ambient_light_color = Color(.92, .93, .92); cevre.ambient_light_sky_contribution = .84 if gz else 1.; cevre.ambient_light_energy = 1.42 if gz else 1.45 # gündüz gölgesi lacivert değil, sıcak gri
+	RenderingServer.global_shader_parameter_set("ufuk", {gun = Color(.47, .515, .58), aksam = Color(.60, .50, .56), gece = Color(.10, .12, .17)}[g] if gy != "kapali" else Color(.52, .55, .58))
 	cevre.sky_rotation = Vector3(0, az - 0.6, 0); cevre.tonemap_exposure = {gun = 1.18, aksam = .58, gece = 1.35}[g]; cevre.fog_density = {gun = .00045, aksam = .0006, gece = .0009}[g] + (yagmur.siddet * .0022 if yagmur else 0.); if yagmur: gunes.light_energy *= 1. - .72 * yagmur.siddet; RenderingServer.global_shader_parameter_set("gece", {gun = 0., aksam = .7, gece = 1.}[g])
 func zemin(x: float, z: float) -> float:
 	if icm and icm.ic != "": return .145
@@ -299,6 +301,20 @@ func _yayalar(dt: float) -> void:
 			elif (kare + e.k) % 2 == 0: q.adim(dt * 2, e.v)
 		else: L.append(e)
 	ins.yaz(L, kp)
+	_leke()
+## ayak altı temas gölgesi: gölgede bile kişi yere basar
+var _lk: MultiMesh
+func _leke() -> void:
+	if _lk == null:
+		var p := PlaneMesh.new(); p.size = Vector2(1.05, .85); _lk = MultiMesh.new(); _lk.transform_format = MultiMesh.TRANSFORM_3D; _lk.mesh = p; _lk.instance_count = 40
+		var q := ShaderMaterial.new(); q.shader = Shader.new(); q.shader.code = "shader_type spatial;render_mode unshaded,blend_mix,depth_draw_never,shadows_disabled,fog_disabled;void fragment(){float r=length(UV*2.-1.);ALBEDO=vec3(.01,.012,.016);ALPHA=pow(1.-min(r,1.),1.5)*.62;}"
+		var d := MultiMeshInstance3D.new(); d.multimesh = _lk; d.material_override = q; d.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; d.custom_aabb = AABB(Vector3(-200, -20, -200), Vector3(1700, 600, 1500)); add_child(d)
+	var n := 0
+	if ben.visible and not suda and arac == null and ucak == null and yer.y - zemin(yer.x, yer.z) < .6: var zy := zemin(yer.x, yer.z); _lk.set_instance_transform(0, Transform3D(Basis(), Vector3(yer.x, zy + .025, yer.z))); n = 1
+	for e in H:
+		if n >= 40: break
+		if e.ol <= 0 and Vector2(e.x - yer.x, e.z - yer.z).length_squared() < 900.: _lk.set_instance_transform(n, Transform3D(Basis(), Vector3(e.x, e.y + .025, e.z))); n += 1
+	_lk.visible_instance_count = n
 func _yaya_birak(e: Dictionary) -> void:
 	if e.get("kisi"): e.kisi.visible = false; e.kisi = null
 func _kamera(dt: float) -> void:

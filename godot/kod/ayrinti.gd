@@ -7,7 +7,7 @@ func kur() -> void:
 		var L := Dogal.aglar("res://esya/%s.glb" % e.ad); var g: Mesh = L[0][0]
 		if e.ad == "Tepe": var k := ShaderMaterial.new(); k.shader = load("res://golge/tepe.gdshader"); _tek(g, k, false); continue
 		if not AY.has(e.ad): continue
-		var a: Array = AY[e.ad]; var m := ShaderMaterial.new(); m.shader = sh; m.set_shader_parameter("tur", a[0]); m.set_shader_parameter("pur", a[2]); m.set_shader_parameter("met", a[3])
+		var a: Array = AY[e.ad]; var m := ShaderMaterial.new(); m.shader = sh if a[0] != 2 else load("res://golge/demir.gdshader"); m.set_shader_parameter("tur", a[0]); m.set_shader_parameter("pur", a[2]); m.set_shader_parameter("met", a[3])
 		var em := g.surface_get_material(0) as BaseMaterial3D
 		if a[0] == 4: m.set_shader_parameter("t", load("res://doku/tabela.webp"))
 		elif em and em.albedo_texture: m.set_shader_parameter("t", em.albedo_texture)
