@@ -1,4 +1,18 @@
-SIRA: Claude  (01.01.2027 11:50; AZAT "Limit" yazdı, Claude Duet durdu)
+SIRA: Claude (01.01.2027 12:55)
+
+## 12. tanı APK'sı (01.01.2027 12:53)
+- **Düzeltilen yanlış bilgi:** "Godot sürümü telefonda hiç şehre kadar açılmadı" doğru değil. 1. APK (7e6b6a5, Vulkan) 28.12'de AZAT'ın telefonunda açılıp oynandı (zıplama, yürüyüş ve araba şikâyetleri o sürümden). Sonradan eklenen bir şey bozdu. 2.–5. APK'ların açıldığı bilinmiyor.
+- **11. APK (OpenGL) de açılmıyor** (AZAT, panodan, 01.01). Yani yalnız Vulkan'a bağlı değil.
+- **Ölçüm (bilgisayar, Vulkan mobile):** ekran belleği 1. APK 311 MB, 5. APK 391, şimdi 447; derlenen çizim programı 208 → 293 → 325. Bellek hâlâ güçlü şüpheli, kanıtlı değil.
+- **Bulunan ayrı hata:** dunya.scn alt iş parçacıklarıyla (`use_sub_threads=true`) yüklenirken Vulkan'da motor kilitleniyordu (2 çekirdekte her seferinde). Kapatıldı.
+- **kod/tani.gd:** açılışta önce basit sahne, sonra her gölgelendirici, sonra şehir ve oyun parçaları tek tek çizilir; adı önceden `user://tani.json`a yazılır. Kapanırsa sonraki açılış o parçayı kapatıp sürdürür. Vulkan'da 3 kapanmadan sonra `user://cizim.cfg` (project_settings_override) ile OpenGL'e geçer. Ekranda: sürüm no, ekran kartı, Android'in kapanma nedeni (bellek mi, çökme mi), çökme yığını. Yeni sürümde `Tani.SURUM` artırılır, kayıtlar sıfırlanır.
+- Android kayıt okuma (JNI) yalnız telefonda çalışır, burada denenemedi; çözücüsü sahte kayıtla sınandı (sinama/tani.tscn).
+- MSAA bu sürümde kapalı; şehir açılınca giris.gd `_kur` içindeki satır kaldırılıp geri gelir.
+- İmza: bu ortamda Duet'in imzası yok, 1.–3. APK'nın geçici imzasıyla derlendi; eski test uygulaması silinip kurulmalı.
+- Sınama 213/213, apk_dene temiz. Telefonda henüz denenmedi.
+- **Sıradaki:** AZAT'ın göndereceği ekrandaki yazıya göre suçlu parçayı düzelt.
+- Pano: canlı çubuk için `canli/yalikent` belgesi (panodaki TALIMAT.md, 2b).
+
 
 # DEVİR (01.01.2027 11:50, Claude Duet → Claude)
 **Durum:** 4. adım (Model Üretme'nin 54 modeli, 19 hareketi, 14 insan) kodda bitti, sınamalar 213/213, Nöbetçi temiz. AMA telefonda Godot sürümü hiç şehre kadar açılmıyor: 6.-11. test APK'ları denendi. 11. APK (OpenGL ES 3, commit 4c95060) da "şehrin ilk çizimi 1/5" adımında kapandı (AZAT ekranı 01.01 11:39; bu satır 10. APK'dan da kalmış olabilir, kesin değil).
