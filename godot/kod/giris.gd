@@ -29,7 +29,7 @@ func _boyut() -> void:
 	var s := kok.get_viewport_rect().size; var v := 1920. / 840.; var w := minf(s.x, s.y * v); vid.size = Vector2(w, w / v); vid.position = (s - vid.size) / 2
 	var o := maxf(s.x / 1920., s.y / 1080.); kap.size = Vector2(1920, 1080) * o; kap.position = Vector2((s.x - kap.size.x) / 2, minf(0, maxf(s.y - kap.size.y, -52 * o)))
 	not_.position = Vector2(24, s.y - 290); not_.size = Vector2(minf(1100, s.x - 440), 270)
-	var g := 330.; dug.size = Vector2(g, 0); dug.position = Vector2(s.x - g - 70, s.y - 330); cub.size = Vector2(420, 12); cub.position = Vector2(s.x - 490, s.y - 60); yz.size = Vector2(420, 36); yz.position = Vector2(s.x - 490, s.y - 104)
+	var g := 330.; dug.size = Vector2(g, 0); dug.position = Vector2(s.x - g - 70, s.y - 330); cub.size = Vector2(420, 12); cub.position = Vector2(s.x - 490, s.y - 26); yz.size = Vector2(420, 36); yz.position = Vector2(s.x - 490, s.y - 64)
 func _dugme(t: String, f: Callable, ana_ := false) -> void:
 	var b := Button.new(); b.text = t; b.custom_minimum_size = Vector2(330, 88 if ana_ else 54); b.add_theme_font_override("font", F); b.add_theme_font_size_override("font_size", 44 if ana_ else 27); b.pressed.connect(f)
 	for e in [["normal", SARI if ana_ else Color(LAC, .86), LAC if ana_ else EMA], ["hover", SARI.lightened(.2) if ana_ else LAC.lightened(.12), LAC if ana_ else EMA], ["pressed", EMA, LAC], ["focus", Color(0, 0, 0, 0), EMA]]:
@@ -54,10 +54,29 @@ func _kur() -> void:
 	else:
 		get_viewport().disable_3d = false
 		for i in 5: iz("şehrin ilk çizimi %d/5" % (i + 1)); await get_tree().process_frame
-	iz("giriş ekranı"); get_viewport().disable_3d = true; dug.visible = true; dug.modulate.a = 0; create_tween().tween_property(dug, "modulate:a", 1., .4); asama = 3; (dug.get_child(0) as Button).grab_focus()
+	iz("giriş ekranı"); dug.visible = true; dug.modulate.a = 0; create_tween().tween_property(dug, "modulate:a", 1., .4); asama = 3; (dug.get_child(0) as Button).grab_focus()
+	if tani.gerek: get_viewport().disable_3d = true
+	else: _isit()
+## Kapağın arkasında ısınma: çizim programları ilk kullanımda arkada derlenir ve o sırada oyun yarı hızda akar (13. APK: ilk açılışta 30-40 sn 30 FPS).
+## Şehir, sahil, havaalanı ve gece kapak ekranındayken çizdirilir; akıcılık yerleşince ya da 45 saniyede biter. Düğmeler bu sırada da çalışır.
+const YERLER := [[Vector3(904, 3, 420), Vector3(960, 1, 420), 10.5], [Vector3(960, 6, 640), Vector3(1000, 0, 700), 10.5], [Vector3(500, 4, -40), Vector3(520, 1, -75), 10.5], [Vector3(612, 5, 262), Vector3(560, 1, 240), 22.], [Vector3(930, 5, 430), Vector3(1000, 0, 480), 22.]]
+var isiniyor := false
+func _isit() -> void:
+	isiniyor = true; var sa: float = ana.saat; var k := Camera3D.new(); k.near = .12; k.far = 6000.; k.fov = 60.; ana.add_child(k); k.current = true
+	for e in YERLER:
+		k.look_at_from_position(e[0], e[1]); ana.saat = e[2]; ana._hava()
+		for i in 4:
+			if asama == 3: await get_tree().process_frame
+	ana.kam.current = true; k.queue_free(); ana.saat = sa; ana._hava(); var t := 0.; var iyi := 0.; var ort := .016
+	while asama == 3 and t < 45. and iyi < 1.5:
+		await get_tree().process_frame; var dt := get_process_delta_time(); t += dt; ort = lerpf(ort, dt, .08); iyi = iyi + dt if ort < .021 else 0.
+		if t > 1.5 and not cub.visible and iyi < 1.: cub.visible = true; yz.visible = true; yz.text = "İlk açılış hazırlığı"
+		cub.value = maxf(cub.value, 100. * (1. - exp(-t / 14.)))
+	cub.visible = false; yz.visible = false; isiniyor = false
+	if asama == 3: get_viewport().disable_3d = true
 func _basla() -> void:
 	if asama != 3: return
-	asama = 4; not_.visible = false; iz("oyunun ilk kareleri"); get_tree().create_timer(4.).timeout.connect(func(): if asama == 4: iz("oyunda")); get_viewport().disable_3d = false; ana.basla = true; dug.visible = false; var t := create_tween(); t.tween_interval(.12); t.tween_property(kok, "modulate:a", 0., .5); t.tween_callback(func(): kok.visible = false)
+	asama = 4; not_.visible = false; cub.visible = false; yz.visible = false; iz("oyunun ilk kareleri"); get_tree().create_timer(4.).timeout.connect(func(): if asama == 4: iz("oyunda")); get_viewport().disable_3d = false; ana.basla = true; dug.visible = false; var t := create_tween(); t.tween_interval(.12); t.tween_property(kok, "modulate:a", 0., .5); t.tween_callback(func(): kok.visible = false)
 func don() -> void: ana.basla = false; kok.visible = true; kok.modulate.a = 1; dug.visible = true; dug.modulate.a = 1; asama = 3; get_viewport().disable_3d = true
 func _kaynak() -> void:
 	if kay: kay.queue_free(); kay = null; return
