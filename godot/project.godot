@@ -16,7 +16,7 @@ window/handheld/orientation=4
 [rendering]
 environment/defaults/default_clear_color=Color(0.098, 0.439, 0.969, 1)
 renderer/rendering_method="forward_plus"
-renderer/rendering_method.mobile="mobile"
+renderer/rendering_method.mobile="gl_compatibility"
 textures/vram_compression/import_etc2_astc=true
 lights_and_shadows/directional_shadow/size=4096
 lights_and_shadows/directional_shadow/size.mobile=2048
