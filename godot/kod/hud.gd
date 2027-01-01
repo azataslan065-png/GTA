@@ -68,7 +68,7 @@ func _menu() -> void:
 	iy.add_child(_sec("Direksiyon", ["Simit", "Oklar"], 0, func(i): dok.oklu = i == 1, "direksiyon")); iy.add_child(_sec("Düğme boyu", ["Küçük", "Normal", "Büyük"], 1, func(i): dok.olcek = [.85, 1., 1.18][i], "dugme")); iy.add_child(_sec("Kamera hızı", ["Yavaş", "Normal", "Hızlı"], 1, func(i): o.kam_hiz = [.6, 1., 1.5][i], "kamera"))
 	iy.add_child(_sec("Hava", ["Değişken", "Yağmurlu", "Hep açık"], 0, func(i): o.yagmur.ayar = ["oto", "acik", "kapali"][i], "hava")); iy.add_child(_sec("Gün süresi", ["24 dk", "48 dk", "96 dk"], 1, func(i): o.gun_hiz = [2., 1., .5][i], "gun"))
 	iy.add_child(_sec("Ses", ["Kapalı", "Kısık", "Açık"], 2, func(i): AudioServer.set_bus_volume_db(0, [-80., -12., 0.][i]); AudioServer.set_bus_mute(0, i == 0), "ses"))
-	if o.giris and o.giris.tani.metin() != "": # telefondaki kapanmayı bulmak için
+	if o.giris and o.giris.tani.kayit != "": # telefondaki kapanmayı bulmak için
 		iy.add_child(_l(o.giris.tani.metin(), 22, EMA)); iy.add_child(_b("Kapatılan bölümleri geri aç", func(): o.giris.atlamayi_sifirla(); o.giris.iz("temiz")))
 var ayp: Control; var pen: Control
 func ayar_ac() -> void:

@@ -265,4 +265,9 @@ func _ready() -> void:
 	o.yer = Vector3(480, 0, 480); var don := {}; for x in o.trafik.A: if x.visible: don[x] = x.position
 	await bas([], 40.); var hr := 0; var cak := 0; for x in don: if is_instance_valid(x) and x.position.distance_to(don[x]) > 5: hr += 1
 	for x in o.trafik.A: for z in o.trafik.A: if x != z and x.visible and z.visible and x.position.distance_to(z.position) < 2.: cak += 1
+	# aynı adlı ikiz düğüm telefonda ekran okuyucu parçasını çökertip oyunu kapatıyordu (6.–12. APK)
+	var iki := []
+	for dg in get_tree().root.find_children("*", "", true, false):
+		if dg.get_parent().get_node_or_null(NodePath(dg.name)) != dg: iki.append(str(dg.name))
+	b("düğüm ağacında aynı adlı ikiz yok, ekran okuyucu parçası kapalı", iki.is_empty() and ProjectSettings.get_setting("accessibility/general/accessibility_support") == 2, iki.slice(0, 6))
 	b("trafik akıyor", hr > don.size() * .7, "%d/%d" % [hr, don.size()]); b("araçlar iç içe değil", cak == 0, cak); print("SONUÇ ", iyi, " geçti, ", kotu, " kaldı"); get_tree().quit()

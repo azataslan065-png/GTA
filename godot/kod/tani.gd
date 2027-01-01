@@ -1,7 +1,7 @@
 class_name Tani extends Node
-## Telefondaki kapanmayı bulan geçici tanı. Şehri parça parça çizdirir; her parçadan önce adını diske yazar.
+## Telefondaki kapanmayı bulan tanı; yalnız önceki açılış kapandıysa devreye girer (gerek). 12. sürümde suçluyu buldu: dunya.scn içindeki aynı adlı ikiz düğümler + motorun ekran okuyucu parçası. Şehri parça parça çizdirir; her parçadan önce adını diske yazar.
 ## Uygulama o parçada kapanırsa sonraki açılışta parça kapatılır ve sıradakine geçilir. Yeni APK'da kayıtlar sıfırlanır.
-const SURUM := 12
+const SURUM := 13
 const DOSYA := "user://tani.json"
 const GOLGE := ["yol", "kaldirim", "cephe", "cati", "esya", "arac", "deniz", "kumsal", "yaprak", "kart", "huzme", "tepe", "pist", "cit", "kopuk", "kisi", "yaya"]
 const AD := {"gl_compatibility": "OpenGL", "mobile": "Vulkan", "forward_plus": "Vulkan+"}
@@ -13,7 +13,7 @@ var giris; var atla: Array = []; var onceki := ""; var no := 0; var top := 0; va
 var kayit := "" ## son gerçek kapanmanın özeti; kayıt okunurken kapanılsa bile kaybolmaz
 var K := {} ## çizim yoluna göre: {atla, cokme}. Vulkan'da üçüncü kez kapanırsa sonraki açılış OpenGL ile olur.
 const YOL_D := "user://cizim.cfg"
-var yol := ""
+var yol := ""; var gerek := false
 func oku() -> void:
 	yol = RenderingServer.get_current_rendering_method(); if yol == "forward_plus": yol = "mobile"
 	var k = JSON.parse_string(FileAccess.get_file_as_string(DOSYA)) if FileAccess.file_exists(DOSYA) else null; var sayi := 0
@@ -29,7 +29,7 @@ func oku() -> void:
 				atla = e.atla; yaz("kapanma kaydı")
 				for r in [_android(), _gunluk()]: if r is String: kayit += r
 	else: _yol_sil()
-	var t: Dictionary = K.get_or_add(yol, {atla = [], cokme = 0}); atla = t.atla; sayi = int(t.cokme)
+	var t: Dictionary = K.get_or_add(yol, {atla = [], cokme = 0}); atla = t.atla; sayi = int(t.cokme); gerek = sayi > 0
 	if yol == "mobile" and sayi >= 2: # bu da kapanırsa sıradaki açılış OpenGL
 		var f := FileAccess.open(YOL_D, FileAccess.WRITE)
 		if f: f.store_string("[rendering]\n\nrenderer/rendering_method=\"gl_compatibility\"\nrenderer/rendering_method.mobile=\"gl_compatibility\"\n"); f.close()
@@ -41,7 +41,7 @@ func _yol_sil() -> void:
 func yaz(a: String) -> void:
 	su = a; var f := FileAccess.open(DOSYA, FileAccess.WRITE)
 	if f: f.store_string(JSON.stringify({surum = SURUM, K = K, yol = yol, adim = a, kayit = kayit})); f.flush(); f.close()
-func sifirla() -> void: atla = []; K = {}; kayit = ""; K[yol] = {atla = atla, cokme = 0}; _yol_sil(); yaz("temiz")
+func sifirla() -> void: gerek = false; atla = []; K = {}; kayit = ""; K[yol] = {atla = atla, cokme = 0}; _yol_sil(); yaz("temiz")
 static func ekran_karti() -> String:
 	return "%s · %s %s · Android %s · %s" % [RenderingServer.get_video_adapter_name(), AD.get(RenderingServer.get_current_rendering_method(), "?"), RenderingServer.get_video_adapter_api_version(), OS.get_version(), OS.get_model_name()]
 func metin() -> String:

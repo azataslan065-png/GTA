@@ -38,7 +38,7 @@ func _dugme(t: String, f: Callable, ana_ := false) -> void:
 	dug.add_child(b)
 func _kapak() -> void:
 	if asama: return
-	asama = 1; not_.visible = true; not_yenile(); vid.stop(); var z: ColorRect = kok.get_node("Mavi"); var t := create_tween(); t.tween_property(z, "modulate:a", 0., .45); t.tween_callback(z.queue_free)
+	asama = 1; not_.visible = tani.gerek or tani.kayit != ""; not_yenile(); vid.stop(); var z: ColorRect = kok.get_node("Mavi"); var t := create_tween(); t.tween_property(z, "modulate:a", 0., .45); t.tween_callback(z.queue_free)
 func _process(dt: float) -> void:
 	sure += dt; if asama == 0 and sure > 12: _kapak()
 	if asama != 1: return
@@ -46,11 +46,14 @@ func _process(dt: float) -> void:
 	if d == ResourceLoader.THREAD_LOAD_LOADED: asama = 2; iz("şehir kuruluyor"); _kur()
 	elif d == ResourceLoader.THREAD_LOAD_FAILED and not yz.visible: yz.text = "Şehir yüklenemedi. Uygulamayı kapatıp yeniden aç."; yz.visible = true
 func _kur() -> void:
-	await get_tree().process_frame; await tani.temel(); iz("şehir kuruluyor"); not_yenile()
+	await get_tree().process_frame
+	if tani.gerek: await tani.temel(); iz("şehir kuruluyor"); not_yenile() # önceki açılış kapandı: parça parça aç
 	get_viewport().disable_3d = true; await get_tree().process_frame
-	ana = (ResourceLoader.load_threaded_get("res://ana.tscn") as PackedScene).instantiate(); ana.giris = self; add_child(ana); tani.ayir(ana); get_viewport().disable_3d = false
-	get_viewport().msaa_3d = Viewport.MSAA_DISABLED # telefonda açılan 1. APK gibi; şehir açıldığı görülünce geri gelecek
-	await tani.tak(); not_yenile()
+	ana = (ResourceLoader.load_threaded_get("res://ana.tscn") as PackedScene).instantiate(); ana.giris = self; add_child(ana)
+	if tani.gerek: tani.ayir(ana); get_viewport().msaa_3d = Viewport.MSAA_DISABLED; get_viewport().disable_3d = false; await tani.tak(); not_yenile()
+	else:
+		get_viewport().disable_3d = false
+		for i in 5: iz("şehrin ilk çizimi %d/5" % (i + 1)); await get_tree().process_frame
 	iz("giriş ekranı"); get_viewport().disable_3d = true; dug.visible = true; dug.modulate.a = 0; create_tween().tween_property(dug, "modulate:a", 1., .4); asama = 3; (dug.get_child(0) as Button).grab_focus()
 func _basla() -> void:
 	if asama != 3: return

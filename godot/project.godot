@@ -40,3 +40,7 @@ zaman={
 }
 gece={"type":"float","value":0.0}
 islak={"type":"float","value":0.0}
+
+[accessibility]
+
+general/accessibility_support=2

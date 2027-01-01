@@ -1,4 +1,13 @@
-SIRA: Claude (01.01.2027 12:55)
+SIRA: Claude (01.01.2027 13:16)
+
+## Telefondaki kapanmanın nedeni BULUNDU, 13. APK (01.01.2027 13:14)
+- **Telefondan gelen kayıt (12. tanı APK'sı, SM-S721B, Xclipse 940, Vulkan 1.3):** SIGABRT, "TreeUpdate includes 6 nodes which are neither in the current tree nor a child of another node", kapandığı yer "şehir standart". Ekran kartı ya da bellek değil.
+- **Neden:** sinama/pisir.gd hazır modellerin iç parçalarını dunya.scn'e iki kez kaydediyordu (kargokutu ×5, forklift ×1: aynı adlı ikizler; c465a33, 28.12 23:35 ile geldi). Godot'nun ekran okuyucu parçası (AccessKit) bu ikizlerde uygulamayı kapatıyor. Parça, telefonda bir erişilebilirlik hizmeti açıksa çalışıyor; bu yüzden bilgisayarda görünmedi, Vulkan/OpenGL fark etmedi.
+- **Bilgisayarda birebir tekrarlandı:** araclar/ekran_okuyucu.sh "--accessibility always" (çıkış 134, aynı cümle, aynı yer). Düzeltmeden sonra aynı koşulda açılıyor.
+- **Düzeltme:** pisir.gd `scene_file_path`i boşaltıyor, dunya.scn yeniden pişti (ikiz 0); ayrıca `accessibility/general/accessibility_support=2` (kapalı). Yeni sınama ikizi yakalıyor: 214/214.
+- Tanı (kod/tani.gd) duruyor ama yalnız önceki açılış kapandıysa devreye girer; normal açılışta yazı yok, MSAA 2x geri geldi, çizim yolu Vulkan.
+- 13. APK telefonda henüz denenmedi. Açılırsa sıradaki: FPS'e göre 5. adım.
+
 
 ## 12. tanı APK'sı (01.01.2027 12:53)
 - **Düzeltilen yanlış bilgi:** "Godot sürümü telefonda hiç şehre kadar açılmadı" doğru değil. 1. APK (7e6b6a5, Vulkan) 28.12'de AZAT'ın telefonunda açılıp oynandı (zıplama, yürüyüş ve araba şikâyetleri o sürümden). Sonradan eklenen bir şey bozdu. 2.–5. APK'ların açıldığı bilinmiyor.
